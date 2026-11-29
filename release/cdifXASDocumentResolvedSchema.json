@@ -4117,6 +4117,21 @@
                   "cdif:has_PrimaryKey": {
                     "$ref": "#/$defs/CdifKey",
                     "description": "Variables in the structure that uniquely identify a record."
+                  },
+                  "cdif:has_ForeignKey": {
+                    "description": "Variables whose values identify records in a different dataset.",
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/ForeignKey"
+                        },
+                        {
+                          "$ref": "#/$defs/ObjectReference"
+                        }
+                      ]
+                    },
+                    "minItems": 1
                   }
                 },
                 "required": [
@@ -6770,6 +6785,21 @@
                 "cdif:has_PrimaryKey": {
                   "$ref": "#/$defs/CdifKey",
                   "description": "Variables in the structure that uniquely identify a record."
+                },
+                "cdif:has_ForeignKey": {
+                  "description": "Variables whose values identify records in a different dataset.",
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ForeignKey"
+                      },
+                      {
+                        "$ref": "#/$defs/ObjectReference"
+                      }
+                    ]
+                  },
+                  "minItems": 1
                 }
               },
               "required": [
@@ -7021,6 +7051,21 @@
                   "cdif:has_PrimaryKey": {
                     "$ref": "#/$defs/CdifKey",
                     "description": "Variables in the structure that uniquely identify a record."
+                  },
+                  "cdif:has_ForeignKey": {
+                    "description": "Variables whose values identify records in a different dataset.",
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/ForeignKey"
+                        },
+                        {
+                          "$ref": "#/$defs/ObjectReference"
+                        }
+                      ]
+                    },
+                    "minItems": 1
                   }
                 },
                 "required": [

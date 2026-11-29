@@ -126,24 +126,27 @@ cdifd:CDIFCatalogRecordShape a sh:NodeShape ;
             }
         """ ] .
 
+cdifd:CDIFCodelistConceptPrefLabelShape a sh:NodeShape ;
+    sh:message "skos:prefLabel is required on every concept." ;
+    sh:or ( [ sh:class skos:Concept ] [ sh:minCount 1 ;
+                sh:path skos:prefLabel ] ) ;
+    sh:targetObjectsOf skos:hasTopConcept,
+        skos:narrower .
+
 cdifd:CDIFCodelistConceptShape a sh:NodeShape ;
     sh:message "A CDIF codelist concept must have a resolvable IRI as @id." ;
     sh:nodeKind sh:IRI ;
     sh:property [ a sh:PropertyShape ;
-            sh:datatype xsd:string ;
-            sh:message "skos:notation is required on every concept." ;
-            sh:minCount 1 ;
-            sh:path skos:notation ],
-        [ a sh:PropertyShape ;
             sh:class skos:ConceptScheme ;
             sh:maxCount 1 ;
             sh:message "Every concept must declare skos:inScheme referencing its ConceptScheme." ;
             sh:minCount 1 ;
             sh:path skos:inScheme ],
         [ a sh:PropertyShape ;
-            sh:message "skos:prefLabel is required on every concept." ;
+            sh:datatype xsd:string ;
+            sh:message "skos:notation is required on every concept." ;
             sh:minCount 1 ;
-            sh:path skos:prefLabel ] ;
+            sh:path skos:notation ] ;
     sh:targetObjectsOf skos:hasTopConcept,
         skos:narrower .
 
@@ -686,7 +689,7 @@ cdifd:CDIFadditionalPropertyShape a sh:NodeShape ;
             sh:minCount 0 ;
             sh:path schema:url ;
             sh:pattern "^https?:\\/\\/[^\\s]+$" ;
-            sh:severity sh:info ],
+            sh:severity sh:Info ],
         [ sh:minCount 1 ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ;
                         sh:minLength 5 ] [ sh:class schema:DefinedTerm ] ) ;
