@@ -99,7 +99,6 @@
     "schema:additionalType": {
       "description": "identifiers for datatypes from other vocabularies (not schema.org) that apply to this metadata.",
       "type": "array",
-      "minItems": 0,
       "items": {
         "$ref": "#/$defs/cdifConceptOrTermOrString"
       }
@@ -136,16 +135,17 @@
     },
     "schema:dateModified": {
       "type": "string",
-      "description": "ISO8601 formatted date (and optional time if relevant) when Dataset was last updated"
+      "description": "ISO 8601 date (and optional time if relevant) when the Dataset was last updated; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$"
     },
     "schema:datePublished": {
       "type": "string",
-      "description": "ISO8601 formatted date (and optional time if relevant) when Dataset was made public."
+      "description": "ISO 8601 date (and optional time if relevant) when the Dataset was made public; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$"
     },
     "schema:conditionsOfAccess": {
       "description": "text statement of conditions for use and access; if an online resource documents the restrictions or a URI is used to identify the conditions, recommend using schema:CreativeWork to provide a label (name) and an identifier (URI or URL). ",
       "type": "array",
-      "minItems": 0,
       "items": {
         "anyOf": [
           {
@@ -164,7 +164,6 @@
     "schema:license": {
       "description": "legal statement of conditions for use and access; recommend using schema:CreativeWork to provide a label (name) for the license, and an identifier. Sources of license identifiers: https://opensource.org/licenses/, https://creativecommons.org/about/cclicenses/, https://spdx.org/licenses/, http://cor.esipfed.org/ont/earthcube/swl. If only a string is provided, it should be an identifier for the license, ideally a resolvable URI",
       "type": "array",
-      "minItems": 0,
       "items": {
         "anyOf": [
           {
@@ -172,7 +171,7 @@
           },
           {
             "$ref": "#/$defs/ObjectReference",
-            "description": "a reference to a license defintion"
+            "description": "a reference to a license definition"
           },
           {
             "$ref": "#/$defs/Reference"
@@ -192,7 +191,7 @@
           {
             "anyOf": [
               {
-                "description": "schema to document file-based access to a resoruce via URL, based on schema.org/DataDownload",
+                "description": "schema to document file-based access to a resource via URL, based on schema.org/DataDownload",
                 "type": "object",
                 "properties": {
                   "@id": {
@@ -376,7 +375,7 @@
                 ]
               },
               {
-                "title": "Direct data access to a resource via web servcie",
+                "title": "Direct data access to a resource via web service",
                 "description": "use schema.org Action to document url or url template and parameters to request data through a web accessible location. At this point, schema is set up for one action-- an HTTP Get that requests data. The url template parameters (in curly brackets '{}') specify query paramters to filter the source data, request particular output formats or other aspects of data.",
                 "type": "object",
                 "properties": {
@@ -403,7 +402,7 @@
                   },
                   "schema:termsOfService": {
                     "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "type": "string",
                         "default": "not specified"
@@ -415,7 +414,7 @@
                   },
                   "schema:documentation": {
                     "description": "a document that provides a machine-actionable description of a service instance. Examples include OpenAPI documents, OGC Capabilities documents. Software designed to utilise a particular service type will typically include functionality to parse such a description document and engage with the service endpoint. If such a document is available for the service instance providing the resource distribution, it should be included in the distribution metadata.",
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "type": "string"
                       },
@@ -631,6 +630,7 @@
                   }
                 },
                 "required": [
+                  "@type",
                   "schema:serviceType",
                   "schema:potentialAction",
                   "schema:termsOfService"
@@ -1035,7 +1035,7 @@
             ]
           },
           {
-            "description": "schema to document file-based access to a resoruce via URL, based on schema.org/DataDownload",
+            "description": "schema to document file-based access to a resource via URL, based on schema.org/DataDownload",
             "type": "object",
             "properties": {
               "@id": {
@@ -1306,8 +1306,7 @@
           },
           "schema:linkRelationship": {
             "$ref": "#/$defs/cdifConceptOrTermOrString",
-            "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
-            "default": "missing"
+            "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for."
           },
           "schema:target": {
             "type": "object",
@@ -1349,7 +1348,6 @@
     "schema:publishingPrinciples": {
       "description": "FDOF digitalObjectMutability, RDA digitalObjectPolicy, FDOF PersistencyPolicy. Policies related to maintenance, update, expected time to live. If an online resource documents the policies or a URI is used to identify the conditions, recommend using schema:CreativeWork to provide a label (name) and an identifier (URI or URL).",
       "type": "array",
-      "minItems": 0,
       "items": {
         "anyOf": [
           {
@@ -1373,12 +1371,41 @@
       }
     },
     "schema:creator": {
-      "description": "author or orginator of intellectual content of dataset. Uset the JSON-LD @list construct to preserve author order. Use contributor with the Role property to specify other roles related to creation or stewardship of the resource.",
-      "type": "object",
-      "properties": {
-        "@list": {
+      "description": "Author or originator of the intellectual content of the dataset: one or more agents, each a Person, an Organization or an @id reference. Either a JSON-LD @list object holding the agents (use it when author order matters, since a plain JSON array is unordered in RDF) or a plain array of agents. A single agent is still written as an array of one. Use contributor with the Role property to specify other roles related to creation or stewardship of the resource.",
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "@list": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "description": "One creator of the dataset.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ObjectReference",
+                    "description": "a identifier for an agent defined in this metadata, or externally; must be dereferenceable"
+                  },
+                  {
+                    "$ref": "#/$defs/Person"
+                  },
+                  {
+                    "$ref": "#/$defs/Organization"
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "@list"
+          ],
+          "additionalProperties": false
+        },
+        {
           "type": "array",
+          "minItems": 1,
           "items": {
+            "description": "One creator of the dataset.",
             "anyOf": [
               {
                 "$ref": "#/$defs/ObjectReference",
@@ -1393,7 +1420,7 @@
             ]
           }
         }
-      }
+      ]
     },
     "schema:contributor": {
       "description": "other parties who played a role in production of dataset",
@@ -2471,8 +2498,7 @@
                                       },
                                       "schema:linkRelationship": {
                                         "$ref": "#/$defs/cdifConceptOrTermOrString",
-                                        "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
-                                        "default": "missing"
+                                        "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for."
                                       },
                                       "schema:target": {
                                         "type": "object",
@@ -2526,7 +2552,8 @@
                                     },
                                     "schema:dateModified": {
                                       "type": "string",
-                                      "description": "Date this metadata record was last modified (ISO 8601)."
+                                      "description": "Date this metadata record was last modified (ISO 8601; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z).",
+                                      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$"
                                     },
                                     "schema:about": {
                                       "$ref": "#/$defs/ObjectReference",
@@ -2567,23 +2594,19 @@
                                   },
                                   "minItems": 1,
                                   "uniqueItems": true,
-                                  "allOf": [
-                                    {
-                                      "contains": {
-                                        "type": "object",
-                                        "additionalProperties": false,
-                                        "required": [
-                                          "@id"
-                                        ],
-                                        "properties": {
-                                          "@id": {
-                                            "const": "wd:Q3099911"
-                                          }
-                                        }
-                                      },
-                                      "description": "wd:Q3099911 is Wikidata scientific instrument. Declare prefix wd: https://www.wikidata.org/entity/"
+                                  "contains": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                      "@id"
+                                    ],
+                                    "properties": {
+                                      "@id": {
+                                        "const": "wd:Q3099911"
+                                      }
                                     }
-                                  ]
+                                  },
+                                  "description": "wd:Q3099911 is Wikidata scientific instrument. Declare prefix wd: https://www.wikidata.org/entity/"
                                 }
                               },
                               "required": [
@@ -3203,7 +3226,7 @@
         },
         "schema:additionalType": {
           "type": "array",
-          "description": "additional type assertions for the catalog record node. dcat:CatalogRecord is required.",
+          "description": "Additional type assertions for the catalog record node. Must include the IRI reference {\"@id\": \"dcat:CatalogRecord\"}. The string \"dcat:CatalogRecord\" does not count: in JSON-LD a string is a literal, not the dcat:CatalogRecord class, so it would not mark the node as a catalog record. Other types may be added.",
           "items": {
             "$ref": "#/$defs/cdifConceptOrTermOrString"
           },
@@ -3301,9 +3324,9 @@
           ]
         },
         "schema:sdDatePublished": {
-          "description": "date of most recent update to the metadata content",
+          "description": "ISO 8601 date of the most recent update to the metadata content; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.",
           "type": "string",
-          "format": "date"
+          "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$"
         },
         "schema:includedInDataCatalog": {
           "type": "object",
@@ -3429,7 +3452,7 @@
             "allOf": [
               {
                 "type": "object",
-                "description": "All variableMeasured items at data description level must have an @id and cdif:physicalDataType so physical mappings can reference them.",
+                "description": "All variableMeasured items at data description level must have an @id so physical mappings can reference them. cdif:physicalDataType is optional but recommended.",
                 "properties": {
                   "@id": {
                     "type": "string",
@@ -3627,7 +3650,7 @@
                   "schema"
                 ],
                 "additionalProperties": true,
-                "description": "Must exactly match the specified @context object."
+                "description": "Optional. If given, must bind time to http://www.w3.org/2006/time# and schema to http://schema.org/; other prefixes may also be declared."
               },
               "@type": {
                 "default": [
@@ -4069,7 +4092,7 @@
                   },
                   "cdi:has_DataStructureComponent": {
                     "type": "array",
-                    "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents.",
+                    "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
                     "items": {
                       "anyOf": [
                         {
@@ -4838,22 +4861,18 @@
           ],
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "schema:Organization",
-                  "schema:FundingAgency",
-                  "schema:Consortium",
-                  "schema:Corporation",
-                  "schema:EducationalOrganization",
-                  "schema:FundingScheme",
-                  "schema:GovernmentOrganization",
-                  "schema:NGO",
-                  "schema:Project",
-                  "schema:ResearchOrganization"
-                ]
-              }
+            "type": "string",
+            "enum": [
+              "schema:Organization",
+              "schema:FundingAgency",
+              "schema:Consortium",
+              "schema:Corporation",
+              "schema:EducationalOrganization",
+              "schema:FundingScheme",
+              "schema:GovernmentOrganization",
+              "schema:NGO",
+              "schema:Project",
+              "schema:ResearchOrganization"
             ]
           },
           "contains": {
@@ -5019,8 +5038,7 @@
           "description": "string label associated with the variable in the dataset serialization"
         },
         "schema:description": {
-          "type": "string",
-          "default": "missing"
+          "type": "string"
         },
         "schema:alternateName": {
           "type": "array",
@@ -5393,7 +5411,7 @@
       "properties": {
         "@type": {
           "type": "array",
-          "description": "Must include both schema:PropertyValue and cdi:InstanceVariable. Additional types may be included.",
+          "description": "Must include cdi:InstanceVariable. As a schema:variableMeasured item it also carries schema:PropertyValue, or schema:PropertyValueSpecification when it describes a specification (a permitted range, default or unit) rather than measured values; the variableMeasured block checks that half. Additional types may be included.",
           "items": {
             "type": "string"
           },
@@ -5403,7 +5421,7 @@
         },
         "cdif:physicalDataType": {
           "$ref": "#/$defs/cdifConceptOrTermOrString",
-          "description": "identifier or name for the data type concept."
+          "description": "identifier or name for the data type concept. Optional, but recommended."
         },
         "cdif:role": {
           "type": "string",
@@ -5724,7 +5742,7 @@
                   "type": "string",
                   "description": "Identifier for this EnumerationDomain node"
                 },
-                "cdif:identifier": {
+                "schema:identifier": {
                   "$ref": "#/$defs/Identifier",
                   "description": "Identifier for this enumerated (categorical) domain."
                 },
@@ -5806,13 +5824,14 @@
                         },
                         "schema:dateModified": {
                           "type": "string",
-                          "description": "ISO 8601 date when the codelist was last modified."
+                          "description": "ISO 8601 date when the codelist was last modified; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.",
+                          "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$"
                         },
                         "schema:url": {
                           "type": "string",
                           "format": "uri",
-                          "description": "Web location of a page describing the codelist.",
-                          "default": "missing"
+                          "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
+                          "default": "http://www.opengis.net/def/nil/OGC/0/missing"
                         },
                         "schema:license": {
                           "description": "License for the codelist.",
@@ -6189,7 +6208,7 @@
                   "type": "string",
                   "description": "Identifier for this EnumerationDomain node"
                 },
-                "cdif:identifier": {
+                "schema:identifier": {
                   "$ref": "#/$defs/Identifier",
                   "description": "Identifier for this enumerated (categorical) domain."
                 },
@@ -6271,13 +6290,14 @@
                         },
                         "schema:dateModified": {
                           "type": "string",
-                          "description": "ISO 8601 date when the codelist was last modified."
+                          "description": "ISO 8601 date when the codelist was last modified; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.",
+                          "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$"
                         },
                         "schema:url": {
                           "type": "string",
                           "format": "uri",
-                          "description": "Web location of a page describing the codelist.",
-                          "default": "missing"
+                          "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
+                          "default": "http://www.opengis.net/def/nil/OGC/0/missing"
                         },
                         "schema:license": {
                           "description": "License for the codelist.",
@@ -6737,7 +6757,7 @@
                 },
                 "cdi:has_DataStructureComponent": {
                   "type": "array",
-                  "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents.",
+                  "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
                   "items": {
                     "anyOf": [
                       {
@@ -7003,7 +7023,7 @@
                   },
                   "cdi:has_DataStructureComponent": {
                     "type": "array",
-                    "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents.",
+                    "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
                     "items": {
                       "anyOf": [
                         {
@@ -7166,43 +7186,15 @@
       "type": "object",
       "properties": {
         "@context": {
-          "description": "JSON-LD context declaring the skos namespace prefix. May be a single object or an array of strings and objects.",
-          "anyOf": [
-            {
-              "type": "object",
-              "properties": {
-                "skos": {
-                  "const": "http://www.w3.org/2004/02/skos/core#"
-                }
-              },
-              "required": [
-                "skos"
-              ]
-            },
-            {
-              "type": "array",
-              "items": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "object"
-                  }
-                ]
-              },
-              "contains": {
-                "type": "object",
-                "properties": {
-                  "skos": {
-                    "const": "http://www.w3.org/2004/02/skos/core#"
-                  }
-                },
-                "required": [
-                  "skos"
-                ]
-              }
+          "description": "JSON-LD context (an object) declaring the skos namespace prefix.",
+          "type": "object",
+          "properties": {
+            "skos": {
+              "const": "http://www.w3.org/2004/02/skos/core#"
             }
+          },
+          "required": [
+            "skos"
           ]
         },
         "@id": {
@@ -7650,7 +7642,7 @@
             },
             "time:hasTRS": {
               "type": "string",
-              "description": "identifier for a temporal reference system; default is million years before prsent as a decimal number",
+              "description": "identifier for a temporal reference system; default is million years before present as a decimal number",
               "default": "http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime"
             },
             "time:numericPosition": {
@@ -7992,7 +7984,7 @@
       ]
     },
     "CdifCodelistConcept": {
-      "description": "A SKOS Concept constrained for CDIF codelist use. Must have a resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel. Becasue JSON-LD is an open-world implementation, any other skos properties may be included.",
+      "description": "A SKOS Concept constrained for CDIF codelist use. Must have a resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel. Because JSON-LD is an open-world implementation, any other skos properties may be included.",
       "type": "object",
       "properties": {
         "@id": {
@@ -8404,7 +8396,7 @@
                                             "$ref": "#/$defs/Reference",
                                             "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                                           },
-                                          "cdif:identifier": {
+                                          "schema:identifier": {
                                             "$ref": "#/$defs/Identifier",
                                             "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                                           },
@@ -8474,7 +8466,7 @@
                                     "$ref": "#/$defs/Reference",
                                     "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                                   },
-                                  "cdif:identifier": {
+                                  "schema:identifier": {
                                     "$ref": "#/$defs/Identifier",
                                     "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                                   },
@@ -9070,8 +9062,7 @@
                     },
                     "schema:linkRelationship": {
                       "$ref": "#/$defs/cdifConceptOrTermOrString",
-                      "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
-                      "default": "missing"
+                      "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for."
                     },
                     "schema:target": {
                       "type": "object",
@@ -9125,7 +9116,8 @@
                   },
                   "schema:dateModified": {
                     "type": "string",
-                    "description": "Date this metadata record was last modified (ISO 8601)."
+                    "description": "Date this metadata record was last modified (ISO 8601; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z).",
+                    "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$"
                   },
                   "schema:about": {
                     "$ref": "#/$defs/ObjectReference",
@@ -9451,13 +9443,15 @@
         },
         "@language": {
           "type": "string",
-          "description": "BCP 47 language tag (e.g. en, fr, de)."
+          "description": "BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).",
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
         }
       },
       "required": [
         "@value",
         "@language"
-      ]
+      ],
+      "additionalProperties": false
     },
     "DataStructureComponent": {
       "type": "object",
@@ -9467,7 +9461,7 @@
           "type": "string",
           "description": "Identifier for this DataStructureComponent node"
         },
-        "cdif:identifier": {
+        "schema:identifier": {
           "$ref": "#/$defs/Identifier",
           "description": "Identifier for objects requiring short- or long-lasting referencing and management."
         },
@@ -9575,7 +9569,7 @@
                           "$ref": "#/$defs/Reference",
                           "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                         },
-                        "cdif:identifier": {
+                        "schema:identifier": {
                           "$ref": "#/$defs/Identifier",
                           "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                         },
@@ -9645,7 +9639,7 @@
                   "$ref": "#/$defs/Reference",
                   "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                 },
-                "cdif:identifier": {
+                "schema:identifier": {
                   "$ref": "#/$defs/Identifier",
                   "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                 },

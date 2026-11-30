@@ -799,7 +799,7 @@
         "cdi:encodingType": "text/html",
         "cdif:name": "name of the proposal",
         "schema:url": "https://example.org/locatorForProposalText",
-        "cdif:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
+        "schema:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
       }
     }
   ],

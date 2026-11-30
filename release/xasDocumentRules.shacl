@@ -166,9 +166,10 @@ cdifd:CDIFCodelistShape a sh:NodeShape ;
         [ a sh:PropertyShape ;
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
-            sh:message "schema:dateModified is required (ISO 8601 date string)." ;
+            sh:message "schema:dateModified is required, as an ISO 8601 date: YYYY, YYYY-MM, YYYY-MM-DD or a date-time." ;
             sh:minCount 1 ;
-            sh:path schema:dateModified ],
+            sh:path schema:dateModified ;
+            sh:pattern "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$" ],
         [ a sh:PropertyShape ;
             sh:class skos:Concept ;
             sh:message "A codelist must declare at least one skos:hasTopConcept." ;
@@ -209,7 +210,7 @@ cdifd:CDIFDataDescriptionConformsToShape a sh:NodeShape ;
             ?this a schema:Dataset ;
              schema:about ?parent ;
              schema:additionalType ?at .
-             FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> || STR(?at) = "dcat:CatalogRecord" )
+             FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
             }
         """ ] .
 
@@ -244,7 +245,7 @@ cdifd:CDIFDataStructureConformsToShape a sh:NodeShape ;
 				?subject schema:subjectOf ?this .
 				?subject a schema:Dataset .
 				?this schema:additionalType ?at .
-				FILTER( ?at = dcat:CatalogRecord || STR(?at) = "dcat:CatalogRecord" )
+				FILTER( ?at = dcat:CatalogRecord )
 			}
 		""" ] .
 
@@ -376,7 +377,7 @@ cdifd:CDIFDiscoveryConformsToShape a sh:NodeShape ;
     			?subject schema:subjectOf ?this .
     			?subject a schema:Dataset .
     			?this schema:additionalType ?at .
-    			FILTER( ?at = dcat:CatalogRecord || STR(?at) = "dcat:CatalogRecord" )
+    			FILTER( ?at = dcat:CatalogRecord )
     		}
     	""" ] .
 
@@ -680,7 +681,7 @@ cdifd:CDIFWebServiceActionShape a sh:NodeShape ;
 
 cdifd:CDIFadditionalPropertyShape a sh:NodeShape ;
     sh:message "The propertyID identifies the kind of property represented by the variable. a propertyID must be a uri reference, a name string, or a schema:DefinedTerm",
-        "the context of an identifier, the PropertyValue provides the identifeir value string-- either as a schema:value or a url. The value can be either a full URI or identifier token part of URI if a url is provided. url value must be a resolvable URI that identifies the resoruce." ;
+        "the context of an identifier, the PropertyValue provides the identifier value string-- either as a schema:value or a url. The value can be either a full URI or identifier token part of URI if a url is provided. url value must be a resolvable URI that identifies the resource." ;
     sh:property [ sh:message "a value for the additional property must be provided." ;
             sh:minCount 1 ;
             sh:path schema:value ],
@@ -730,7 +731,7 @@ cdifd:CDIFxasInstanceVariableShape a sh:NodeShape ;
                                 sh:path schema:identifier ] ] ) ;
             sh:path <https://w3id.org/cdif/physicalDataType> ;
             sh:severity sh:Warning ],
-        [ sh:message "for cdi InstanceVariable a physical data type should be provided." ;
+        [ sh:message "cdif:physicalDataType is recommended (optional) on a cdi:InstanceVariable; none is given." ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/physicalDataType> ;
             sh:severity sh:Warning ] ;
@@ -901,6 +902,13 @@ cdifd:agentInRoleDefinedTermShape a sh:NodeShape ;
                         sh:path schema:identifier ] ] [ sh:property cdifd:termLabelProperty ] ) ;
     sh:targetClass schema:DefinedTerm .
 
+cdifd:catalogRecordTypeLiteralShape a sh:NodeShape ;
+    sh:property [ sh:message "schema:additionalType gives dcat:CatalogRecord as a string; write it as the IRI reference {\"@id\": \"dcat:CatalogRecord\"}." ;
+            sh:not [ sh:hasValue "dcat:CatalogRecord" ] ;
+            sh:path schema:additionalType ;
+            sh:severity sh:Violation ] ;
+    sh:targetSubjectsOf schema:additionalType .
+
 cdifd:cdifCategoryStatisticShape a sh:NodeShape ;
     sh:property [ sh:message "A cdi:CategoryStatistics must carry a cdi:for reference to the Category it applies to." ;
             sh:minCount 1 ;
@@ -1031,8 +1039,8 @@ cdifd:cdifEnumerationDomainShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/references> ;
             sh:severity sh:Warning ],
-        [ sh:message "A cdif:EnumerationDomain may include a cdif:identifier (schema:identifier / PropertyValue)" ;
-            sh:path <https://w3id.org/cdif/identifier> ;
+        [ sh:message "A cdif:EnumerationDomain may include a schema:identifier (a PropertyValue)" ;
+            sh:path schema:identifier ;
             sh:severity sh:Info ],
         [ sh:message "A cdif:EnumerationDomain may include a cdif:purpose describing intent or use" ;
             sh:path <https://w3id.org/cdif/purpose> ;
@@ -1305,19 +1313,10 @@ cdifd:dataDescriptionDatasetShape a sh:NodeShape ;
 	              MINUS {
 	                ?this schema:about ?x .
 	                ?this schema:additionalType ?at .
-	                FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> || STR(?at) = "dcat:CatalogRecord" )
+	                FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
 	              }
 	            }
 	          """ ] .
-
-cdifd:dataDescriptionVariableShape a sh:NodeShape ;
-    sh:property [ sh:message "For data description level, a cdi:InstanceVariable should specify cdif:physicalDataType." ;
-            sh:minCount 1 ;
-            sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ;
-                        sh:minLength 1 ] [ sh:class schema:DefinedTerm ] ) ;
-            sh:path <https://w3id.org/cdif/physicalDataType> ;
-            sh:severity sh:Warning ] ;
-    sh:targetClass cdi:InstanceVariable .
 
 cdifd:datasetScopeStatisticsShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
@@ -1754,10 +1753,10 @@ cdifd:creatorProperty a sh:PropertyShape ;
 
 cdifd:dateModifiedProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
-    sh:message "Date of most recent update to resource content is required, using ISO8601 format with at least a year and a month." ;
+    sh:message "Date of most recent update to resource content is required, as an ISO 8601 date: YYYY, YYYY-MM, YYYY-MM-DD or a date-time." ;
     sh:minCount 1 ;
     sh:path schema:dateModified ;
-    sh:pattern "^[1-2][0-9]{3}-([0][1-9]|[1][0-2])(-([0-2][0-9]|[3][0-1])(T([0-1][0-9]|[2][0-3])(:[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?)?(Z|[+-][0-2][0-9]:[0-5][0-9])?)?)?$" .
+    sh:pattern "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$" .
 
 cdifd:descriptionProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
