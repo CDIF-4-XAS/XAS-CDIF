@@ -402,8 +402,7 @@ cdifd:CDIFEntryPointShape a sh:NodeShape ;
     sh:targetClass schema:EntryPoint .
 
 cdifd:CDIFIdentifierShape a sh:NodeShape ;
-    sh:message "identifier rules. for an identifier, the property ID is expected to specify an identifier scheme.Get values from https://registry.identifiers.org/registry/ for interoperability",
-        "identifier rules. the context of an identifier, the PropertyValue provides the identifier value string-- either as a schema:value or a url. The value can be either a full URI or identifier token part of URI if a url is provided. url value must be a resolvable URI that identifies the resource." ;
+    sh:message "identifier rules. the context of an identifier, the PropertyValue provides the identifier value string-- either as a schema:value or a url. The value can be either a full URI or identifier token part of URI if a url is provided. url value must be a resolvable URI that identifies the resource." ;
     sh:or ( [ sh:property [ sh:datatype xsd:string ;
                         sh:message "identifier rules. a value for the identifier should be provided; can provide either full URI or identifier token part of URI if a url is provided." ;
                         sh:minCount 1 ;
@@ -412,7 +411,8 @@ cdifd:CDIFIdentifierShape a sh:NodeShape ;
                         sh:minCount 1 ;
                         sh:path schema:url ;
                         sh:pattern "^https?:\\/\\/[^\\s]+$" ] ] ) ;
-    sh:property [ sh:minCount 1 ;
+    sh:property [ sh:message "identifier rules. for an identifier, the property ID is expected to specify an identifier scheme. Get values from https://registry.identifiers.org/registry/ for interoperability" ;
+            sh:minCount 1 ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ;
                         sh:minLength 5 ] [ sh:class schema:DefinedTerm ] ) ;
             sh:path schema:propertyID ;
@@ -710,8 +710,7 @@ cdifd:CDIFWebServiceActionShape a sh:NodeShape ;
     sh:targetObjectsOf schema:potentialAction .
 
 cdifd:CDIFadditionalPropertyShape a sh:NodeShape ;
-    sh:message "The propertyID identifies the kind of property represented by the variable. a propertyID must be a uri reference, a name string, or a schema:DefinedTerm",
-        "the context of an identifier, the PropertyValue provides the identifier value string-- either as a schema:value or a url. The value can be either a full URI or identifier token part of URI if a url is provided. url value must be a resolvable URI that identifies the resource." ;
+    sh:message "the context of an identifier, the PropertyValue provides the identifier value string-- either as a schema:value or a url. The value can be either a full URI or identifier token part of URI if a url is provided. url value must be a resolvable URI that identifies the resource." ;
     sh:property [ sh:message "a value for the additional property must be provided." ;
             sh:minCount 1 ;
             sh:path schema:value ],
@@ -721,7 +720,11 @@ cdifd:CDIFadditionalPropertyShape a sh:NodeShape ;
             sh:path schema:url ;
             sh:pattern "^https?:\\/\\/[^\\s]+$" ;
             sh:severity sh:Info ],
-        [ sh:minCount 1 ;
+        [ sh:message "An additional property should have a schema:propertyID identifying the kind of property it represents." ;
+            sh:minCount 1 ;
+            sh:path schema:propertyID ;
+            sh:severity sh:Warning ],
+        [ sh:message "The propertyID identifies the kind of property represented. A propertyID must be a URI reference, a name string, or a schema:DefinedTerm." ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ;
                         sh:minLength 5 ] [ sh:class schema:DefinedTerm ] ) ;
             sh:path schema:propertyID ;
