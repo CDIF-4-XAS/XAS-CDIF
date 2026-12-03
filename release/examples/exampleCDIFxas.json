@@ -755,7 +755,7 @@
       ],
       "schema:unitText": "counts",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {"@id": "xas:incidentintensity"}
       ],
       "cdif:name": "i0",
@@ -779,7 +779,7 @@
         "transmission intensity"
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {"@id": "xas:transmittedintensity"}
       ],
       "cdif:name": "itrans",
