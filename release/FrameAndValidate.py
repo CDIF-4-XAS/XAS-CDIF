@@ -3,7 +3,7 @@
 # GENERATED FILE -- DO NOT EDIT.
 # Synced from CDIF/validation/tools/FrameAndValidate.py (the normative source).
 # Edit there, then run:  python tools/sync_frameandvalidate.py --apply
-# src-sha256: c6a834774870295350ad9f60ef78adfd494d8bb55d71d26f4f9d400ce583abf6
+# src-sha256: d27afe187938de0dd8f18050dcb3bd4bc612dab0ac1af0cee2d800625b33bb17
 # <<< CDIF-SYNC GENERATED <<<
 
 """
@@ -87,6 +87,10 @@ ARRAY_PROPERTIES = [
     'cdi:statistic',
     'cdif:hasPhysicalMapping',
     'cdif:uses',
+    # cdif:uses was renamed cdif:uses_Concept in 2.0 (mBB review F4); type: array at all
+    # three sites (InstanceVariable, RepresentedVariable, UnitType). cdif:uses stays for
+    # 1.1 documents.
+    'cdif:uses_Concept',
     'cdif:recommendedDataType',
     'cdif:isComposedOf',
     # type: array at all three of its sites in cdifDataStructure (DataStructure,
