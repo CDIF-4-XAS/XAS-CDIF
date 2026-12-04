@@ -590,9 +590,11 @@ cdifd:CDIFRecordSubjectTypeShape a sh:NodeShape ;
             sh:select """
         PREFIX schema: <http://schema.org/>
         PREFIX dcat: <http://www.w3.org/ns/dcat#>
+        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
         SELECT DISTINCT ?this
         WHERE { ?this schema:subjectOf ?record .
-                ?record schema:additionalType dcat:CatalogRecord . }
+                ?record schema:additionalType dcat:CatalogRecord .
+                FILTER NOT EXISTS { ?this a skos:ConceptScheme } }
       """ ] .
 
 cdifd:CDIFRelationShape a sh:NodeShape ;
@@ -636,10 +638,10 @@ cdifd:CDIFSubjectOfPlacementShape a sh:NodeShape ;
     sh:property [ sh:message "schema:subjectOf must not be attached to a catalog record: the catalog record is what subjectOf points AT, not a resource that has one." ;
             sh:not [ sh:in ( dcat:CatalogRecord ) ] ;
             sh:path schema:additionalType ],
-        [ sh:message "schema:subjectOf may only be attached to the resource being documented: a node typed with one of the classes the CDIF core @type enum allows (schema:Dataset, schema:CreativeWork, schema:SoftwareApplication, schema:SoftwareSourceCode, schema:Product, schema:WebAPI, schema:DigitalDocument, schema:Collection, schema:ImageObject, schema:DataCatalog, schema:DefinedTermSet, schema:MediaObject). A structure fragment or other non-resource node must not carry one." ;
+        [ sh:message "schema:subjectOf may only be attached to the resource being documented: a node typed with one of schema:Dataset, schema:CreativeWork, schema:SoftwareApplication, schema:SoftwareSourceCode, schema:Product, schema:WebAPI, schema:DigitalDocument, schema:Collection, schema:ImageObject, schema:DataCatalog, schema:DefinedTermSet, schema:MediaObject or skos:ConceptScheme. A structure fragment or other non-resource node must not carry one." ;
             sh:path rdf:type ;
             sh:qualifiedMinCount 1 ;
-            sh:qualifiedValueShape [ sh:in ( schema:CreativeWork schema:SoftwareApplication schema:SoftwareSourceCode schema:Product schema:WebAPI schema:Dataset schema:DigitalDocument schema:Collection schema:ImageObject schema:DataCatalog schema:DefinedTermSet schema:MediaObject ) ] ] ;
+            sh:qualifiedValueShape [ sh:in ( schema:CreativeWork schema:SoftwareApplication schema:SoftwareSourceCode schema:Product schema:WebAPI schema:Dataset schema:DigitalDocument schema:Collection schema:ImageObject schema:DataCatalog schema:DefinedTermSet schema:MediaObject skos:ConceptScheme ) ] ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
         PREFIX schema: <http://schema.org/>
