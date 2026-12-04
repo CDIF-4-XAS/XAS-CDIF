@@ -8,6 +8,14 @@ XAS-CDIF release 1.1, and 1.0 before that. 1.2 moved the instruments
 from `prov:used` wrappers to `schema:instrument` on the activity, which
 a 1.1 document with instruments does not satisfy.
 
+`xasDocument/1.2` identifies this document profile; a record does not
+declare it in `dcterms:conformsTo` and nothing checks it. What a
+record's catalog record must declare is `core/2.0`, `discovery/2.0`,
+`data_structure/2.0` and `xasCore/1.2`, plus `data_description/2.0`
+when `schema:variableMeasured` is non-empty and `manifest/2.0` when a
+distribution has parts (see [How to declare
+conformance](#how-to-declare-conformance)).
+
 This document describes the CDIF XAS Document Profile — a document-level
 profile for X-ray Absorption Spectroscopy datasets serialized as
 schema.org / JSON-LD. It composes four CDIF 1.1 base profiles (Core,
@@ -180,8 +188,9 @@ serialization policy enforced by SHACL: if the value's lexical form
 matches a URI or CURIE (`scheme:localname`), it MUST be serialized as
 `{"@id": "..."}`, not as a string literal. Free-label strings
 (`"temperature"`, `"MaterialSample"`) remain valid as strings.
-`schema:DefinedTerm` objects (bare or with `@type: schema:DefinedTerm`)
-also satisfy the shape. Purpose: URI-shape strings serialized as literals
+`schema:DefinedTerm` objects also satisfy the shape, but only when typed
+`@type: schema:DefinedTerm` (the shape uses `sh:class`; an untyped
+object fails). Purpose: URI-shape strings serialized as literals
 do not participate in RDF entailment as resource references, which
 defeats interoperability.
 
@@ -394,7 +403,9 @@ to the analysis event only. The analysis event has:
 Use `schema:startTime` and `schema:endTime` on the activity, **not
 `schema:startDate`**: schema.org gives `startDate` to `Event` and
 `CreativeWork`, and this subject is a `schema:Action`. The
-`cdifProvActivity` shape asks for `startTime` and `endTime` by name.
+`cdifProvActivity` shape names `startTime` and `endTime`, but requires
+neither: it checks only that a value, when present, is a string
+(`sh:Warning`).
 
 **Do not put the acquisition time in `schema:temporalCoverage` on the
 dataset.** `temporalCoverage` says what period the data is *about*, and
@@ -453,9 +464,10 @@ file-level activity describes in full:
 A part's activity needs something of this kind even when the
 instruments are described in full on the file-level activity: the
 `cdifProvActivity` shape requires at least one of `schema:instrument`,
-`schema:object` or `schema:actionProcess` on **any** activity reached
-through `prov:wasGeneratedBy`, and a part's activity is reached exactly
-that way.
+`schema:object` or `schema:actionProcess` on **any** activity typed both
+`schema:Action` and `prov:Activity` that is reached through
+`prov:wasGeneratedBy` (or is referenced by nothing), and a part's
+activity is reached exactly that way.
 
 Every XDI file holds one spectrum, so an XDI-only producer never meets
 this case.
@@ -530,7 +542,7 @@ The `schema:object` of the analysis activity is a
 - `schema:additionalType` MUST include both the string `"MaterialSample"`
   and the iSample material-sample URI:
   `[{"@id": "https://w3id.org/isample/vocabulary/materialsampleobjecttype/materialsample"}, "MaterialSample"]`
-- `schema:name`: required, at least 3 characters (SHACL `xasSampleNode`)
+- `schema:name`: required, non-empty (SHACL `xasSampleNode`)
 - `schema:additionalProperty` (recommended): `xas:samplepreparation`,
   plus any physico-chemical parameters from [xasOptional](#sample-physico-chemical-additionalproperty)
 
@@ -736,26 +748,28 @@ observed on real-world XDI files (the reference corpus, now 55 files, is
 
 ### Shape safety nets for name-or-identifier constraints
 
-Several CDIF shapes require one of {name, identifier} to be present:
+Several CDIF shapes require one of {name, identifier} (or an
+alternative noted below) to be present:
 
-| Class | Shape | If both absent |
+| Class | Shape | If all absent |
 |-------|-------|----------------|
 | `schema:Person` | `cdifd:CDIFPersonShape` | inject `schema:name = ":unav"` |
-| `schema:Organization` | `cdifd:CDIFOrganizationShape` | inject `schema:name = ":unav"` |
-| `schema:DefinedTerm` | `cdifd:CDIFDefinedTermShape` | inject `schema:identifier = <OGC nil missing IRI>` |
-| `schema:Role` (must have `schema:contributor`) | `cdifd:CDIFRoleShape` | inject `schema:contributor = {@id: <OGC nil missing IRI>}` |
+| `schema:Organization` (an `@id` IRI alone also passes) | `cdifd:CDIFOrganizationShape` | inject `schema:name = ":unav"` |
+| `schema:DefinedTerm` (a `schema:termCode` alone also passes) | `cdifd:CDIFDefinedTermShape` | inject `schema:identifier = <OGC nil missing IRI>` |
+| `schema:Role` (must have `schema:contributor`, `schema:agent` or `schema:participant`) | `cdifd:CDIFRoleShape` | inject `schema:contributor = {@id: <OGC nil missing IRI>}` |
 
 Implement as post-frame passes that recursively walk the framed document,
 identify nodes by `@type`, and inject the sentinel only when both
 alternatives are absent. Real data is never overwritten.
 
-A related case is a value that is present but too short for its shape.
-The `xasSample` shape requires a sample name of at least 3 characters,
-and XDI files often name a foil by its element alone (`Cu`, `Au`, `Pb`
-— 9 of the 55 reference files). The reference pipeline appends
-" sample" (`Cu sample`) and records what the file said in the dataset
-description's conversion notes, so the padding is never mistaken for
-the file's own wording.
+A related case was a value that is present but too short for its shape.
+Until 2026-11-24 the `xasSample` shape required a sample name of at
+least 3 characters, and XDI files often name a foil by its element alone
+(`Cu`, `Au`, `Pb` — 9 of the 55 reference files). The reference pipeline
+appends " sample" (`Cu sample`) and records what the file said in the
+dataset description's conversion notes, so the padding is never mistaken
+for the file's own wording. The shape now requires only a non-empty
+name, so `Cu` validates as written and the padding is no longer needed.
 
 ### Blank-node identifier materialization
 
@@ -901,7 +915,7 @@ Requirements: `pyld`, `jsonschema` (`pip install pyld jsonschema`).
 ## SHACL validation
 
 `xasDocumentRules.shacl` is the aggregated shapes graph over all six
-composed components (~2000 triples from 41 source rules.shacl files).
+composed components (~2600 triples from 41 source rules.shacl files).
 Run with pyshacl or your validator of choice against the RDF
 representation of the document:
 
