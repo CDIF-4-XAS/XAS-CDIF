@@ -87,12 +87,14 @@
     "http://www.opengis.net/def/nil/OGC/0/missing"
   ],
   "schema:description": "X-ray absorption spectroscopy measurement, Cu  [Cu K edge], read from a NeXus/HDF5 file.",
-  "schema:creator": {
-    "@type": [
-      "schema:Person"
-    ],
-    "schema:name": ":unav"
-  },
+  "schema:creator": [
+    {
+      "@type": [
+        "schema:Person"
+      ],
+      "schema:name": ":unav"
+    }
+  ],
   "schema:measurementTechnique": [
     {
       "@type": [

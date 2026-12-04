@@ -13,7 +13,8 @@ The CDIF profiles it composes are CDIF 2.0 (`core/2.0`, `discovery/2.0`,
 `data_description/2.0`, `data_structure/2.0`, `manifest/2.0`): CDIF went
 from 1.1 straight to 2.0, and there is no CDIF 1.2. The XAS tiers stay 1.2.
 The two converters emit CDIF 1.1, for XAS-CDIF 1.1; the converter examples
-here are their output with the CDIF conformance URIs moved to 2.0.
+here are their output with the CDIF conformance URIs moved to 2.0 and
+the dataset's `schema:creator` wrapped in an array, as 2.0 requires.
 
 ## Conformance URI
 

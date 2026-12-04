@@ -147,12 +147,14 @@
     "http://www.opengis.net/def/nil/OGC/0/missing"
   ],
   "schema:description": "X-ray absorption spectroscopy measurement, CeO2, read from a XDI file. Conversion notes: temperature reported as \"room temperature\".",
-  "schema:creator": {
-    "@type": [
-      "schema:Person"
-    ],
-    "schema:name": ":unav"
-  },
+  "schema:creator": [
+    {
+      "@type": [
+        "schema:Person"
+      ],
+      "schema:name": ":unav"
+    }
+  ],
   "schema:measurementTechnique": [
     {
       "@type": [
