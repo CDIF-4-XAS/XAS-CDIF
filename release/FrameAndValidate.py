@@ -3,7 +3,7 @@
 # GENERATED FILE -- DO NOT EDIT.
 # Synced from CDIF/validation/tools/FrameAndValidate.py (the normative source).
 # Edit there, then run:  python tools/sync_frameandvalidate.py --apply
-# src-sha256: d27afe187938de0dd8f18050dcb3bd4bc612dab0ac1af0cee2d800625b33bb17
+# src-sha256: 14a3967d98b2274647c24e3332475b9b4ca3685be49cea56fed4f0d21963cd81
 # <<< CDIF-SYNC GENERATED <<<
 
 """
@@ -809,6 +809,14 @@ def remove_nulls_and_normalize(obj, parent_key=None):
             mt = result.get('schema:measurementTechnique')
             if mt is not None and not isinstance(mt, list):
                 result['schema:measurementTechnique'] = [mt]
+            # schema:creator is a JSON-LD @list object OR a plain array at every site
+            # that constrains it (the dataset, in 7 resolved schemas), so it cannot go
+            # in ARRAY_PROPERTIES, which would wrap the @list form too. Framing
+            # collapses a one-creator array to a bare agent, which is how 12 XAS
+            # release examples, correct on disk, failed here (mBB review V1).
+            cr = result.get('schema:creator')
+            if cr is not None and not isinstance(cr, list) and not (isinstance(cr, dict) and '@list' in cr):
+                result['schema:creator'] = [cr]
 
         # schema:about: array on manifest archive/part nodes (a part pointing at
         # the part it documents), but a single {@id} inside a schema:subjectOf
