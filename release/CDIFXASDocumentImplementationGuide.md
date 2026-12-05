@@ -10,14 +10,14 @@ a 1.1 document with instruments does not satisfy.
 
 `xasDocument/1.2` identifies this document profile; a record does not
 declare it in `dcterms:conformsTo` and nothing checks it. What a
-record's catalog record must declare is `core/2.0`, `discovery/2.0`,
+record's catalogue record must declare is `core/2.0`, `discovery/2.0`,
 `data_structure/2.0` and `xasCore/1.2`, plus `data_description/2.0`
 when `schema:variableMeasured` is non-empty and `manifest/2.0` when a
 distribution has parts (see [How to declare
 conformance](#how-to-declare-conformance)).
 
 This document describes the CDIF XAS Document Profile — a document-level
-profile for X-ray Absorption Spectroscopy datasets serialized as
+profile for X-ray Absorption Spectroscopy datasets serialised as
 schema.org / JSON-LD. It composes four CDIF 1.1 base profiles (Core,
 Discovery, Data Description, Data Structure) with two XAS-specific tiers
 (xasCore mandatory, xasOptional recommended). A conforming XAS document
@@ -57,10 +57,10 @@ interpret the spectrum.
 - [XAS SKOS glossary](#xas-skos-glossary)
 - [Producer resilience patterns](#producer-resilience-patterns)
   - [Shape safety nets for name-or-identifier constraints](#shape-safety-nets-for-name-or-identifier-constraints)
-  - [Blank-node identifier materialization](#blank-node-identifier-materialization)
+  - [Blank-node identifier materialisation](#blank-node-identifier-materialisation)
   - [Array-labels-line column back-fill](#array-labels-line-column-back-fill)
-  - [XDI header-key case normalization](#xdi-header-key-case-normalization)
-  - [Datetime ISO 8601 normalization](#datetime-iso-8601-normalization)
+  - [XDI header-key case normalisation](#xdi-header-key-case-normalisation)
+  - [Datetime ISO 8601 normalisation](#datetime-iso-8601-normalisation)
 - [Complete examples](#complete-examples)
 - [Framing + JSON Schema validation](#framing--json-schema-validation)
 - [SHACL validation](#shacl-validation)
@@ -71,7 +71,7 @@ interpret the spectrum.
 
 | Component | Conformance URI | Contribution |
 |-----------|-----------------|--------------|
-| CDIF Core | `cdif/core/2.0` | Mandatory dataset discovery (identifier, name, license, dateModified, url-or-distribution, catalog record) |
+| CDIF Core | `cdif/core/2.0` | Mandatory dataset discovery (identifier, name, license, dateModified, url-or-distribution, catalogue record) |
 | CDIF Discovery | `cdif/discovery/2.0` | Optional discovery (creator, contributor, spatial/temporal coverage, keywords, etc.) |
 | CDIF Data Description | `cdif/data_description/2.0` | `schema:variableMeasured` (measured variables and their semantics) |
 | CDIF Data Structure | `cdif/data_structure/2.0` | `cdi:isStructuredBy` (physical / logical / tabular structure) |
@@ -85,7 +85,7 @@ documents](#related-documents)).
 
 ## How to declare conformance
 
-Every valid XAS document places a `schema:subjectOf` catalog record on the
+Every valid XAS document places a `schema:subjectOf` catalogue record on the
 root Dataset, and that record declares conformance to these five URIs:
 
 ```json
@@ -126,7 +126,7 @@ The information model for the CDIF base profiles is defined in the
 [CDIF book](https://cross-domain-interoperability-framework.github.io/cdifbook/).
 The XAS extension model is documented in the mBB source at
 [`_sources/xasProperties/`](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/tree/main/_sources/xasProperties)
-and summarized below. Naming, cardinalities, and required-vs-optional
+and summarised below. Naming, cardinalities, and required-vs-optional
 distinctions are the authoritative source of truth in the release-repo
 JSON Schema (`cdifXASDocumentResolvedSchema.json`) and SHACL rules
 (`xasDocumentRules.shacl`).
@@ -134,7 +134,7 @@ JSON Schema (`cdifXASDocumentResolvedSchema.json`) and SHACL rules
 An XAS document describes:
 
 1. **A dataset** (`schema:Dataset` root) — discoverable metadata (name,
-   identifier, license, access), the same shape any CDIF document uses.
+   identifier, licence, access), the same shape any CDIF document uses.
 2. **Its measured variables** — `schema:variableMeasured` items describing
    what was recorded (monochromator energy, incident intensity,
    transmitted intensity, etc.) with their propertyIDs pointing at XAS
@@ -146,7 +146,7 @@ An XAS document describes:
 4. **How it was generated** — a `prov:wasGeneratedBy` activity of type
    `xas:analysisevent` whose `schema:instrument` array lists the beamline,
    X-ray source and monochromator.
-5. **What was analyzed** — a `schema:object` sample entity typed as
+5. **What was analysed** — a `schema:object` sample entity typed as
    `MaterialSample` with iSample additionalType and (optionally)
    physico-chemical additionalProperty entries.
 
@@ -160,7 +160,7 @@ for the full discussion.
 ### JSON-LD @type
 
 Every graph node has a `@type` that specifies its `rdf:type` and drives
-expected properties. `@type` is always serialized as an array to allow
+expected properties. `@type` is always serialised as an array to allow
 extensions to add typing. The XAS profile uses these primary types:
 
 - `schema:Dataset` — the root
@@ -184,13 +184,13 @@ references are `{"@id": "..."}` objects:
 ### URI-shape values in propertyID and additionalType
 
 `schema:propertyID` and `schema:additionalType` follow a JSON-LD IRI
-serialization policy enforced by SHACL: if the value's lexical form
-matches a URI or CURIE (`scheme:localname`), it MUST be serialized as
+serialisation policy enforced by SHACL: if the value's lexical form
+matches a URI or CURIE (`scheme:localname`), it MUST be serialised as
 `{"@id": "..."}`, not as a string literal. Free-label strings
 (`"temperature"`, `"MaterialSample"`) remain valid as strings.
 `schema:DefinedTerm` objects also satisfy the shape, but only when typed
 `@type: schema:DefinedTerm` (the shape uses `sh:class`; an untyped
-object fails). Purpose: URI-shape strings serialized as literals
+object fails). Purpose: URI-shape strings serialised as literals
 do not participate in RDF entailment as resource references, which
 defeats interoperability.
 
@@ -215,7 +215,7 @@ never have to special-case a scalar.
 ### Namespace prefixes and JSON validation
 
 The XAS JSON Schema validates one Dataset record at a time. Multi-record
-bundles serialized as `{"@graph": [...]}` fail JSON Schema validation
+bundles serialised as `{"@graph": [...]}` fail JSON Schema validation
 because `@graph` is not in the schema's property list; use the frame
 (`cdifXASDocument-frame.jsonld`) and the accompanying `FrameAndValidate.py`
 to extract the Dataset from a graph before validating.
@@ -382,13 +382,13 @@ data provider) but is not required.
 
 An XAS document MUST carry a `prov:wasGeneratedBy` array, and at least
 one of its activities MUST be an XAS analysis event. Other CDIF
-provenance activities, such as a later normalization or fitting step,
+provenance activities, such as a later normalisation or fitting step,
 may sit beside it in the same array; the XAS requirements below apply
 to the analysis event only. The analysis event has:
 
 - `@type`: `["schema:Action", "prov:Activity"]`
 - `schema:additionalType`: `[{"@id": "xas:analysisevent"}]`
-- `schema:object` (recommended): the material sample being analyzed. The
+- `schema:object` (recommended): the material sample being analysed. The
   schema does not require it, but when present it must be an
   [xasSample](#sample-entity-schemaobject)
 - `schema:startTime` (recommended), and `schema:endTime` where the source
@@ -530,7 +530,7 @@ way. `xas:facility` was not retired.
 
 The exact XAS local names are documented in the
 [XAS SKOS glossary](#xas-skos-glossary). NeXus-ontology `nxs:Field/NX*/*`
-paths are recognized in the SKOS mappings and may also be used as
+paths are recognised in the SKOS mappings and may also be used as
 `schema:propertyID` values.
 
 ### Sample entity (`schema:object`)
@@ -771,7 +771,7 @@ dataset description's conversion notes, so the padding is never mistaken
 for the file's own wording. The shape now requires only a non-empty
 name, so `Cu` validates as written and the padding is no longer needed.
 
-### Blank-node identifier materialization
+### Blank-node identifier materialisation
 
 JSON-LD framing typically leaves blank-node `@id` values in the `_:xxx`
 syntax (e.g. `"@id": "_:b14"`). This is valid RDF but fails plain-JSON
@@ -799,14 +799,14 @@ declarations.
 
 Fix: at parse time, capture the last `#`-prefixed comment line before
 the first data row. If the graph has no `cdi:Column` subject after
-header parsing, synthesize one `cdi:Column_N` per whitespace-separated
+header parsing, synthesise one `cdi:Column_N` per whitespace-separated
 token in that line, each carrying the token as its
 `skos:definition`. Downstream mapping produces a complete data
 structure from the array-labels alone.
 
-### XDI header-key case normalization
+### XDI header-key case normalisation
 
-XDI/1.0 canonicalizes header keys as capitalized-namespace +
+XDI/1.0 canonicalises header keys as capitalised-namespace +
 lowercase-field (`Facility.name`, `Beamline.name`, `Mono.d_spacing`).
 Real files often use inconsistent case (`Facility.Name`, `Beamline.Name`,
 `Mono.D_Spacing`, `Scan.Start_Time`) which never populates the
@@ -822,22 +822,22 @@ if '.' in compound_key:
 ```
 
 Keep the first segment as-is (the namespace/class name — `Beamline`,
-`Mono`, `Facility` are capitalized in the mapping's RDF vocabulary);
+`Mono`, `Facility` are capitalised in the mapping's RDF vocabulary);
 lowercase everything after the first dot.
 
-### Datetime ISO 8601 normalization
+### Datetime ISO 8601 normalisation
 
 `Scan.start_time` and `Scan.end_time` map to schema.org datetime slots
 that require strict ISO 8601 with `T` separator. Real files carry
 these in space-separated ISO (`2008-04-10 21:58:50`), slash-date
 (`2001/06/26 22:27:31`), US m/d/y, date-only, and basic-ISO
-(`20080410T215850`) forms. Normalize at parse time (Python 3.11+
+(`20080410T215850`) forms. Normalise at parse time (Python 3.11+
 `datetime.fromisoformat` handles the space-separated form; the other
 forms fall through to explicit `strptime` patterns). Unparseable
 values pass through unchanged. Neither the JSON Schema nor the SHACL
 checks the format of these two slots (see [When the measurement
 happened](#when-the-measurement-happened-and-where-that-goes)), so this
-normalization is what keeps them parseable; validation will not catch a
+normalisation is what keeps them parseable; validation will not catch a
 non-strict value.
 
 
@@ -857,12 +857,12 @@ validated clean against `cdifXASDocumentResolvedSchema.json` and
 - **`valid.jsonld`** — same minimal Cu-metal file, kept as a
   regression-test fixture (should always be VALID).
 - **`262875_PtSn_OCO_Abu_1.jsonld`** — real-world Diamond B18 output.
-  Exercises every producer-side resilience pattern (case-normalization,
+  Exercises every producer-side resilience pattern (case-normalisation,
   case-mismatched Facility/Beamline headers back-filled from
-  `Facility.Name`/`Beamline.Name`, `Mono.d_spacing` synthesized as
+  `Facility.Name`/`Beamline.Name`, `Mono.d_spacing` synthesised as
   `":unav"`, placeholder creator, placeholder distribution URL).
 - **`Se_Na2SeO4_rt_01.jsonld`** — noncompliant XDI (capital-N
-  namespaced keys) demonstrating the case-normalization pattern —
+  namespaced keys) demonstrating the case-normalisation pattern —
   real `Beamline.Name` and `Facility.Name` content flows through.
 - **`valid_angle_dspacing.jsonld`** — angle-abscissa fixture: the
   abscissa is monochromator angle rather than energy, which is what
@@ -905,7 +905,7 @@ python FrameAndValidate.py examples/exampleCDIFxas.json --validate
 ```
 
 The script frames the input against `cdifXASDocument-frame.jsonld` (which
-extracts the Dataset node from `@graph` bundles and standardizes the
+extracts the Dataset node from `@graph` bundles and standardises the
 key ordering) and then runs the JSON Schema check against
 `cdifXASDocumentResolvedSchema.json`.
 
