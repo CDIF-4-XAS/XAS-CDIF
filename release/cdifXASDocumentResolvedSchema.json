@@ -119,7 +119,7 @@
       "description": "identifiers for datatypes from other vocabularies (not schema.org) that apply to this metadata.",
       "type": "array",
       "items": {
-        "$ref": "#/$defs/cdifConceptOrTermOrString"
+        "$ref": "#/$defs/additionalTypeValue"
       }
     },
     "schema:sameAs": {
@@ -249,7 +249,7 @@
                     "type": "array",
                     "description": "Domain-specific type classification for this distribution: what KIND of thing the file is, beyond its MIME type. schema:encodingFormat says how to parse the bytes; this says what they are. A plain string is accepted, but a schema:DefinedTerm carrying schema:inDefinedTermSet is preferred where the value comes from a controlled vocabulary, so the vocabulary travels with the data rather than being asserted only in a profile.",
                     "items": {
-                      "$ref": "#/$defs/cdifConceptOrTermOrString"
+                      "$ref": "#/$defs/additionalTypeValue"
                     }
                   },
                   "schema:contentSize": {
@@ -1162,7 +1162,7 @@
                 "type": "array",
                 "description": "Domain-specific type classification for this distribution: what KIND of thing the file is, beyond its MIME type. schema:encodingFormat says how to parse the bytes; this says what they are. A plain string is accepted, but a schema:DefinedTerm carrying schema:inDefinedTermSet is preferred where the value comes from a controlled vocabulary, so the vocabulary travels with the data rather than being asserted only in a profile.",
                 "items": {
-                  "$ref": "#/$defs/cdifConceptOrTermOrString"
+                  "$ref": "#/$defs/additionalTypeValue"
                 }
               },
               "schema:contentSize": {
@@ -2358,7 +2358,7 @@
                     "description": "Domain type(s) for the activity; must include xas:analysisevent (an XAS analysis event).",
                     "type": "array",
                     "items": {
-                      "$ref": "#/$defs/cdifConceptOrTermOrString"
+                      "$ref": "#/$defs/additionalTypeValue"
                     },
                     "contains": {
                       "type": "object",
@@ -2431,7 +2431,7 @@
                                   "description": "Domain-specific type classifications. Should include a scientific instrument type URI (e.g. wd:Q3099911 for Wikidata scientific instrument).",
                                   "type": "array",
                                   "items": {
-                                    "$ref": "#/$defs/cdifConceptOrTermOrString"
+                                    "$ref": "#/$defs/additionalTypeValue"
                                   },
                                   "minItems": 1
                                 },
@@ -2685,7 +2685,7 @@
                                 "schema:additionalType": {
                                   "type": "array",
                                   "items": {
-                                    "$ref": "#/$defs/cdifConceptOrTermOrString"
+                                    "$ref": "#/$defs/additionalTypeValue"
                                   },
                                   "minItems": 1,
                                   "uniqueItems": true,
@@ -2886,7 +2886,7 @@
                       "schema:additionalType": {
                         "type": "array",
                         "items": {
-                          "$ref": "#/$defs/cdifConceptOrTermOrString"
+                          "$ref": "#/$defs/additionalTypeValue"
                         },
                         "minItems": 2,
                         "uniqueItems": true,
@@ -3223,7 +3223,7 @@
                   "schema:additionalType": {
                     "type": "array",
                     "items": {
-                      "$ref": "#/$defs/cdifConceptOrTermOrString"
+                      "$ref": "#/$defs/additionalTypeValue"
                     },
                     "minItems": 2,
                     "uniqueItems": true,
@@ -3331,7 +3331,7 @@
           "type": "array",
           "description": "Additional type assertions for the catalog record node. Must include the IRI reference {\"@id\": \"dcat:CatalogRecord\"}. The string \"dcat:CatalogRecord\" does not count: in JSON-LD a string is a literal, not the dcat:CatalogRecord class, so it would not mark the node as a catalog record. Other types may be added.",
           "items": {
-            "$ref": "#/$defs/cdifConceptOrTermOrString"
+            "$ref": "#/$defs/additionalTypeValue"
           },
           "contains": {
             "type": "object",
@@ -5166,7 +5166,7 @@
         "schema:additionalType": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/cdifConceptOrTermOrString"
+            "$ref": "#/$defs/additionalTypeValue"
           }
         },
         "schema:name": {
@@ -5416,7 +5416,7 @@
           "description": "Domain-specific type classifications for this place (e.g. facility type,laboratory classification, feature type).",
           "type": "array",
           "items": {
-            "$ref": "#/$defs/cdifConceptOrTermOrString"
+            "$ref": "#/$defs/additionalTypeValue"
           }
         },
         "schema:name": {
@@ -6102,6 +6102,33 @@
         "schema:value"
       ]
     },
+    "additionalTypeValue": {
+      "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/ObjectReference"
+        },
+        {
+          "$ref": "#/$defs/DefinedTerm"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "object",
+              "required": [
+                "@id"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "SentinelValueDomain": {
       "type": "object",
       "description": "Specification of possible sentinel values used by a variable. Sentinel values are special values used to indicate various invalid conditions for a variable, e.g. below detection, missing value.",
@@ -6298,7 +6325,7 @@
                             "schema:additionalType": {
                               "type": "array",
                               "items": {
-                                "$ref": "#/$defs/cdifConceptOrTermOrString"
+                                "$ref": "#/$defs/additionalTypeValue"
                               },
                               "contains": {
                                 "type": "object",
@@ -6777,7 +6804,7 @@
                             "schema:additionalType": {
                               "type": "array",
                               "items": {
-                                "$ref": "#/$defs/cdifConceptOrTermOrString"
+                                "$ref": "#/$defs/additionalTypeValue"
                               },
                               "contains": {
                                 "type": "object",
@@ -8873,7 +8900,7 @@
           "description": "Component type classification.",
           "type": "array",
           "items": {
-            "$ref": "#/$defs/cdifConceptOrTermOrString"
+            "$ref": "#/$defs/additionalTypeValue"
           }
         },
         "schema:additionalProperty": {
@@ -9109,7 +9136,7 @@
                 "description": "Domain-specific type classifications. Should include a scientific instrument type URI (e.g. wd:Q3099911 for Wikidata scientific instrument).",
                 "type": "array",
                 "items": {
-                  "$ref": "#/$defs/cdifConceptOrTermOrString"
+                  "$ref": "#/$defs/additionalTypeValue"
                 },
                 "minItems": 1
               },
@@ -10090,7 +10117,7 @@
         "schema:additionalType": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/cdifConceptOrTermOrString"
+            "$ref": "#/$defs/additionalTypeValue"
           },
           "description": "Further classification of this step: an @id reference to a concept (e.g. an activity in the CDIF provenance activity vocabulary, https://w3id.org/cdif/concepts/provenance/activity/), a schema:DefinedTerm, or a string label (e.g. bios:LabProcess for a wet-lab step, schema:CreateAction for a step that produces something)."
         },
