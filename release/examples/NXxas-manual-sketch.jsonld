@@ -43,20 +43,20 @@
           "@id": "nxs:applications/NXxas.html"
         }
       ],
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "ex:DV/NXxas-manual-sketch/structure/1",
         "@type": [
           "cdi:DimensionalDataStructure"
         ],
         "schema:name": "NXxas-manual-sketch structure 1",
         "schema:description": "shared by 1 of 1 entries",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@id": "ex:DV/NXxas-manual-sketch/1/dsc/incidentintensity",
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/NXxas-manual-sketch/rv/incidentintensity",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -71,9 +71,9 @@
               "@type": [
                 "cdif:LocatorMapping"
               ],
-              "cdi:locator": "/entry/instrument/I0/data",
+              "cdif:locator": "/entry/instrument/I0/data",
               "cdif:physicalDataType": "xsd:decimal",
-              "cdif:formats_InstanceVariable": {
+              "cdif:formatsInstanceVariable": {
                 "@id": "ex:DV/NXxas-manual-sketch/iv/incidentintensity"
               }
             }
@@ -83,7 +83,7 @@
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/NXxas-manual-sketch/rv/monochromatorenergy",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -98,9 +98,9 @@
               "@type": [
                 "cdif:LocatorMapping"
               ],
-              "cdi:locator": "/entry/monochromator/energy",
+              "cdif:locator": "/entry/monochromator/energy",
               "cdif:physicalDataType": "xsd:decimal",
-              "cdif:formats_InstanceVariable": {
+              "cdif:formatsInstanceVariable": {
                 "@id": "ex:DV/NXxas-manual-sketch/iv/monochromatorenergy"
               }
             }
@@ -110,7 +110,7 @@
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/NXxas-manual-sketch/rv/temperature",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -125,9 +125,9 @@
               "@type": [
                 "cdif:LocatorMapping"
               ],
-              "cdi:locator": "/entry/sample/temperature",
+              "cdif:locator": "/entry/sample/temperature",
               "cdif:physicalDataType": "xsd:decimal",
-              "cdif:formats_InstanceVariable": {
+              "cdif:formatsInstanceVariable": {
                 "@id": "ex:DV/NXxas-manual-sketch/iv/temperature"
               }
             }
@@ -323,7 +323,7 @@
         }
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/NXxas-manual-sketch/rv/incidentintensity"
       },
       "schema:unitText": "counts"
@@ -342,7 +342,7 @@
         }
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/NXxas-manual-sketch/rv/monochromatorenergy"
       },
       "schema:unitText": "eV"
@@ -361,7 +361,7 @@
         }
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/NXxas-manual-sketch/rv/temperature"
       },
       "schema:unitText": "K"

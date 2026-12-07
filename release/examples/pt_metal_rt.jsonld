@@ -43,20 +43,20 @@
           "@id": "nxs:applications/NXxas.html"
         }
       ],
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "ex:DV/pt_metal_rt/structure/1",
         "@type": [
           "cdi:DimensionalDataStructure"
         ],
         "schema:name": "pt_metal_rt structure 1",
         "schema:description": "shared by 1 of 1 entries",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@id": "ex:DV/pt_metal_rt/1/dsc/absorptioncoefficient",
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/absorptioncoefficient",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -71,9 +71,9 @@
               "@type": [
                 "cdif:LocatorMapping"
               ],
-              "cdi:locator": "/entry/data/mutrans",
+              "cdif:locator": "/entry/data/mutrans",
               "cdif:physicalDataType": "xsd:decimal",
-              "cdif:formats_InstanceVariable": {
+              "cdif:formatsInstanceVariable": {
                 "@id": "ex:DV/pt_metal_rt/iv/absorptioncoefficient"
               }
             }
@@ -83,7 +83,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/incidentintensity",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -98,9 +98,9 @@
               "@type": [
                 "cdif:LocatorMapping"
               ],
-              "cdi:locator": "/entry/instrument/i0/data",
+              "cdif:locator": "/entry/instrument/i0/data",
               "cdif:physicalDataType": "xsd:decimal",
-              "cdif:formats_InstanceVariable": {
+              "cdif:formatsInstanceVariable": {
                 "@id": "ex:DV/pt_metal_rt/iv/incidentintensity"
               }
             }
@@ -110,7 +110,7 @@
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/monochromatorenergy",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -125,9 +125,9 @@
               "@type": [
                 "cdif:LocatorMapping"
               ],
-              "cdi:locator": "/entry/instrument/monochromator/energy",
+              "cdif:locator": "/entry/instrument/monochromator/energy",
               "cdif:physicalDataType": "xsd:decimal",
-              "cdif:formats_InstanceVariable": {
+              "cdif:formatsInstanceVariable": {
                 "@id": "ex:DV/pt_metal_rt/iv/monochromatorenergy"
               }
             }
@@ -137,7 +137,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/transmittedintensity",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -152,9 +152,9 @@
               "@type": [
                 "cdif:LocatorMapping"
               ],
-              "cdi:locator": "/entry/instrument/itrans/data",
+              "cdif:locator": "/entry/instrument/itrans/data",
               "cdif:physicalDataType": "xsd:decimal",
-              "cdif:formats_InstanceVariable": {
+              "cdif:formatsInstanceVariable": {
                 "@id": "ex:DV/pt_metal_rt/iv/transmittedintensity"
               }
             }
@@ -416,7 +416,7 @@
         }
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/absorptioncoefficient"
       }
     },
@@ -434,7 +434,7 @@
         }
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/incidentintensity"
       }
     },
@@ -452,7 +452,7 @@
         }
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/monochromatorenergy"
       },
       "schema:unitText": "eV"
@@ -471,7 +471,7 @@
         }
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/transmittedintensity"
       }
     }

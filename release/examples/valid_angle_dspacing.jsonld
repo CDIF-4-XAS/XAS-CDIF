@@ -51,23 +51,23 @@
         "cdi:TabularTextDataSet",
         "schema:DataDownload"
       ],
-      "cdi:arrayBase": 1,
-      "cdi:commentPrefix": "#",
-      "cdi:hasHeader": true,
-      "cdi:isDelimited": false,
-      "cdi:isFixedWidth": true,
-      "cdi:isStructuredBy": {
+      "cdif:arrayBase": 1,
+      "cdif:commentPrefix": "#",
+      "cdif:hasHeader": true,
+      "cdif:isDelimited": false,
+      "cdif:isFixedWidth": true,
+      "cdif:isStructuredBy": {
         "@id": "ex:struct/DV/valid_angle_dspacing",
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@id": "ex:struct/DV/valid_angle_dspacing/comp/Column_1",
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/valid_angle_dspacing/rv/Column_1",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -80,7 +80,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/valid_angle_dspacing/rv/Column_2",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -90,7 +90,7 @@
           }
         ]
       },
-      "cdi:skipInitialSpace": true,
+      "cdif:skipInitialSpace": true,
       "dcterms:conformsTo": [
         {
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
@@ -107,10 +107,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/valid_angle_dspacing/iv/Column_1"
           },
           "cdif:index": 1,
@@ -121,10 +121,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 16,
-          "cdi:minimumLength": 16,
+          "cdif:maximumLength": 16,
+          "cdif:minimumLength": 16,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/valid_angle_dspacing/iv/Column_2"
           },
           "cdif:index": 2,
@@ -227,7 +227,7 @@
         }
       ],
       "schema:unitText": "deg",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/valid_angle_dspacing/rv/Column_1"
       }
     },
@@ -243,7 +243,7 @@
           "@id": "xas:absorptioncoefficient"
         }
       ],
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/valid_angle_dspacing/rv/Column_2"
       }
     }

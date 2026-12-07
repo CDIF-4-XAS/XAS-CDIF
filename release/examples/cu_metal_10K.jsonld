@@ -43,20 +43,20 @@
           "@id": "nxs:applications/NXxas.html"
         }
       ],
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "ex:DV/cu_metal_10K/structure/1",
         "@type": [
           "cdi:DimensionalDataStructure"
         ],
         "schema:name": "cu_metal_10K structure 1",
         "schema:description": "shared by 1 of 1 entries",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@id": "ex:DV/cu_metal_10K/1/dsc/monochromatorenergy",
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/cu_metal_10K/rv/monochromatorenergy",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -71,9 +71,9 @@
               "@type": [
                 "cdif:LocatorMapping"
               ],
-              "cdi:locator": "/entry/instrument/monochromator/energy",
+              "cdif:locator": "/entry/instrument/monochromator/energy",
               "cdif:physicalDataType": "xsd:decimal",
-              "cdif:formats_InstanceVariable": {
+              "cdif:formatsInstanceVariable": {
                 "@id": "ex:DV/cu_metal_10K/iv/monochromatorenergy"
               }
             }
@@ -303,7 +303,7 @@
         }
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/cu_metal_10K/rv/monochromatorenergy"
       },
       "schema:unitText": "eV"

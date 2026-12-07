@@ -51,23 +51,23 @@
         "cdi:TabularTextDataSet",
         "schema:DataDownload"
       ],
-      "cdi:arrayBase": 1,
-      "cdi:commentPrefix": "#",
-      "cdi:hasHeader": true,
-      "cdi:isDelimited": false,
-      "cdi:isFixedWidth": true,
-      "cdi:isStructuredBy": {
+      "cdif:arrayBase": 1,
+      "cdif:commentPrefix": "#",
+      "cdif:hasHeader": true,
+      "cdif:isDelimited": false,
+      "cdif:isFixedWidth": true,
+      "cdif:isStructuredBy": {
         "@id": "ex:struct/DV/Se_Na2SeO4_rt_01",
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@id": "ex:struct/DV/Se_Na2SeO4_rt_01/comp/Column_1",
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/Se_Na2SeO4_rt_01/rv/Column_1",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -80,7 +80,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/Se_Na2SeO4_rt_01/rv/Column_2",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -93,7 +93,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/Se_Na2SeO4_rt_01/rv/Column_3",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -103,7 +103,7 @@
           }
         ]
       },
-      "cdi:skipInitialSpace": true,
+      "cdif:skipInitialSpace": true,
       "dcterms:conformsTo": [
         {
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
@@ -120,10 +120,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 12,
-          "cdi:minimumLength": 12,
+          "cdif:maximumLength": 12,
+          "cdif:minimumLength": 12,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/Se_Na2SeO4_rt_01/iv/Column_1"
           },
           "cdif:index": 1,
@@ -134,10 +134,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 12,
-          "cdi:minimumLength": 12,
+          "cdif:maximumLength": 12,
+          "cdif:minimumLength": 12,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/Se_Na2SeO4_rt_01/iv/Column_2"
           },
           "cdif:index": 2,
@@ -148,10 +148,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 13,
-          "cdi:minimumLength": 13,
+          "cdif:maximumLength": 13,
+          "cdif:minimumLength": 13,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/Se_Na2SeO4_rt_01/iv/Column_3"
           },
           "cdif:index": 3,
@@ -254,7 +254,7 @@
         }
       ],
       "schema:unitText": "eV",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/Se_Na2SeO4_rt_01/rv/Column_1"
       }
     },
@@ -270,7 +270,7 @@
           "@id": "xas:transmittedintensity"
         }
       ],
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/Se_Na2SeO4_rt_01/rv/Column_2"
       }
     },
@@ -286,7 +286,7 @@
           "@id": "xas:incidentintensity"
         }
       ],
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/Se_Na2SeO4_rt_01/rv/Column_3"
       }
     }

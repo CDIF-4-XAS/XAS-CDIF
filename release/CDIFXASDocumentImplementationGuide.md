@@ -74,7 +74,7 @@ interpret the spectrum.
 | CDIF Core | `cdif/core/2.0` | Mandatory dataset discovery (identifier, name, license, dateModified, url-or-distribution, catalogue record) |
 | CDIF Discovery | `cdif/discovery/2.0` | Optional discovery (creator, contributor, spatial/temporal coverage, keywords, etc.) |
 | CDIF Data Description | `cdif/data_description/2.0` | `schema:variableMeasured` (measured variables and their semantics) |
-| CDIF Data Structure | `cdif/data_structure/2.0` | `cdi:isStructuredBy` (physical / logical / tabular structure) |
+| CDIF Data Structure | `cdif/data_structure/2.0` | `cdif:isStructuredBy` (physical / logical / tabular structure) |
 | XAS Core | `cdif/xasCore/1.2` | XAS-mandatory analysis activity, instruments, technique; sample shape |
 | XAS Optional | `cdif/xasOptional/1.2` | XAS-recommended: data-array variables, beamline-operational and sample physico-chemical additionalProperty vocabularies |
 
@@ -107,7 +107,7 @@ root Dataset, and that record declares conformance to these five URIs:
 ```
 
 A document whose distribution has `schema:hasPart` entries (see [Where
-`cdi:isStructuredBy` belongs](#where-cdiisstructuredby-belongs)) is a
+`cdif:isStructuredBy` belongs](#where-cdifisstructuredby-belongs)) is a
 manifest and MUST also declare `https://w3id.org/cdif/manifest/2.0`; the
 schema requires it whenever any distribution has parts.
 
@@ -139,7 +139,7 @@ An XAS document describes:
    what was recorded (monochromator energy, incident intensity,
    transmitted intensity, etc.) with their propertyIDs pointing at XAS
    SKOS concepts.
-3. **Its physical structure** — via `cdi:isStructuredBy` and
+3. **Its physical structure** — via `cdif:isStructuredBy` and
    `cdif:hasPhysicalMapping` on the distribution, tying each column to a
    RepresentedVariable and InstanceVariable so the file can be parsed
    deterministically.
@@ -262,16 +262,16 @@ The Data Description profile adds:
 
 The Data Structure profile adds:
 
-- `cdi:isStructuredBy`: a `cdi:DataStructure` (Wide, Long, or Cube) with
-  `cdi:has_DataStructureComponent` entries. **Where it goes depends on
+- `cdif:isStructuredBy`: a `cdi:DataStructure` (Wide, Long, or Cube) with
+  `cdif:hasDataStructureComponent` entries. **Where it goes depends on
   what it describes** — see below.
 - `cdif:hasPhysicalMapping` on the `schema:DataDownload`: one mapping per
   variable, saying where its values sit in the file, each with a
-  `cdif:formats_InstanceVariable` back-reference. A text column is a
+  `cdif:formatsInstanceVariable` back-reference. A text column is a
   `cdif:TextMapping` and a path into a container is a
   `cdif:LocatorMapping` — see below.
 
-#### Where `cdi:isStructuredBy` belongs
+#### Where `cdif:isStructuredBy` belongs
 
 A structure describes the layout of one set of data, so it is asserted
 about exactly that:
@@ -303,7 +303,7 @@ not on which format it is:
 | the values are addressed by | subclass | carries |
 |---|---|---|
 | a position in a line of text | `cdif:TextMapping` | `cdif:index`, and the field width |
-| a path into a container | `cdif:LocatorMapping` | `cdi:locator` |
+| a path into a container | `cdif:LocatorMapping` | `cdif:locator` |
 
 A text column is a position, so `cdif:index` — the 1-based column —
 **always** applies, and a locator does not: a column number is not a
@@ -313,7 +313,7 @@ is only actionable through a reader that can open the container, such as
 h5py, and there is no column to index.
 
 **State the field width from what the file shows, not from what the
-format allows.** Give `cdi:minimumLength` and `cdi:maximumLength`
+format allows.** Give `cdif:minimumLength` and `cdif:maximumLength`
 measured over the data rows:
 
 - **equal** — every row puts the field in the same character range, so
@@ -338,8 +338,8 @@ and 35 are not. A profile-wide claim either way would be wrong for most
 of the corpus, which is why the rule is to measure per file.
 
 The profile has no start-position property, so index plus width is the
-whole of what can be said. `cdi:decimalPositions`, `cdi:nullSequence`
-and `cdi:numberPattern` are available on the same node where a producer
+whole of what can be said. `cdif:decimalPositions`, `cdif:nullSequence`
+and `cdif:numberPattern` are available on the same node where a producer
 knows them.
 
 #### Parts are datasets as well as media objects
@@ -564,10 +564,10 @@ For NeXus, `dcterms:conformsTo` names the application definition, e.g.
 `{ "@id": "nxs:applications/NXxas.html" }` (or the full
 `https://manual.nexusformat.org/classes/applications/NXxas.html`).
 
-`cdi:isStructuredBy` and `cdif:hasPhysicalMapping` on that distribution
+`cdif:isStructuredBy` and `cdif:hasPhysicalMapping` on that distribution
 supply the column-to-variable mapping expected by the Data Structure
 profile. An XDI file holds one spectrum, so the structure belongs to the
-distribution; see "Where `cdi:isStructuredBy` belongs" above for the
+distribution; see "Where `cdif:isStructuredBy` belongs" above for the
 multi-dataset case.
 
 ### Units on a variable (`schema:unitText`, `schema:unitCode`)
@@ -792,7 +792,7 @@ XDI/1.0 specifies both `# Column.N:` compound headers AND a
 whitespace-separated array-labels line immediately after `# ---`
 (header end). Real files frequently carry only the array-labels line.
 Without the `Column.N:` headers, the mapping produces no
-`cdi:Column` / `cdi:Column_N` triples, no `cdi:has_DataStructureComponent`,
+`cdi:Column` / `cdi:Column_N` triples, no `cdif:hasDataStructureComponent`,
 no `schema:variableMeasured` entries — which breaks the
 `cdifDataDescription/1.1` and `cdifDataStructure/1.1` conformance
 declarations.

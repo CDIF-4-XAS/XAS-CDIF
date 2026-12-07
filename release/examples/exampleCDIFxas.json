@@ -111,17 +111,48 @@
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
         }
       ],
-      "cdi:allowsDuplicates": false,
-      "cdi:isStructuredBy": {
+      "cdif:hasPhysicalMapping": [
+        {
+          "@type": [
+            "cdif:TextMapping"
+          ],
+          "cdif:index": 1,
+          "cdif:length": 12,
+          "cdif:formatsInstanceVariable": {
+            "@id": "#energy"
+          }
+        },
+        {
+          "@type": [
+            "cdif:TextMapping"
+          ],
+          "cdif:index": 3,
+          "cdif:length": 13,
+          "cdif:formatsInstanceVariable": {
+            "@id": "#i0"
+          }
+        },
+        {
+          "@type": [
+            "cdif:TextMapping"
+          ],
+          "cdif:index": 2,
+          "cdif:length": 12,
+          "cdif:formatsInstanceVariable": {
+            "@id": "#itrans"
+          }
+        }
+      ],
+      "cdif:isStructuredBy": {
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -129,54 +160,32 @@
               "cdif:name": [
                 "monochromator energy"
               ]
-            },
-            "cdi:has": {
-              "@type": [
-                "cdi:ValueMapping"
-              ],
-              "cdi:hasIndex": 1,
-              "cdi:length": 12
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "#i0"
-            },
-            "cdi:has": {
-              "@type": [
-                "cdi:ValueMapping"
-              ],
-              "cdi:hasIndex": 3,
-              "cdi:length": 13
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "#itrans"
-            },
-            "cdi:has": {
-              "@type": [
-                "cdi:ValueMapping"
-              ],
-              "cdi:hasIndex": 2,
-              "cdi:length": 12
             }
           }
         ],
-        "cdi:allowsDuplicates": false,
-        "cdi:arrayBase": 1,
-        "cdi:commentPrefix": "#",
-        "cdi:hasHeader": true,
-        "cdi:headerRowCount": 27,
-        "cdi:skipInitialSpace": true,
-        "cdi:isDelimited": false,
-        "cdi:isFixedWidth": true
+        "cdif:arrayBase": 1,
+        "cdif:commentPrefix": "#",
+        "cdif:hasHeader": true,
+        "cdif:headerRowCount": 27,
+        "cdif:skipInitialSpace": true,
+        "cdif:isDelimited": false,
+        "cdif:isFixedWidth": true
       }
     }
   ],
@@ -730,8 +739,8 @@
       ],
       "schema:unitText": "eV",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:simpleUnitOfMeasure": "eV",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:simpleUnitOfMeasure": "eV",
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "#rv-energy"
       },
       "cdif:name": "energy",
@@ -755,7 +764,7 @@
       ],
       "schema:unitText": "counts",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {"@id": "xas:incidentintensity"}
       ],
       "cdif:name": "i0",
@@ -779,7 +788,7 @@
         "transmission intensity"
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {"@id": "xas:transmittedintensity"}
       ],
       "cdif:name": "itrans",
@@ -796,8 +805,8 @@
         "@type": [
           "schema:EntryPoint"
         ],
-        "cdi:encodingType": "text/html",
-        "cdif:name": "name of the proposal",
+        "schema:encodingFormat": "text/html",
+        "schema:name": "name of the proposal",
         "schema:url": "https://example.org/locatorForProposalText",
         "schema:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
       }

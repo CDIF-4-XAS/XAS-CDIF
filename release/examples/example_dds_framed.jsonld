@@ -70,23 +70,23 @@
         "cdi:TabularTextDataSet",
         "schema:DataDownload"
       ],
-      "cdi:arrayBase": 1,
-      "cdi:commentPrefix": "#",
-      "cdi:hasHeader": true,
-      "cdi:isDelimited": false,
-      "cdi:isFixedWidth": true,
-      "cdi:isStructuredBy": {
+      "cdif:arrayBase": 1,
+      "cdif:commentPrefix": "#",
+      "cdif:hasHeader": true,
+      "cdif:isDelimited": false,
+      "cdif:isFixedWidth": true,
+      "cdif:isStructuredBy": {
         "@id": "ex:struct/DV/BYSPHH",
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@id": "ex:struct/DV/BYSPHH/comp/Column_1",
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -101,7 +101,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -116,7 +116,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -131,7 +131,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -143,7 +143,7 @@
           }
         ]
       },
-      "cdi:skipInitialSpace": true,
+      "cdif:skipInitialSpace": true,
       "dcterms:conformsTo": [
         {
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
@@ -158,10 +158,10 @@
       "cdif:hasPhysicalMapping": [
         {
           "@id": "_:b0",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_1"
           },
           "cdif:index": 1,
@@ -169,10 +169,10 @@
         },
         {
           "@id": "_:b1",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_2"
           },
           "cdif:index": 2,
@@ -180,10 +180,10 @@
         },
         {
           "@id": "_:b2",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_3"
           },
           "cdif:index": 3,
@@ -191,10 +191,10 @@
         },
         {
           "@id": "_:b3",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_4"
           },
           "cdif:index": 4,
@@ -311,7 +311,7 @@
         }
       ],
       "schema:unitText": "eV",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_1"
       ]
     },
@@ -332,7 +332,7 @@
         }
       ],
       "schema:unitText": "",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_2"
       ]
     },
@@ -353,7 +353,7 @@
         }
       ],
       "schema:unitText": "",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_3"
       ]
     },
@@ -374,7 +374,7 @@
         }
       ],
       "schema:unitText": "",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_4"
       ]
     }

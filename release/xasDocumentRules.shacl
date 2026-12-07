@@ -209,6 +209,33 @@ cdifd:CDIFCollectionDownloadHasPartShape a sh:NodeShape ;
             }
         """ ] .
 
+cdifd:CDIFCollectionMemberShape a sh:NodeShape ;
+    sh:message "A Dataset that is part of a collection must have an @id that is a URI (IRI)" ;
+    sh:nodeKind sh:IRI ;
+    sh:property cdifd:accessProperty,
+        cdifd:creatorListMemberProperty,
+        cdifd:creatorProperty,
+        cdifd:creatorValueProperty,
+        cdifd:descriptionProperty,
+        cdifd:keywordsProperty,
+        cdifd:nameProperty,
+        cdifd:resourceIdentifierProperty,
+        cdifd:rightsProperty ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+        PREFIX schema: <http://schema.org/>
+        PREFIX dcat: <http://www.w3.org/ns/dcat#>
+        SELECT DISTINCT ?this
+        WHERE {
+          ?this a schema:Dataset .
+          MINUS { ?this schema:additionalType dcat:CatalogRecord . }
+          ?coll schema:hasPart ?this .
+          { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
+          FILTER NOT EXISTS { ?coll a schema:DataDownload }
+          FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
+        }
+      """ ] .
+
 cdifd:CDIFContactPointShape a sh:NodeShape ;
     sh:message "a contact point should give an e-mail address or a contact web page (schema:url); an e-mail address is strongly recommended" ;
     sh:or ( [ sh:property [ sh:minCount 1 ;
@@ -344,16 +371,18 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
               # individually accessible". The only way to satisfy it was to
               # invent metadata for a file nobody can fetch.
               #
-              # Scoped to parts of a DISTRIBUTION rather than to every object
-              # of schema:hasPart, deliberately: hasPart carries several
-              # different meanings in CDIF, and a member dataset of a
-              # collection IS an independently documented resource that should
-              # still be held to these requirements. Only a component of a
-              # packaged download is not. Same discipline as the exclusions
-              # above -- the documented resource is never reached this way.
+              # Member datasets of a collection are a separate case, below.
               FILTER NOT EXISTS {
                 ?dsd schema:distribution ?dist .
                 ?dist schema:hasPart ?this .
+              }
+              # Not a member dataset of a collection: cdifCore's CDIFCollectionMemberShape
+              # states what a member needs.
+              FILTER NOT EXISTS {
+                ?coll schema:hasPart ?this .
+                { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
+                FILTER NOT EXISTS { ?coll a schema:DataDownload }
+                FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
               }
             }
           """ ] .
@@ -796,31 +825,31 @@ cdifd:ConceptShape a sh:NodeShape ;
 
 cdifd:InstanceVariableRepresentedVariableExclusivityShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
-            sh:message "cdi:takesSubstantiveValuesFrom is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must be declared on the RepresentedVariable, not duplicated on the InstanceVariable." ;
-            sh:path cdi:takesSubstantiveValuesFrom ],
+            sh:message "cdif:takesSubstantiveValuesFrom is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must be declared on the RepresentedVariable, not duplicated on the InstanceVariable." ;
+            sh:path <https://w3id.org/cdif/takesSubstantiveValuesFrom> ],
         [ sh:maxCount 0 ;
-            sh:message "cdi:takesSentinelValuesFrom is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must be declared on the RepresentedVariable, not duplicated on the InstanceVariable." ;
-            sh:path cdi:takesSentinelValuesFrom ],
+            sh:message "cdif:takesSentinelValuesFrom is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must be declared on the RepresentedVariable, not duplicated on the InstanceVariable." ;
+            sh:path <https://w3id.org/cdif/takesSentinelValuesFrom> ],
         [ sh:maxCount 0 ;
-            sh:message "cdif:hasIntendedDataType is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
+            sh:message "cdif:hasIntendedDataType is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
             sh:path <https://w3id.org/cdif/hasIntendedDataType> ],
         [ sh:maxCount 0 ;
-            sh:message "cdif:describedUnitOfMeasure is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
+            sh:message "cdif:describedUnitOfMeasure is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
             sh:path <https://w3id.org/cdif/describedUnitOfMeasure> ],
         [ sh:maxCount 0 ;
-            sh:message "cdif:unitOfMeasureKind is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
+            sh:message "cdif:unitOfMeasureKind is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
             sh:path <https://w3id.org/cdif/unitOfMeasureKind> ],
         [ sh:maxCount 0 ;
-            sh:message "cdi:measures is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
-            sh:path cdi:measures ],
+            sh:message "cdif:measures is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
+            sh:path <https://w3id.org/cdif/measures> ],
         [ sh:maxCount 0 ;
-            sh:message "cdif:externalDefinition is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
+            sh:message "cdif:externalDefinition is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
             sh:path <https://w3id.org/cdif/externalDefinition> ],
         [ sh:maxCount 0 ;
-            sh:message "cdif:uses_Concept is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
-            sh:path <https://w3id.org/cdif/uses_Concept> ],
+            sh:message "cdif:usesConcept is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
+            sh:path <https://w3id.org/cdif/usesConcept> ],
         [ sh:maxCount 0 ;
-            sh:message "cdif:definition is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
+            sh:message "cdif:definition is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ;
             sh:path <https://w3id.org/cdif/definition> ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
@@ -829,7 +858,7 @@ cdifd:InstanceVariableRepresentedVariableExclusivityShape a sh:NodeShape ;
             SELECT DISTINCT ?this
             WHERE {
                 ?this a cdi:InstanceVariable .
-                ?this cdif:isDefinedBy_RepresentedVariable ?rv .
+                ?this cdif:isDefinedByRepresentedVariable ?rv .
                 FILTER ( isIRI(?rv) || isBlank(?rv) )
             }""" ] .
 
@@ -954,37 +983,37 @@ cdifd:catalogRecordTypeLiteralShape a sh:NodeShape ;
     sh:targetSubjectsOf schema:additionalType .
 
 cdifd:cdifCategoryStatisticShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:CategoryStatistics must carry a cdi:for reference to the Category it applies to." ;
+    sh:property [ sh:message "A cdi:CategoryStatistics must carry a cdif:for reference to the Category it applies to." ;
             sh:minCount 1 ;
-            sh:path cdi:for ;
+            sh:path <https://w3id.org/cdif/for> ;
             sh:severity sh:Violation ],
-        [ sh:message "A cdi:CategoryStatistics must carry at least one cdi:statistic entry." ;
+        [ sh:message "A cdi:CategoryStatistics must carry at least one cdif:statistic entry." ;
             sh:minCount 1 ;
-            sh:path cdi:statistic ;
+            sh:path <https://w3id.org/cdif/statistic> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:CategoryStatistics .
 
 cdifd:cdifDataStructure_DimensionalDataStructureShape a sh:NodeShape ;
     sh:property [ sh:message "A cdi:DimensionalDataStructure must have at least one cdi:DimensionComponent." ;
-            sh:path cdi:has_DataStructureComponent ;
+            sh:path <https://w3id.org/cdif/hasDataStructureComponent> ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:or ( [ sh:class cdi:DimensionComponent ] [ sh:not [ sh:property [ sh:minCount 1 ;
                                                 sh:path rdf:type ] ] ] ) ] ;
             sh:severity sh:Violation ],
-        [ sh:message "A cdi:DimensionalDataStructure must carry at least one cdi:has_DataStructureComponent." ;
+        [ sh:message "A cdi:DimensionalDataStructure must carry at least one cdif:hasDataStructureComponent." ;
             sh:minCount 1 ;
-            sh:path cdi:has_DataStructureComponent ;
+            sh:path <https://w3id.org/cdif/hasDataStructureComponent> ;
             sh:severity sh:Violation ],
         [ sh:message "A cdi:DimensionalDataStructure may not have Identifier, VariableDescriptor or VariableValue components." ;
             sh:not [ sh:or ( [ sh:class cdi:IdentifierComponent ] [ sh:class cdi:VariableDescriptorComponent ] [ sh:class cdi:VariableValueComponent ] ) ] ;
-            sh:path cdi:has_DataStructureComponent ;
+            sh:path <https://w3id.org/cdif/hasDataStructureComponent> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:DimensionalDataStructure .
 
 cdifd:cdifDataStructure_ForeignKeyShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdif:ForeignKey must carry cdif:references_PrimaryKey (an @id-reference to the key it points at); a foreign key that references nothing is not a foreign key." ;
+    sh:property [ sh:message "A cdif:ForeignKey must carry cdif:references (an @id-reference to the key it points at); a foreign key that references nothing is not a foreign key." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/references_PrimaryKey> ;
+            sh:path <https://w3id.org/cdif/references> ;
             sh:severity sh:Violation ],
         [ sh:message "A cdif:ForeignKey must carry at least one cdif:isComposedOf (a cdi:ComponentPosition naming a variable in the key)." ;
             sh:minCount 1 ;
@@ -993,28 +1022,28 @@ cdifd:cdifDataStructure_ForeignKeyShape a sh:NodeShape ;
     sh:targetClass <https://w3id.org/cdif/ForeignKey> .
 
 cdifd:cdifDataStructure_LongDataStructureShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:LongDataStructure must carry at least one cdi:has_DataStructureComponent." ;
+    sh:property [ sh:message "A cdi:LongDataStructure must carry at least one cdif:hasDataStructureComponent." ;
             sh:minCount 1 ;
-            sh:path cdi:has_DataStructureComponent ;
+            sh:path <https://w3id.org/cdif/hasDataStructureComponent> ;
             sh:severity sh:Violation ],
         [ sh:message "A cdi:LongDataStructure may not have Measure or Dimension components." ;
             sh:not [ sh:or ( [ sh:class cdi:MeasureComponent ] [ sh:class cdi:DimensionComponent ] ) ] ;
-            sh:path cdi:has_DataStructureComponent ;
+            sh:path <https://w3id.org/cdif/hasDataStructureComponent> ;
             sh:severity sh:Violation ],
         [ sh:message "A cdi:LongDataStructure must have exactly one IdentifierComponent." ;
-            sh:path cdi:has_DataStructureComponent ;
+            sh:path <https://w3id.org/cdif/hasDataStructureComponent> ;
             sh:qualifiedMaxCount 1 ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:class cdi:IdentifierComponent ] ;
             sh:severity sh:Violation ],
         [ sh:message "A cdi:LongDataStructure must have exactly one VariableDescriptorComponent." ;
-            sh:path cdi:has_DataStructureComponent ;
+            sh:path <https://w3id.org/cdif/hasDataStructureComponent> ;
             sh:qualifiedMaxCount 1 ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:class cdi:VariableDescriptorComponent ] ;
             sh:severity sh:Violation ],
         [ sh:message "A cdi:LongDataStructure must have exactly one VariableValueComponent." ;
-            sh:path cdi:has_DataStructureComponent ;
+            sh:path <https://w3id.org/cdif/hasDataStructureComponent> ;
             sh:qualifiedMaxCount 1 ;
             sh:qualifiedMinCount 1 ;
             sh:qualifiedValueShape [ sh:class cdi:VariableValueComponent ] ;
@@ -1022,13 +1051,13 @@ cdifd:cdifDataStructure_LongDataStructureShape a sh:NodeShape ;
     sh:targetClass cdi:LongDataStructure .
 
 cdifd:cdifDataStructure_WideDataStructureShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:WideDataStructure must carry at least one cdi:has_DataStructureComponent." ;
+    sh:property [ sh:message "A cdi:WideDataStructure must carry at least one cdif:hasDataStructureComponent." ;
             sh:minCount 1 ;
-            sh:path cdi:has_DataStructureComponent ;
+            sh:path <https://w3id.org/cdif/hasDataStructureComponent> ;
             sh:severity sh:Violation ],
         [ sh:message "A cdi:WideDataStructure may not have Dimension or VariableDescriptor or VariableValue components." ;
             sh:not [ sh:or ( [ sh:class cdi:DimensionComponent ] [ sh:class cdi:VariableDescriptorComponent ] [ sh:class cdi:VariableValueComponent ] ) ] ;
-            sh:path cdi:has_DataStructureComponent ;
+            sh:path <https://w3id.org/cdif/hasDataStructureComponent> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:WideDataStructure .
 
@@ -1041,12 +1070,12 @@ cdifd:cdifDataStructure_abstractStructureShape a sh:NodeShape ;
 
 cdifd:cdifDataStructure_inlineStructureShape a sh:NodeShape ;
     sh:severity sh:Warning ;
-    sh:sparql [ sh:message "A distribution's cdi:isStructuredBy names a structure that is not defined in this document (no cdi:has_DataStructureComponent on it here). That is allowed when the structure is published elsewhere; otherwise define its components inline or on a node with that @id in this document." ;
+    sh:sparql [ sh:message "A distribution's cdif:isStructuredBy names a structure that is not defined in this document (no cdif:hasDataStructureComponent on it here). That is allowed when the structure is published elsewhere; otherwise define its components inline or on a node with that @id in this document." ;
             sh:select """
 			SELECT $this WHERE {
 				$this <http://schema.org/distribution> ?dist .
-				?dist <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy> ?s .
-				FILTER NOT EXISTS { ?s <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent> ?c }
+				?dist <https://w3id.org/cdif/isStructuredBy> ?s .
+				FILTER NOT EXISTS { ?s <https://w3id.org/cdif/hasDataStructureComponent> ?c }
 			}
 		""" ] ;
     sh:targetClass schema:Dataset .
@@ -1067,9 +1096,9 @@ cdifd:cdifDescriptorVariableShape a sh:NodeShape ;
     sh:targetClass cdi:DescriptorVariable .
 
 cdifd:cdifDimensionComponentShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:DimensionComponent must carry cdif:isDefinedBy_Variable (the RepresentedVariable or InstanceVariable it is a role of)." ;
+    sh:property [ sh:message "A cdi:DimensionComponent must carry cdif:isDefinedByRepresentedVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/isDefinedBy_Variable> ;
+            sh:path <https://w3id.org/cdif/isDefinedByRepresentedVariable> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:DimensionComponent .
 
@@ -1094,9 +1123,9 @@ cdifd:cdifEnumerationDomainValuesStatedShape a sh:NodeShape ;
     sh:targetClass <https://w3id.org/cdif/EnumerationDomain> .
 
 cdifd:cdifIdentifierComponentShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:IdentifierComponent must carry cdif:isDefinedBy_Variable (the RepresentedVariable or InstanceVariable it is a role of)." ;
+    sh:property [ sh:message "A cdi:IdentifierComponent must carry cdif:isDefinedByRepresentedVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/isDefinedBy_Variable> ;
+            sh:path <https://w3id.org/cdif/isDefinedByRepresentedVariable> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:IdentifierComponent .
 
@@ -1188,18 +1217,18 @@ cdifd:cdifQualifiesTargetShape a sh:NodeShape ;
     sh:targetObjectsOf <https://w3id.org/cdif/qualifies> .
 
 cdifd:cdifRepresentedVariable_RepresentedVariableShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:RepresentedVariable should carry at least one cdif:name: a plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper, which is why the property is cdif: and not cdi:; writing the wrapper here fails the JSON Schema." ;
+    sh:property [ sh:message "A cdi:RepresentedVariable should carry at least one cdif:name: a plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/name> ;
             sh:severity sh:Warning ],
-        [ sh:message "A cdi:RepresentedVariable should carry at least one cdif:uses_Concept naming the concept(s) it expresses." ;
+        [ sh:message "A cdi:RepresentedVariable should carry at least one cdif:usesConcept naming the concept(s) it expresses." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/uses_Concept> ;
+            sh:path <https://w3id.org/cdif/usesConcept> ;
             sh:severity sh:Info ] ;
     sh:targetClass cdi:RepresentedVariable .
 
 cdifd:cdifRepresentedVariable_UnitTypeShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:UnitType should carry at least one cdif:name: a plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper, which is why the property is cdif: and not cdi:; writing the wrapper here fails the JSON Schema." ;
+    sh:property [ sh:message "A cdi:UnitType should carry at least one cdif:name: a plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/name> ;
             sh:severity sh:Warning ] ;
@@ -1222,16 +1251,16 @@ cdifd:cdifSentinelValueDomainShape a sh:NodeShape ;
     sh:targetClass <https://w3id.org/cdif/SentinelValueDomain> .
 
 cdifd:cdifStatisticsCollectionShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:StatisticsCollection must reference at least one cdi:Statistics node via cdif:has_Statistics." ;
+    sh:property [ sh:message "A cdi:StatisticsCollection must reference at least one cdi:Statistics node via cdif:hasStatistics." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/has_Statistics> ;
+            sh:path <https://w3id.org/cdif/hasStatistics> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:StatisticsCollection .
 
 cdifd:cdifStatisticsShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:Statistics node must carry at least one cdi:statistic entry." ;
+    sh:property [ sh:message "A cdi:Statistics node must carry at least one cdif:statistic entry." ;
             sh:minCount 1 ;
-            sh:path cdi:statistic ;
+            sh:path <https://w3id.org/cdif/statistic> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:Statistics .
 
@@ -1254,22 +1283,22 @@ cdifd:cdifSubstantiveValueDomainShape a sh:NodeShape ;
 cdifd:cdifValueAndConceptDescriptionBoundsShape a sh:NodeShape ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-            sh:message "cdi:maximumValueInclusive and cdi:maximumValueExclusive both state the upper limit, and nothing checks that the two agree. W3C tabular-metadata 5.11.2, the source of these properties, treats specifying both as an error: keep one." ;
+            sh:message "cdif:maximumValueInclusive and cdif:maximumValueExclusive both state the upper limit, and nothing checks that the two agree. W3C tabular-metadata 5.11.2, the source of these properties, treats specifying both as an error: keep one." ;
             sh:select """
-			PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
-			SELECT DISTINCT $this (cdi:maximumValueInclusive AS ?path) (?inc AS ?value)
+			PREFIX cdif: <https://w3id.org/cdif/>
+			SELECT DISTINCT $this (cdif:maximumValueInclusive AS ?path) (?inc AS ?value)
 			WHERE {
-				$this cdi:maximumValueInclusive ?inc .
-				$this cdi:maximumValueExclusive ?exc .
+				$this cdif:maximumValueInclusive ?inc .
+				$this cdif:maximumValueExclusive ?exc .
 			}""" ],
         [ a sh:SPARQLConstraint ;
-            sh:message "cdi:minimumValueInclusive and cdi:minimumValueExclusive both state the lower limit, and nothing checks that the two agree. W3C tabular-metadata 5.11.2, the source of these properties, treats specifying both as an error: keep one." ;
+            sh:message "cdif:minimumValueInclusive and cdif:minimumValueExclusive both state the lower limit, and nothing checks that the two agree. W3C tabular-metadata 5.11.2, the source of these properties, treats specifying both as an error: keep one." ;
             sh:select """
-			PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
-			SELECT DISTINCT $this (cdi:minimumValueInclusive AS ?path) (?inc AS ?value)
+			PREFIX cdif: <https://w3id.org/cdif/>
+			SELECT DISTINCT $this (cdif:minimumValueInclusive AS ?path) (?inc AS ?value)
 			WHERE {
-				$this cdi:minimumValueInclusive ?inc .
-				$this cdi:minimumValueExclusive ?exc .
+				$this cdif:minimumValueInclusive ?inc .
+				$this cdif:minimumValueExclusive ?exc .
 			}""" ] ;
     sh:targetClass cdi:ValueAndConceptDescription .
 
@@ -1283,8 +1312,8 @@ cdifd:cdifValueDomainContinuousNotEnumerableShape a sh:NodeShape ;
 			SELECT DISTINCT $this (cdif:takesValuesFrom AS ?path) (?level AS ?value)
 			WHERE {
 				$this cdif:takesValuesFrom ?enum .
-				$this cdi:isDescribedBy ?vacd .
-				?vacd cdi:classificationLevel ?level .
+				$this cdif:isDescribedBy ?vacd .
+				?vacd cdif:classificationLevel ?level .
 				FILTER (STR(?level) = "Continuous")
 			}""" ] ;
     sh:targetClass <https://w3id.org/cdif/SentinelValueDomain>,
@@ -1293,33 +1322,33 @@ cdifd:cdifValueDomainContinuousNotEnumerableShape a sh:NodeShape ;
 cdifd:cdifValueDomainEnumerationRedundancyShape a sh:NodeShape ;
     sh:severity sh:Warning ;
     sh:sparql [ a sh:SPARQLConstraint ;
-            sh:message "This value domain names an enumeration in cdif:takesValuesFrom and also defines its values by a bound or a logical expression. The codelist and the description then state the value set twice, with nothing checking that the two agree; prefer the codelist, and keep cdi:isDescribedBy for cdi:classificationLevel and cdi:description." ;
+            sh:message "This value domain names an enumeration in cdif:takesValuesFrom and also defines its values by a bound or a logical expression. The codelist and the description then state the value set twice, with nothing checking that the two agree; prefer the codelist, and keep cdif:isDescribedBy for cdif:classificationLevel and cdif:description." ;
             sh:select """
 			PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
 			PREFIX cdif: <https://w3id.org/cdif/>
 			SELECT DISTINCT $this (?p AS ?path) (?v AS ?value)
 			WHERE {
 				$this cdif:takesValuesFrom ?enum .
-				$this cdi:isDescribedBy ?vacd .
+				$this cdif:isDescribedBy ?vacd .
 				?vacd ?p ?v .
 				FILTER (?p IN (
 					cdif:logicalExpression,
-					cdi:minimumValueInclusive, cdi:minimumValueExclusive,
-					cdi:maximumValueInclusive, cdi:maximumValueExclusive
+					cdif:minimumValueInclusive, cdif:minimumValueExclusive,
+					cdif:maximumValueInclusive, cdif:maximumValueExclusive
 				))
 			}""" ] ;
     sh:targetClass <https://w3id.org/cdif/SentinelValueDomain>,
         <https://w3id.org/cdif/SubstantiveValueDomain> .
 
 cdifd:cdifVariableDescriptorComponentShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:VariableDescriptorComponent must carry an inline cdi:DescriptorVariable via cdif:isDefinedBy_DescriptorVariable." ;
+    sh:property [ sh:message "A cdi:VariableDescriptorComponent must carry an inline cdi:DescriptorVariable via cdif:isDefinedByDescriptorVariable." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/isDefinedBy_DescriptorVariable> ;
+            sh:path <https://w3id.org/cdif/isDefinedByDescriptorVariable> ;
             sh:severity sh:Violation ],
         [ sh:class cdi:VariableValueComponent ;
             sh:maxCount 1 ;
-            sh:message "cdi:refersTo on a cdi:VariableDescriptorComponent must be an object reference to a cdi:VariableValueComponent in the same data structure." ;
-            sh:path cdi:refersTo ;
+            sh:message "cdif:refersTo on a cdi:VariableDescriptorComponent must be an object reference to a cdi:VariableValueComponent in the same data structure." ;
+            sh:path <https://w3id.org/cdif/refersTo> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:VariableDescriptorComponent .
 
@@ -1334,17 +1363,17 @@ cdifd:componentPositionShape a sh:NodeShape ;
     sh:class cdi:ComponentPosition ;
     sh:message "A cdif:isComposedOf entry must be typed cdi:ComponentPosition." ;
     sh:property [ sh:maxCount 1 ;
-            sh:message "A cdi:ComponentPosition in a key must carry exactly one cdi:indexes, an @id reference to the variable at that position." ;
+            sh:message "A cdi:ComponentPosition in a key must carry exactly one cdif:indexes, an @id reference to the variable at that position." ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
-            sh:path cdi:indexes ;
+            sh:path <https://w3id.org/cdif/indexes> ;
             sh:severity sh:Violation ],
         [ sh:datatype xsd:integer ;
             sh:maxCount 1 ;
-            sh:message "A cdi:ComponentPosition in a key must carry exactly one cdi:value, the variable's 1-based integer position." ;
+            sh:message "A cdi:ComponentPosition in a key must carry exactly one cdif:value, the variable's 1-based integer position." ;
             sh:minCount 1 ;
             sh:minInclusive 1 ;
-            sh:path cdi:value ;
+            sh:path <https://w3id.org/cdif/value> ;
             sh:severity sh:Violation ] ;
     sh:targetObjectsOf <https://w3id.org/cdif/isComposedOf> .
 
@@ -1366,11 +1395,11 @@ cdifd:componentRoleAgreementShape a sh:NodeShape ;
                 FILTER ( ?expected != "" )
                 BIND ( REPLACE(STR(?ct), "^http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/", "cdi:") AS ?ctype )
                 {
-                    $this <https://w3id.org/cdif/isDefinedBy_Variable> ?value .
+                    $this <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?value .
                     ?value <https://w3id.org/cdif/role> ?role .
                 } UNION {
-                    $this <https://w3id.org/cdif/isDefinedBy_Variable> ?rv .
-                    ?value <https://w3id.org/cdif/isDefinedBy_RepresentedVariable> ?rv ;
+                    $this <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?rv .
+                    ?value <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?rv ;
                            <https://w3id.org/cdif/role> ?role .
                 }
                 FILTER ( STR(?role) != ?expected )
@@ -1430,11 +1459,11 @@ cdifd:dataDownloadConformsToRecommended a sh:NodeShape ;
 
 cdifd:datasetScopeStatisticsShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
-            sh:message "Statistics attached at Dataset level via cdif:statistics are reserved for dataset-scope aggregates and MUST NOT carry cdif:appliesTo. Per-variable statistics belong under variableMeasured[i].cdif:isDescribedBy_StatisticsCollection." ;
+            sh:message "Statistics attached at Dataset level via cdif:statistics are reserved for dataset-scope aggregates and MUST NOT carry cdif:appliesTo. Per-variable statistics belong under variableMeasured[i].cdif:isDescribedByStatisticsCollection." ;
             sh:path <https://w3id.org/cdif/appliesTo> ;
             sh:severity sh:Violation ],
         [ sh:maxCount 0 ;
-            sh:message "StatisticsCollection attached at Dataset level via cdif:statistics is reserved for dataset-scope aggregates and MUST NOT carry cdif:indexedBy. Per-variable StatisticsCollections belong under variableMeasured[i].cdif:isDescribedBy_StatisticsCollection." ;
+            sh:message "StatisticsCollection attached at Dataset level via cdif:statistics is reserved for dataset-scope aggregates and MUST NOT carry cdif:indexedBy. Per-variable StatisticsCollections belong under variableMeasured[i].cdif:isDescribedByStatisticsCollection." ;
             sh:path <https://w3id.org/cdif/indexedBy> ;
             sh:severity sh:Violation ] ;
     sh:target [ a sh:SPARQLTarget ;
@@ -1579,9 +1608,9 @@ cdifd:maintainerOrProviderContactPointShape a sh:NodeShape ;
 
 cdifd:physicalMappingShape a sh:NodeShape ;
     sh:message "Physical mapping nodes should link to their corresponding variable definition." ;
-    sh:property [ sh:message "A physical mapping should reference the variable it formats (cdif:formats_InstanceVariable)." ;
+    sh:property [ sh:message "A physical mapping should reference the variable it formats (cdif:formatsInstanceVariable)." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/formats_InstanceVariable> ;
+            sh:path <https://w3id.org/cdif/formatsInstanceVariable> ;
             sh:severity sh:Warning ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
@@ -1628,20 +1657,20 @@ cdifd:spatialPlaceShape a sh:NodeShape ;
     sh:targetClass schema:Place .
 
 cdifd:structuredDataSetLocatorMappingShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:StructuredDataSet distribution's cdif:hasPhysicalMapping entries must be LocatorMappings (carry cdi:locator), not column-index/text mappings." ;
+    sh:property [ sh:message "A cdi:StructuredDataSet distribution's cdif:hasPhysicalMapping entries must be LocatorMappings (carry cdif:locator), not column-index/text mappings." ;
             sh:node [ a sh:NodeShape ;
                     sh:property [ sh:minCount 1 ;
-                            sh:path cdi:locator ] ] ;
+                            sh:path <https://w3id.org/cdif/locator> ] ] ;
             sh:path <https://w3id.org/cdif/hasPhysicalMapping> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:StructuredDataSet .
 
 cdifd:tabularDataShape a sh:NodeShape ;
-    sh:message "A TabularTextDataSet must set exactly one of cdi:isDelimited and cdi:isFixedWidth to true." ;
+    sh:message "A TabularTextDataSet must set exactly one of cdif:isDelimited and cdif:isFixedWidth to true." ;
     sh:targetClass cdi:TabularTextDataSet ;
     sh:xone ( [ sh:property [ sh:hasValue true ;
-                        sh:path cdi:isDelimited ] ] [ sh:property [ sh:hasValue true ;
-                        sh:path cdi:isFixedWidth ] ] ) .
+                        sh:path <https://w3id.org/cdif/isDelimited> ] ] [ sh:property [ sh:hasValue true ;
+                        sh:path <https://w3id.org/cdif/isFixedWidth> ] ] ) .
 
 cdifd:tabularTextDataSetMappingsShape a sh:NodeShape ;
     sh:property [ sh:message "A TabularTextDataSet must have physical mappings (cdif:hasPhysicalMapping) linking variables to columns; required by the JSON Schema of both cdifTabularData and cdifTabularTextDataSet." ;
@@ -1798,11 +1827,6 @@ cdifd:xasSampleNode a sh:NodeShape ;
           ?this schema:additionalType <https://w3id.org/isample/vocabulary/materialsampleobjecttype/materialsample> .
           }""" ] .
 
-cdifd:accessProperty a sh:PropertyShape ;
-    sh:message "At least one of schema:url (landing page) or schema:distribution (download/API) must be provided for resource access" ;
-    sh:minCount 1 ;
-    sh:path [ sh:alternativePath ( schema:url schema:distribution ) ] .
-
 cdifd:additionalPropertyNameProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:message "a name for the additional property must be provided, and must not be empty." ;
@@ -1846,23 +1870,6 @@ cdifd:contactPointProperty a sh:PropertyShape ;
     sh:path schema:contactPoint ;
     sh:severity sh:Info .
 
-cdifd:creatorListMemberProperty a sh:PropertyShape ;
-    sh:message "Each member of a schema:creator @list must be a schema:Person, a schema:Organization or an @id reference." ;
-    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] ) ;
-    sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) .
-
-cdifd:creatorProperty a sh:PropertyShape ;
-    sh:message "At least one creator (author/originator) is recommended" ;
-    sh:minCount 1 ;
-    sh:path schema:creator ;
-    sh:severity sh:Warning .
-
-cdifd:creatorValueProperty a sh:PropertyShape ;
-    sh:message "Each schema:creator must be a schema:Person, a schema:Organization, an @id reference, or an @list of those." ;
-    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] [ sh:property [ sh:minCount 1 ;
-                        sh:path rdf:first ] ] ) ;
-    sh:path schema:creator .
-
 cdifd:datasetSubjectOfProperty a sh:PropertyShape ;
     sh:message "A documented Dataset should carry schema:subjectOf, the catalog record (schema:additionalType dcat:CatalogRecord) describing its metadata; the CDIF core schema requires it of the record's root." ;
     sh:minCount 1 ;
@@ -1875,13 +1882,6 @@ cdifd:dateModifiedProperty a sh:PropertyShape ;
     sh:minCount 1 ;
     sh:path schema:dateModified ;
     sh:pattern "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$" .
-
-cdifd:descriptionProperty a sh:PropertyShape ;
-    sh:datatype xsd:string ;
-    sh:message "A description of the resource is recommended for discovery" ;
-    sh:minCount 1 ;
-    sh:path schema:description ;
-    sh:severity sh:Warning .
 
 cdifd:geoCoordinatesNode a sh:NodeShape ;
     sh:message "GeoCoodinates must include latitude between -90 and 90, and longitude between -180 and 180." ;
@@ -1911,12 +1911,6 @@ cdifd:grantNameProperty a sh:PropertyShape ;
     sh:minLength 1 ;
     sh:path schema:name .
 
-cdifd:keywordsProperty a sh:PropertyShape ;
-    sh:message "Keywords are recommended for discovery" ;
-    sh:minCount 1 ;
-    sh:path schema:keywords ;
-    sh:severity sh:Warning .
-
 cdifd:metadataConformsToPresent a sh:PropertyShape ;
     sh:message "a catalog record must declare at least one dcterms:conformsTo IRI identifying the conventions its serialization follows" ;
     sh:minCount 1 ;
@@ -1944,13 +1938,6 @@ cdifd:name3Property a sh:PropertyShape ;
     sh:path schema:name ;
     sh:severity sh:Warning .
 
-cdifd:nameProperty a sh:PropertyShape ;
-    sh:datatype xsd:string ;
-    sh:message "a name for the dataset must be provided, and must not be empty." ;
-    sh:minCount 1 ;
-    sh:minLength 1 ;
-    sh:path schema:name .
-
 cdifd:nameRequiredProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:message "variableMeasured must have a non-empty schema:name." ;
@@ -1971,32 +1958,6 @@ cdifd:personNameProperty a sh:PropertyShape ;
     sh:minCount 1 ;
     sh:minLength 1 ;
     sh:path schema:name .
-
-cdifd:resourceIdentifierProperty a sh:PropertyShape ;
-    sh:message "An identifier for the documented resource must be provided" ;
-    sh:minCount 1 ;
-    sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:PropertyValue ;
-                sh:or ( [ sh:property [ sh:datatype xsd:string ;
-                                    sh:message "if possible, provide a resolvable URI that will provide a representation of the identified resource." ;
-                                    sh:path schema:url ] ] [ sh:property [ sh:datatype xsd:string ;
-                                    sh:message "The identifer string; include applicable prefix (e.g. doi:, ark:, http:, isbn:)" ;
-                                    sh:path schema:value ] ] ) ;
-                sh:property [ sh:message "If specifying an identifier via the PropertyValue, the scheme (authority, domain) within which the identifier is assigned and unique must be identifed, either by name or preferably using a URI. See https://registry.identifiers.org/registry" ;
-                        sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] ) ;
-                        sh:path schema:propertyID ;
-                        sh:severity sh:Warning ] ] ) ;
-    sh:path schema:identifier .
-
-cdifd:rightsProperty a sh:PropertyShape ;
-    sh:message "To meet the requirements for FAIR data, information about licenses or other security, usage, or access limitations must be described" ;
-    sh:minCount 1 ;
-    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] [ sh:class schema:CreativeWork ;
-                sh:property [ sh:datatype xsd:string ;
-                        sh:message "value must be a resolvable URL, but we aren't testing to see if the URL resolves..... Can't get xsd:anyURI to work with JSON Schema validation..." ;
-                        sh:minCount 1 ;
-                        sh:path schema:url ;
-                        sh:pattern "^https?:\\/\\/[^\\s]+$" ] ] ) ;
-    sh:path [ sh:alternativePath ( schema:license schema:conditionsOfAccess ) ] .
 
 cdifd:roleNameProperty a sh:PropertyShape ;
     sh:message "a Role must provide a roleName, ideally the value is a term from a controlled vocabulary or an IRI for a role concept. For terms from a vocabulary, recommend using schema:DefinedTerm" ;
@@ -2031,17 +1992,85 @@ cdifd:temporalExtentProperty a sh:PropertyShape ;
     sh:path schema:temporalCoverage ;
     sh:severity sh:Warning .
 
+cdifd:accessProperty a sh:PropertyShape ;
+    sh:message "At least one of schema:url (landing page) or schema:distribution (download/API) must be provided for resource access" ;
+    sh:minCount 1 ;
+    sh:path [ sh:alternativePath ( schema:url schema:distribution ) ] .
+
 cdifd:calendarInstantShape a sh:NodeShape ;
     sh:class time:Instant ;
     sh:property [ sh:minCount 1 ;
             sh:path time:inXSDDate ;
             sh:pattern "^-?[0-9]{4,}-[0-9]{2}-[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?$" ] .
 
+cdifd:creatorListMemberProperty a sh:PropertyShape ;
+    sh:message "Each member of a schema:creator @list must be a schema:Person, a schema:Organization or an @id reference." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] ) ;
+    sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) .
+
+cdifd:creatorProperty a sh:PropertyShape ;
+    sh:message "At least one creator (author/originator) is recommended" ;
+    sh:minCount 1 ;
+    sh:path schema:creator ;
+    sh:severity sh:Warning .
+
+cdifd:creatorValueProperty a sh:PropertyShape ;
+    sh:message "Each schema:creator must be a schema:Person, a schema:Organization, an @id reference, or an @list of those." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] [ sh:property [ sh:minCount 1 ;
+                        sh:path rdf:first ] ] ) ;
+    sh:path schema:creator .
+
+cdifd:descriptionProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:message "A description of the resource is recommended for discovery" ;
+    sh:minCount 1 ;
+    sh:path schema:description ;
+    sh:severity sh:Warning .
+
+cdifd:keywordsProperty a sh:PropertyShape ;
+    sh:message "Keywords are recommended for discovery" ;
+    sh:minCount 1 ;
+    sh:path schema:keywords ;
+    sh:severity sh:Warning .
+
+cdifd:nameProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:message "a name for the dataset must be provided, and must not be empty." ;
+    sh:minCount 1 ;
+    sh:minLength 1 ;
+    sh:path schema:name .
+
 cdifd:numericInstantShape a sh:NodeShape ;
     sh:class time:Instant ;
     sh:property [ sh:class time:TimePosition ;
             sh:minCount 1 ;
             sh:path time:inTimePosition ] .
+
+cdifd:resourceIdentifierProperty a sh:PropertyShape ;
+    sh:message "An identifier for the documented resource must be provided" ;
+    sh:minCount 1 ;
+    sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:PropertyValue ;
+                sh:or ( [ sh:property [ sh:datatype xsd:string ;
+                                    sh:message "if possible, provide a resolvable URI that will provide a representation of the identified resource." ;
+                                    sh:path schema:url ] ] [ sh:property [ sh:datatype xsd:string ;
+                                    sh:message "The identifer string; include applicable prefix (e.g. doi:, ark:, http:, isbn:)" ;
+                                    sh:path schema:value ] ] ) ;
+                sh:property [ sh:message "If specifying an identifier via the PropertyValue, the scheme (authority, domain) within which the identifier is assigned and unique must be identifed, either by name or preferably using a URI. See https://registry.identifiers.org/registry" ;
+                        sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] ) ;
+                        sh:path schema:propertyID ;
+                        sh:severity sh:Warning ] ] ) ;
+    sh:path schema:identifier .
+
+cdifd:rightsProperty a sh:PropertyShape ;
+    sh:message "To meet the requirements for FAIR data, information about licenses or other security, usage, or access limitations must be described" ;
+    sh:minCount 1 ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] [ sh:class schema:CreativeWork ;
+                sh:property [ sh:datatype xsd:string ;
+                        sh:message "value must be a resolvable URL, but we aren't testing to see if the URL resolves..... Can't get xsd:anyURI to work with JSON Schema validation..." ;
+                        sh:minCount 1 ;
+                        sh:path schema:url ;
+                        sh:pattern "^https?:\\/\\/[^\\s]+$" ] ] ) ;
+    sh:path [ sh:alternativePath ( schema:license schema:conditionsOfAccess ) ] .
 
 cdifd:termLabelProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;

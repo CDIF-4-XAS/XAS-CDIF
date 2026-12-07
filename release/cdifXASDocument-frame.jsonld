@@ -169,44 +169,44 @@
     "dcterms:conformsTo": {
       "@embed": "@always"
     },
-    "cdi:characterSet": {},
+    "cdif:characterSet": {},
     "cdif:fileSize": {},
     "cdif:fileSizeUofM": {},
-    "cdi:arrayBase": {},
-    "cdi:commentPrefix": {},
-    "cdi:delimiter": {},
-    "cdi:escapeCharacter": {},
-    "cdi:hasHeader": {},
-    "cdi:headerIsCaseSensitive": {},
-    "cdi:headerRowCount": {},
-    "cdi:isDelimited": {},
-    "cdi:isFixedWidth": {},
-    "cdi:lineTerminator": [
+    "cdif:arrayBase": {},
+    "cdif:commentPrefix": {},
+    "cdif:delimiter": {},
+    "cdif:escapeCharacter": {},
+    "cdif:hasHeader": {},
+    "cdif:headerIsCaseSensitive": {},
+    "cdif:headerRowCount": {},
+    "cdif:isDelimited": {},
+    "cdif:isFixedWidth": {},
+    "cdif:lineTerminator": [
       {}
     ],
-    "cdi:quoteCharacter": {},
+    "cdif:quoteCharacter": {},
     "cdif:hasPhysicalMapping": {
       "@embed": "@always",
       "cdif:index": {},
-      "cdi:locator": {},
+      "cdif:locator": {},
       "cdif:format": {},
       "cdif:physicalDataType": {},
-      "cdi:length": {},
-      "cdi:nullSequence": {},
-      "cdi:defaultValue": {},
-      "cdi:minimumLength": {},
-      "cdi:maximumLength": {},
-      "cdif:formats_InstanceVariable": {
+      "cdif:length": {},
+      "cdif:nullSequence": {},
+      "cdif:defaultValue": {},
+      "cdif:minimumLength": {},
+      "cdif:maximumLength": {},
+      "cdif:formatsInstanceVariable": {
         "@embed": "@never"
       }
     },
-    "cdi:isStructuredBy": {
+    "cdif:isStructuredBy": {
       "@embed": "@always",
       "schema:name": {},
       "schema:identifier": {
         "@embed": "@always"
       },
-      "cdi:has_DataStructureComponent": {
+      "cdif:hasDataStructureComponent": {
         "@embed": "@always"
       }
     }
@@ -233,7 +233,7 @@
     "cdif:simpleUnitOfMeasure": {
       "@embed": "@always"
     },
-    "cdif:uses_Concept": {
+    "cdif:usesConcept": {
       "@embed": "@always"
     }
   },

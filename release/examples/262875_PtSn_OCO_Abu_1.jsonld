@@ -51,23 +51,23 @@
         "cdi:TabularTextDataSet",
         "schema:DataDownload"
       ],
-      "cdi:arrayBase": 1,
-      "cdi:commentPrefix": "#",
-      "cdi:hasHeader": true,
-      "cdi:isDelimited": true,
-      "cdi:isFixedWidth": false,
-      "cdi:isStructuredBy": {
+      "cdif:arrayBase": 1,
+      "cdif:commentPrefix": "#",
+      "cdif:hasHeader": true,
+      "cdif:isDelimited": true,
+      "cdif:isFixedWidth": false,
+      "cdif:isStructuredBy": {
         "@id": "ex:struct/DV/262875_PtSn_OCO_Abu_1",
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@id": "ex:struct/DV/262875_PtSn_OCO_Abu_1/comp/Column_1",
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_1",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -80,7 +80,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_2",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -93,7 +93,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_3",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -106,7 +106,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_4",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -119,7 +119,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_5",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -132,7 +132,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_6",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -145,7 +145,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_7",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -155,7 +155,7 @@
           }
         ]
       },
-      "cdi:skipInitialSpace": true,
+      "cdif:skipInitialSpace": true,
       "dcterms:conformsTo": [
         {
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
@@ -172,10 +172,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 10,
-          "cdi:minimumLength": 9,
+          "cdif:maximumLength": 10,
+          "cdif:minimumLength": 9,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/262875_PtSn_OCO_Abu_1/iv/Column_1"
           },
           "cdif:index": 1,
@@ -186,10 +186,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 10,
-          "cdi:minimumLength": 9,
+          "cdif:maximumLength": 10,
+          "cdif:minimumLength": 9,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/262875_PtSn_OCO_Abu_1/iv/Column_2"
           },
           "cdif:index": 2,
@@ -200,10 +200,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 10,
-          "cdi:minimumLength": 9,
+          "cdif:maximumLength": 10,
+          "cdif:minimumLength": 9,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/262875_PtSn_OCO_Abu_1/iv/Column_3"
           },
           "cdif:index": 3,
@@ -214,10 +214,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 10,
-          "cdi:minimumLength": 9,
+          "cdif:maximumLength": 10,
+          "cdif:minimumLength": 9,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/262875_PtSn_OCO_Abu_1/iv/Column_4"
           },
           "cdif:index": 4,
@@ -228,10 +228,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 9,
-          "cdi:minimumLength": 6,
+          "cdif:maximumLength": 9,
+          "cdif:minimumLength": 6,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/262875_PtSn_OCO_Abu_1/iv/Column_5"
           },
           "cdif:index": 5,
@@ -242,10 +242,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 11,
-          "cdi:minimumLength": 6,
+          "cdif:maximumLength": 11,
+          "cdif:minimumLength": 6,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/262875_PtSn_OCO_Abu_1/iv/Column_6"
           },
           "cdif:index": 6,
@@ -256,10 +256,10 @@
           "@type": [
             "cdif:TextMapping"
           ],
-          "cdi:maximumLength": 9,
-          "cdi:minimumLength": 5,
+          "cdif:maximumLength": 9,
+          "cdif:minimumLength": 5,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/262875_PtSn_OCO_Abu_1/iv/Column_7"
           },
           "cdif:index": 7,
@@ -338,7 +338,7 @@
           "@id": "xas:monochromatorenergy"
         }
       ],
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_1"
       }
     },
@@ -354,7 +354,7 @@
           "@id": "xas:incidentintensity"
         }
       ],
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_2"
       }
     },
@@ -370,7 +370,7 @@
           "@id": "xas:transmittedintensity"
         }
       ],
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_3"
       }
     },
@@ -386,7 +386,7 @@
           "@id": "xas:referenceintensity"
         }
       ],
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_4"
       }
     },
@@ -402,7 +402,7 @@
           "@id": "xas:absorptioncoefficient"
         }
       ],
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_5"
       }
     },
@@ -418,7 +418,7 @@
           "@id": "http://www.opengis.net/def/nil/OGC/0/missing"
         }
       ],
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_6"
       }
     },
@@ -434,7 +434,7 @@
           "@id": "http://www.opengis.net/def/nil/OGC/0/missing"
         }
       ],
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://example.org/struct/DV/262875_PtSn_OCO_Abu_1/rv/Column_7"
       }
     }

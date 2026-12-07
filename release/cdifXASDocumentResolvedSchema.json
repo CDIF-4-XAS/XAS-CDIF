@@ -722,15 +722,15 @@
                                       "minItems": 1,
                                       "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
                                     },
-                                    "cdi:length": {
+                                    "cdif:length": {
                                       "type": "integer",
                                       "description": "The column width if the tabular text is fixed width (TextMapping.length)."
                                     },
-                                    "cdi:defaultDecimalSeparator": {
+                                    "cdif:defaultDecimalSeparator": {
                                       "type": "string",
                                       "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
                                     },
-                                    "cdi:defaultDigitGroupSeparator": {
+                                    "cdif:defaultDigitGroupSeparator": {
                                       "type": "string",
                                       "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
                                     },
@@ -780,13 +780,13 @@
                                       "minItems": 1,
                                       "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
                                     },
-                                    "cdi:locator": {
+                                    "cdif:locator": {
                                       "type": "string",
                                       "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
                                     }
                                   },
                                   "required": [
-                                    "cdi:locator"
+                                    "cdif:locator"
                                   ]
                                 }
                               ]
@@ -795,7 +795,7 @@
                         ]
                       }
                     },
-                    "cdi:characterSet": {
+                    "cdif:characterSet": {
                       "type": "string",
                       "description": "The character set used in the distribution (e.g., UTF-8, ASCII)."
                     }
@@ -817,76 +817,76 @@
                   "description": "Dataset-level physical layout properties of a delimited or fixed-width text dataset (CSV, TSV, fixed-width). A subclass of cdi:PhysicalDataSet, carried on a schema:DataDownload distribution dual-typed cdi:TabularTextDataSet. DDI-CDI TabularTextDataSet. This is an attribute mixin (no @type of its own); the @type token is carried by the distribution. Per-field mappings are cdifTextMapping (on cdif:hasPhysicalMapping).",
                   "type": "object",
                   "properties": {
-                    "cdi:arrayBase": {
+                    "cdif:arrayBase": {
                       "type": "integer",
                       "default": 1,
                       "description": "Index of the first element/column (TabularTextDataSet.arrayBase)."
                     },
-                    "cdi:commentPrefix": {
+                    "cdif:commentPrefix": {
                       "type": "string",
                       "description": "Character(s) that mark a line as a comment."
                     },
-                    "cdi:delimiter": {
+                    "cdif:delimiter": {
                       "type": "string",
                       "description": "Field delimiter (e.g., \",\" or tab)."
                     },
-                    "cdi:escapeCharacter": {
+                    "cdif:escapeCharacter": {
                       "type": "string",
                       "description": "The character used to escape special characters in the data. From DDI-CDI PhysicalSegmentLayout.escapeCharacter."
                     },
-                    "cdi:hasHeader": {
+                    "cdif:hasHeader": {
                       "type": "boolean",
                       "default": true
                     },
-                    "cdi:headerIsCaseSensitive": {
+                    "cdif:headerIsCaseSensitive": {
                       "type": "boolean",
                       "default": false,
                       "description": "Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive."
                     },
-                    "cdi:headerRowCount": {
+                    "cdif:headerRowCount": {
                       "type": "integer",
                       "default": 1
                     },
-                    "cdi:isDelimited": {
+                    "cdif:isDelimited": {
                       "type": "boolean",
                       "default": true
                     },
-                    "cdi:isFixedWidth": {
+                    "cdif:isFixedWidth": {
                       "type": "boolean",
                       "default": false
                     },
-                    "cdi:lineTerminator": {
+                    "cdif:lineTerminator": {
                       "type": "array",
                       "items": {
                         "type": "string"
                       },
                       "description": "Allowed line terminators, in order. No default -- the [CRLF, LF] this description named until 2026-12-01 came from CSVW and DDI-CDI defines none (review G6)."
                     },
-                    "cdi:nullSequence": {
+                    "cdif:nullSequence": {
                       "type": "string",
                       "description": "Value interpreted as null at the dataset level."
                     },
-                    "cdi:quoteCharacter": {
+                    "cdif:quoteCharacter": {
                       "type": "string",
                       "default": "\""
                     },
-                    "cdi:skipBlankRows": {
+                    "cdif:skipBlankRows": {
                       "type": "boolean",
                       "default": false
                     },
-                    "cdi:skipDataColumns": {
+                    "cdif:skipDataColumns": {
                       "type": "integer",
                       "default": 0
                     },
-                    "cdi:skipInitialSpace": {
+                    "cdif:skipInitialSpace": {
                       "type": "boolean",
                       "description": "Whether whitespace at the start of a value is ignored. No default -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true); the default of true this carried until 2026-12-01 picked one silently (review G6)."
                     },
-                    "cdi:skipRows": {
+                    "cdif:skipRows": {
                       "type": "integer",
                       "default": 0
                     },
-                    "cdi:tableDirection": {
+                    "cdif:tableDirection": {
                       "type": "string",
                       "enum": [
                         "Auto",
@@ -895,7 +895,7 @@
                       ],
                       "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default; the Auto this carried until 2026-12-01 is not defined by DDI-CDI (review G6)."
                     },
-                    "cdi:textDirection": {
+                    "cdif:textDirection": {
                       "type": "string",
                       "enum": [
                         "Auto",
@@ -905,12 +905,12 @@
                       ],
                       "description": "Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection, TextDirectionValues enumeration)."
                     },
-                    "cdi:treatConsecutiveDelimitersAsOne": {
+                    "cdif:treatConsecutiveDelimitersAsOne": {
                       "type": "boolean",
                       "default": false,
                       "description": "Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne."
                     },
-                    "cdi:trim": {
+                    "cdif:trim": {
                       "type": "string",
                       "enum": [
                         "Both",
@@ -927,28 +927,28 @@
                   "oneOf": [
                     {
                       "properties": {
-                        "cdi:isDelimited": {
+                        "cdif:isDelimited": {
                           "const": true
                         },
-                        "cdi:isFixedWidth": {
+                        "cdif:isFixedWidth": {
                           "const": false
                         }
                       },
                       "required": [
-                        "cdi:isDelimited"
+                        "cdif:isDelimited"
                       ]
                     },
                     {
                       "properties": {
-                        "cdi:isDelimited": {
+                        "cdif:isDelimited": {
                           "const": false
                         },
-                        "cdi:isFixedWidth": {
+                        "cdif:isFixedWidth": {
                           "const": true
                         }
                       },
                       "required": [
-                        "cdi:isFixedWidth"
+                        "cdif:isFixedWidth"
                       ]
                     }
                   ]
@@ -1035,15 +1035,15 @@
                                                 "minItems": 1,
                                                 "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
                                               },
-                                              "cdi:length": {
+                                              "cdif:length": {
                                                 "type": "integer",
                                                 "description": "The column width if the tabular text is fixed width (TextMapping.length)."
                                               },
-                                              "cdi:defaultDecimalSeparator": {
+                                              "cdif:defaultDecimalSeparator": {
                                                 "type": "string",
                                                 "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
                                               },
-                                              "cdi:defaultDigitGroupSeparator": {
+                                              "cdif:defaultDigitGroupSeparator": {
                                                 "type": "string",
                                                 "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
                                               },
@@ -1093,13 +1093,13 @@
                                                 "minItems": 1,
                                                 "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
                                               },
-                                              "cdi:locator": {
+                                              "cdif:locator": {
                                                 "type": "string",
                                                 "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
                                               }
                                             },
                                             "required": [
-                                              "cdi:locator"
+                                              "cdif:locator"
                                             ]
                                           }
                                         ]
@@ -1108,7 +1108,7 @@
                                   ]
                                 }
                               },
-                              "cdi:characterSet": {
+                              "cdif:characterSet": {
                                 "type": "string",
                                 "description": "The character set used in the API response (e.g., UTF-8)."
                               }
@@ -3563,7 +3563,7 @@
                 "properties": {
                   "@id": {
                     "type": "string",
-                    "description": "URI identifier for this variable, used as the target of cdif:formats_InstanceVariable references in physical mappings."
+                    "description": "URI identifier for this variable, used as the target of cdif:formatsInstanceVariable references in physical mappings."
                   }
                 },
                 "required": [
@@ -3580,7 +3580,7 @@
                 "type": "object",
                 "description": "At the Data Description profile level, InstanceVariables may also carry substantive and sentinel value domains directly (in profiles that introduce a RepresentedVariable - e.g., CDIFDataStructureProfile - these properties live on the RepresentedVariable instead and are disallowed here).",
                 "properties": {
-                  "cdi:takesSentinelValuesFrom": {
+                  "cdif:takesSentinelValuesFrom": {
                     "type": "array",
                     "items": {
                       "anyOf": [
@@ -3594,7 +3594,7 @@
                     },
                     "description": "Sentinel (missing / not-applicable) value domain(s) for this variable (RepresentedVariable.takesSentinelValuesFrom)."
                   },
-                  "cdi:takesSubstantiveValuesFrom": {
+                  "cdif:takesSubstantiveValuesFrom": {
                     "anyOf": [
                       {
                         "$ref": "#/$defs/SubstantiveValueDomain"
@@ -3893,7 +3893,7 @@
         ]
       }
     },
-    "cdif:has_PrimaryKey": {
+    "cdif:hasPrimaryKey": {
       "anyOf": [
         {
           "$ref": "#/$defs/CdifKey"
@@ -3903,11 +3903,11 @@
           "description": "object reference via URI or URI fragment to a cdif:PrimaryKey defined elsewhere in the same document"
         }
       ],
-      "description": "Primary key of the dataset: a cdif:PrimaryKey whose cdif:isComposedOf is an ordered list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely identify each data instance. Named cdif:hasPrimaryKey until 2026-12-01; renamed to match cdif:has_ForeignKey and the structure-level cdif:has_PrimaryKey."
+      "description": "Primary key of the dataset: a cdif:PrimaryKey whose cdif:isComposedOf is an ordered list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely identify each data instance."
     },
     "cdif:statistics": {
       "type": "array",
-      "description": "**Dataset-scope** summary statistics — statistics that describe the dataset as a whole rather than any single variable (e.g. row count, dataset-wide totals, table-level checksums). Each entry is a cdi:Statistics bundle (one or more Statistic value objects) or a cdi:StatisticsCollection; inline or @id-reference to one declared elsewhere. cdif: namespaced — DDI-CDI has no `statistics` association from a dataset; this is a CDIF attachment property reserved for genuinely dataset-scope aggregates.\nPer-variable statistics MUST NOT appear here — they belong under `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection`, which is the direct JSON mapping of the DDI-CDI `InstanceVariable → isDescribedBy → StatisticsCollection` association. As a consequence, entries under `cdif:statistics` MUST NOT carry `cdif:appliesTo` (Statistics) or `cdif:indexedBy` (StatisticsCollection); those properties are the marker of a per-variable stat and require the variable-anchored path.",
+      "description": "**Dataset-scope** summary statistics — statistics that describe the dataset as a whole rather than any single variable (e.g. row count, dataset-wide totals, table-level checksums). Each entry is a cdi:Statistics bundle (one or more Statistic value objects) or a cdi:StatisticsCollection; inline or @id-reference to one declared elsewhere. cdif: namespaced — DDI-CDI has no `statistics` association from a dataset; this is a CDIF attachment property reserved for genuinely dataset-scope aggregates.\nPer-variable statistics MUST NOT appear here — they belong under `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection`, which is the direct JSON mapping of the DDI-CDI `InstanceVariable → isDescribedBy → StatisticsCollection` association. As a consequence, entries under `cdif:statistics` MUST NOT carry `cdif:appliesTo` (Statistics) or `cdif:indexedBy` (StatisticsCollection); those properties are the marker of a per-variable stat and require the variable-anchored path.",
       "items": {
         "anyOf": [
           {
@@ -3938,7 +3938,7 @@
                     "$ref": "#/$defs/cdifConceptOrTermOrString",
                     "description": "Controlled-vocabulary entry naming the kind of statistic — e.g. mean, median, count, sum, stdDev."
                   },
-                  "cdi:statistic": {
+                  "cdif:statistic": {
                     "type": "array",
                     "description": "Ordered list of Statistic value objects carried by this bundle. Order is significant — consumers MAY rely on array position.",
                     "items": {
@@ -3946,19 +3946,19 @@
                     },
                     "minItems": 1
                   },
-                  "cdi:hasWeight": {
+                  "cdif:hasWeight": {
                     "$ref": "#/$defs/ObjectReference",
                     "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured (review IG-1.4-hasWeight)."
                   },
                   "cdif:appliesTo": {
                     "type": "array",
-                    "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle \"what these numbers describe\" link. Used **only** when this Statistics bundle sits inside a StatisticsCollection that indexes more than one variable, to disambiguate which variable each bundle describes. It MUST NOT appear on a Statistics bundle attached at Dataset level via `cdif:statistics`; per-variable stats belong under `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection` (the direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy` association).",
+                    "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle \"what these numbers describe\" link. Used **only** when this Statistics bundle sits inside a StatisticsCollection that indexes more than one variable, to disambiguate which variable each bundle describes. It MUST NOT appear on a Statistics bundle attached at Dataset level via `cdif:statistics`; per-variable stats belong under `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection` (the direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy` association).",
                     "items": {
                       "$ref": "#/$defs/ObjectReference"
                     },
                     "minItems": 1
                   },
-                  "cdif:has_CategoryStatistics": {
+                  "cdif:hasCategoryStatistics": {
                     "type": "array",
                     "description": "CategoryStatistics entries breaking this Statistics bundle down by Category. cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association is polymorphic.",
                     "items": {
@@ -3968,7 +3968,7 @@
                 },
                 "required": [
                   "@type",
-                  "cdi:statistic"
+                  "cdif:statistic"
                 ]
               },
               {
@@ -3993,11 +3993,11 @@
                     },
                     "minItems": 1
                   },
-                  "cdi:hasWeight": {
+                  "cdif:hasWeight": {
                     "$ref": "#/$defs/ObjectReference",
                     "description": "The InstanceVariable whose values were used as weights, as an @id reference to a variable declared in schema:variableMeasured."
                   },
-                  "cdif:has_Statistics": {
+                  "cdif:hasStatistics": {
                     "type": "array",
                     "description": "Statistics nodes carried by this collection (inline or @id-ref). cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association is polymorphic.",
                     "items": {
@@ -4025,7 +4025,7 @@
                               "$ref": "#/$defs/cdifConceptOrTermOrString",
                               "description": "Controlled-vocabulary entry naming the kind of statistic — e.g. mean, median, count, sum, stdDev."
                             },
-                            "cdi:statistic": {
+                            "cdif:statistic": {
                               "type": "array",
                               "description": "Ordered list of Statistic value objects carried by this bundle. Order is significant — consumers MAY rely on array position.",
                               "items": {
@@ -4033,19 +4033,19 @@
                               },
                               "minItems": 1
                             },
-                            "cdi:hasWeight": {
+                            "cdif:hasWeight": {
                               "$ref": "#/$defs/ObjectReference",
                               "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured (review IG-1.4-hasWeight)."
                             },
                             "cdif:appliesTo": {
                               "type": "array",
-                              "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle \"what these numbers describe\" link. Used **only** when this Statistics bundle sits inside a StatisticsCollection that indexes more than one variable, to disambiguate which variable each bundle describes. It MUST NOT appear on a Statistics bundle attached at Dataset level via `cdif:statistics`; per-variable stats belong under `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection` (the direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy` association).",
+                              "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle \"what these numbers describe\" link. Used **only** when this Statistics bundle sits inside a StatisticsCollection that indexes more than one variable, to disambiguate which variable each bundle describes. It MUST NOT appear on a Statistics bundle attached at Dataset level via `cdif:statistics`; per-variable stats belong under `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection` (the direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy` association).",
                               "items": {
                                 "$ref": "#/$defs/ObjectReference"
                               },
                               "minItems": 1
                             },
-                            "cdif:has_CategoryStatistics": {
+                            "cdif:hasCategoryStatistics": {
                               "type": "array",
                               "description": "CategoryStatistics entries breaking this Statistics bundle down by Category. cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association is polymorphic.",
                               "items": {
@@ -4055,7 +4055,7 @@
                           },
                           "required": [
                             "@type",
-                            "cdi:statistic"
+                            "cdif:statistic"
                           ]
                         },
                         {
@@ -4067,7 +4067,7 @@
                   },
                   "cdif:indexedBy": {
                     "type": "array",
-                    "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) the contained Statistics index — the collection-level coordinate space. Marks the collection as per-variable-scoped: a StatisticsCollection carrying `cdif:indexedBy` MUST be attached via `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection` on one of the indexed variables, NOT at Dataset level via `cdif:statistics` (which is reserved for genuinely dataset-scope aggregates like row count).",
+                    "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) the contained Statistics index — the collection-level coordinate space. Marks the collection as per-variable-scoped: a StatisticsCollection carrying `cdif:indexedBy` MUST be attached via `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection` on one of the indexed variables, NOT at Dataset level via `cdif:statistics` (which is reserved for genuinely dataset-scope aggregates like row count).",
                     "items": {
                       "$ref": "#/$defs/ObjectReference"
                     },
@@ -4076,7 +4076,7 @@
                 },
                 "required": [
                   "@type",
-                  "cdif:has_Statistics"
+                  "cdif:hasStatistics"
                 ]
               }
             ]
@@ -4263,7 +4263,7 @@
                     "type": "string",
                     "description": "Identifier for this DimensionalDataStructure node"
                   },
-                  "cdi:has_DataStructureComponent": {
+                  "cdif:hasDataStructureComponent": {
                     "type": "array",
                     "items": {
                       "anyOf": [
@@ -4304,7 +4304,7 @@
                     },
                     "minItems": 1
                   },
-                  "cdif:has_PrimaryKey": {
+                  "cdif:hasPrimaryKey": {
                     "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
@@ -4315,7 +4315,7 @@
                       }
                     ]
                   },
-                  "cdif:has_ForeignKey": {
+                  "cdif:hasForeignKey": {
                     "description": "Variables whose values identify records in a different dataset.",
                     "type": "array",
                     "items": {
@@ -4333,7 +4333,7 @@
                 },
                 "required": [
                   "@type",
-                  "cdi:has_DataStructureComponent"
+                  "cdif:hasDataStructureComponent"
                 ]
               },
               {
@@ -4359,7 +4359,7 @@
                     "type": "string",
                     "description": "Identifier for this LongDataStructure node"
                   },
-                  "cdi:has_DataStructureComponent": {
+                  "cdif:hasDataStructureComponent": {
                     "type": "array",
                     "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
                     "items": {
@@ -4406,7 +4406,7 @@
                     ],
                     "minItems": 3
                   },
-                  "cdif:has_PrimaryKey": {
+                  "cdif:hasPrimaryKey": {
                     "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
@@ -4417,7 +4417,7 @@
                       }
                     ]
                   },
-                  "cdif:has_ForeignKey": {
+                  "cdif:hasForeignKey": {
                     "description": "Variables whose values identify records in a different dataset.",
                     "type": "array",
                     "items": {
@@ -4435,7 +4435,7 @@
                 },
                 "required": [
                   "@type",
-                  "cdi:has_DataStructureComponent"
+                  "cdif:hasDataStructureComponent"
                 ]
               },
               {
@@ -4461,7 +4461,7 @@
                     "type": "string",
                     "description": "Identifier for this WideDataStructure node"
                   },
-                  "cdi:has_DataStructureComponent": {
+                  "cdif:hasDataStructureComponent": {
                     "type": "array",
                     "items": {
                       "anyOf": [
@@ -4481,7 +4481,7 @@
                     },
                     "minItems": 1
                   },
-                  "cdif:has_PrimaryKey": {
+                  "cdif:hasPrimaryKey": {
                     "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
@@ -4492,7 +4492,7 @@
                       }
                     ]
                   },
-                  "cdif:has_ForeignKey": {
+                  "cdif:hasForeignKey": {
                     "description": "Variables whose values identify records in a different dataset.",
                     "type": "array",
                     "items": {
@@ -4510,7 +4510,7 @@
                 },
                 "required": [
                   "@type",
-                  "cdi:has_DataStructureComponent"
+                  "cdif:hasDataStructureComponent"
                 ]
               }
             ]
@@ -4560,7 +4560,7 @@
                   "type": "object",
                   "required": [
                     "@type",
-                    "cdi:isStructuredBy"
+                    "cdif:isStructuredBy"
                   ],
                   "properties": {
                     "@type": {
@@ -4589,7 +4589,7 @@
                             "type": "object",
                             "required": [
                               "@type",
-                              "cdi:isStructuredBy"
+                              "cdif:isStructuredBy"
                             ],
                             "properties": {
                               "@type": {
@@ -4616,7 +4616,7 @@
                       "contains": {
                         "type": "object",
                         "required": [
-                          "cdi:isStructuredBy"
+                          "cdif:isStructuredBy"
                         ]
                       }
                     }
@@ -4627,7 +4627,7 @@
             "items": {
               "type": "object",
               "properties": {
-                "cdi:isStructuredBy": {
+                "cdif:isStructuredBy": {
                   "$ref": "#/$defs/IsStructuredByProperty"
                 },
                 "schema:hasPart": {
@@ -4635,7 +4635,7 @@
                   "items": {
                     "type": "object",
                     "properties": {
-                      "cdi:isStructuredBy": {
+                      "cdif:isStructuredBy": {
                         "$ref": "#/$defs/IsStructuredByProperty"
                       }
                     }
@@ -4649,7 +4649,7 @@
                       "schema:result": {
                         "type": "object",
                         "properties": {
-                          "cdi:isStructuredBy": {
+                          "cdif:isStructuredBy": {
                             "$ref": "#/$defs/IsStructuredByProperty"
                           }
                         }
@@ -5622,7 +5622,7 @@
     },
     "CdifKey": {
       "title": "CDIF Key",
-      "description": "Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an ordered set of cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely identify a data instance. Each variable's position in the key is recorded with an explicit cdi:ComponentPosition wrapper carrying cdi:indexes (the variable) and cdi:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure in ddicdiDataStructure.",
+      "description": "Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an ordered set of cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely identify a data instance. Each variable's position in the key is recorded with an explicit cdi:ComponentPosition wrapper carrying cdif:indexes (the variable) and cdif:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure in ddicdiDataStructure.",
       "type": "object",
       "properties": {
         "@type": {
@@ -5641,7 +5641,7 @@
         },
         "cdif:isComposedOf": {
           "type": "array",
-          "description": "Ordered list of 'cdi:ComponentPosition' wrappers. Each wrapper carries 'cdi:indexes' (an @id-reference to a 'cdi:InstanceVariable' declared elsewhere in the dataset) and 'cdi:value' (the 1-based integer position in the key).",
+          "description": "Ordered list of 'cdi:ComponentPosition' wrappers. Each wrapper carries 'cdif:indexes' (an @id-reference to a 'cdi:InstanceVariable' declared elsewhere in the dataset) and 'cdif:value' (the 1-based integer position in the key).",
           "items": {
             "type": "object",
             "description": "ComponentPosition wrapper indexing one variable's position in the key.",
@@ -5660,11 +5660,11 @@
                 "type": "string",
                 "description": "Identifier for this ComponentPosition node."
               },
-              "cdi:indexes": {
+              "cdif:indexes": {
                 "$ref": "#/$defs/ObjectReference",
-                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document. At dataset level (cdif:has_PrimaryKey) that is a 'cdi:InstanceVariable' in 'schema:variableMeasured'; at data-structure level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a cdi:RepresentedVariable in the structure. The value is a bare objectReference either way- a key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists."
+                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document. At dataset level (cdif:hasPrimaryKey) that is a 'cdi:InstanceVariable' in 'schema:variableMeasured'; at data-structure level (cdif:hasPrimaryKey, cdif:hasForeignKey) it is a cdi:RepresentedVariable in the structure. The value is a bare objectReference either way- a key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists."
               },
-              "cdi:value": {
+              "cdif:value": {
                 "type": "integer",
                 "minimum": 1,
                 "default": 1,
@@ -5673,8 +5673,8 @@
             },
             "required": [
               "@type",
-              "cdi:indexes",
-              "cdi:value"
+              "cdif:indexes",
+              "cdif:value"
             ]
           },
           "minItems": 1
@@ -5719,16 +5719,16 @@
           "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable (the usual schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode, and this property may also appear, since the model is open-world; a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property (review F3).",
           "type": "string"
         },
-        "cdif:uses_Concept": {
+        "cdif:usesConcept": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/cdifConceptOrTermOrString"
           },
-          "description": "The concept(s) this variable measures or represents -- a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states; no RDF subproperty axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedBy_RepresentedVariable. The same property as a RepresentedVariable's and a UnitType's cdif:uses_Concept; this was cdif:uses until 2026-12-01 (review F4)."
+          "description": "The concept(s) this variable measures or represents -- a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states; no RDF subproperty axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable's and a UnitType's cdif:usesConcept; this was cdif:uses until 2026-12-01 (review F4)."
         },
-        "cdif:isDefinedBy_RepresentedVariable": {
+        "cdif:isDefinedByRepresentedVariable": {
           "$ref": "#/$defs/ObjectReference",
-          "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedBy_Variable on cdifDataStructureComponent -- a different name because it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
+          "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- a different name because it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
         },
         "cdif:function": {
           "type": "array",
@@ -5752,7 +5752,7 @@
           ],
           "description": "Reference capturing provenance information for this InstanceVariable (InstanceVariable.source)."
         },
-        "cdif:isDescribedBy_StatisticsCollection": {
+        "cdif:isDescribedByStatisticsCollection": {
           "description": "The StatisticsCollection holding summary / category statistics for this InstanceVariable (direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy → StatisticsCollection` association). cdif: namespaced and target-suffixed because the DDI-CDI isDescribedBy association is polymorphic. This is the canonical CDIF path for **per-variable** statistics; dataset-scope aggregates (row count etc.) go under `Dataset.cdif:statistics` instead.",
           "anyOf": [
             {
@@ -5774,11 +5774,11 @@
                   },
                   "minItems": 1
                 },
-                "cdi:hasWeight": {
+                "cdif:hasWeight": {
                   "$ref": "#/$defs/ObjectReference",
                   "description": "The InstanceVariable whose values were used as weights, as an @id reference to a variable declared in schema:variableMeasured."
                 },
-                "cdif:has_Statistics": {
+                "cdif:hasStatistics": {
                   "type": "array",
                   "description": "Statistics nodes carried by this collection (inline or @id-ref). cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association is polymorphic.",
                   "items": {
@@ -5806,7 +5806,7 @@
                             "$ref": "#/$defs/cdifConceptOrTermOrString",
                             "description": "Controlled-vocabulary entry naming the kind of statistic — e.g. mean, median, count, sum, stdDev."
                           },
-                          "cdi:statistic": {
+                          "cdif:statistic": {
                             "type": "array",
                             "description": "Ordered list of Statistic value objects carried by this bundle. Order is significant — consumers MAY rely on array position.",
                             "items": {
@@ -5814,19 +5814,19 @@
                             },
                             "minItems": 1
                           },
-                          "cdi:hasWeight": {
+                          "cdif:hasWeight": {
                             "$ref": "#/$defs/ObjectReference",
                             "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured (review IG-1.4-hasWeight)."
                           },
                           "cdif:appliesTo": {
                             "type": "array",
-                            "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle \"what these numbers describe\" link. Used **only** when this Statistics bundle sits inside a StatisticsCollection that indexes more than one variable, to disambiguate which variable each bundle describes. It MUST NOT appear on a Statistics bundle attached at Dataset level via `cdif:statistics`; per-variable stats belong under `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection` (the direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy` association).",
+                            "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle \"what these numbers describe\" link. Used **only** when this Statistics bundle sits inside a StatisticsCollection that indexes more than one variable, to disambiguate which variable each bundle describes. It MUST NOT appear on a Statistics bundle attached at Dataset level via `cdif:statistics`; per-variable stats belong under `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection` (the direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy` association).",
                             "items": {
                               "$ref": "#/$defs/ObjectReference"
                             },
                             "minItems": 1
                           },
-                          "cdif:has_CategoryStatistics": {
+                          "cdif:hasCategoryStatistics": {
                             "type": "array",
                             "description": "CategoryStatistics entries breaking this Statistics bundle down by Category. cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association is polymorphic.",
                             "items": {
@@ -5836,7 +5836,7 @@
                         },
                         "required": [
                           "@type",
-                          "cdi:statistic"
+                          "cdif:statistic"
                         ]
                       },
                       {
@@ -5848,7 +5848,7 @@
                 },
                 "cdif:indexedBy": {
                   "type": "array",
-                  "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) the contained Statistics index — the collection-level coordinate space. Marks the collection as per-variable-scoped: a StatisticsCollection carrying `cdif:indexedBy` MUST be attached via `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection` on one of the indexed variables, NOT at Dataset level via `cdif:statistics` (which is reserved for genuinely dataset-scope aggregates like row count).",
+                  "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) the contained Statistics index — the collection-level coordinate space. Marks the collection as per-variable-scoped: a StatisticsCollection carrying `cdif:indexedBy` MUST be attached via `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection` on one of the indexed variables, NOT at Dataset level via `cdif:statistics` (which is reserved for genuinely dataset-scope aggregates like row count).",
                   "items": {
                     "$ref": "#/$defs/ObjectReference"
                   },
@@ -5857,7 +5857,7 @@
               },
               "required": [
                 "@type",
-                "cdif:has_Statistics"
+                "cdif:hasStatistics"
               ]
             },
             {
@@ -5914,22 +5914,22 @@
         {
           "if": {
             "required": [
-              "cdif:isDefinedBy_RepresentedVariable"
+              "cdif:isDefinedByRepresentedVariable"
             ]
           },
           "then": {
             "properties": {
-              "cdi:takesSubstantiveValuesFrom": false,
-              "cdi:takesSentinelValuesFrom": false,
+              "cdif:takesSubstantiveValuesFrom": false,
+              "cdif:takesSentinelValuesFrom": false,
               "cdif:hasIntendedDataType": false,
               "cdif:describedUnitOfMeasure": false,
               "cdif:unitOfMeasureKind": false,
-              "cdi:measures": false,
+              "cdif:measures": false,
               "cdif:externalDefinition": false,
-              "cdif:uses_Concept": false,
+              "cdif:usesConcept": false,
               "cdif:definition": false
             },
-            "description": "When cdif:isDefinedBy_RepresentedVariable is present, the represented-variable-level properties live on that RepresentedVariable and may not be declared inline on the InstanceVariable."
+            "description": "When cdif:isDefinedByRepresentedVariable is present, the represented-variable-level properties live on that RepresentedVariable and may not be declared inline on the InstanceVariable."
           }
         }
       ]
@@ -5967,35 +5967,35 @@
           "$ref": "#/$defs/cdifConceptOrTermOrString",
           "description": "identifier or name for the data type concept."
         },
-        "cdi:numberPattern": {
+        "cdif:numberPattern": {
           "type": "string",
           "description": "Number format pattern for the field (PhysicalMapping.numberPattern). Text-format properties (column width, decimal/digit-group separators, display label) live on cdifTextMapping."
         },
-        "cdi:nullSequence": {
+        "cdif:nullSequence": {
           "type": "string",
           "description": "The value of this property becomes the null annotation for the described column."
         },
-        "cdi:defaultValue": {
+        "cdif:defaultValue": {
           "type": "string",
           "description": "A default string indicating the value to substitute for an empty string."
         },
-        "cdi:scale": {
+        "cdif:scale": {
           "type": "integer"
         },
-        "cdi:decimalPositions": {
+        "cdif:decimalPositions": {
           "type": "integer"
         },
-        "cdi:minimumLength": {
+        "cdif:minimumLength": {
           "type": "integer"
         },
-        "cdi:maximumLength": {
+        "cdif:maximumLength": {
           "type": "integer"
         },
-        "cdi:isRequired": {
+        "cdif:isRequired": {
           "type": "boolean",
           "default": false
         },
-        "cdif:formats_InstanceVariable": {
+        "cdif:formatsInstanceVariable": {
           "$ref": "#/$defs/ObjectReference",
           "description": "Reference to a variable defined in schema:variableMeasured."
         }
@@ -6035,7 +6035,7 @@
           },
           "then": {
             "required": [
-              "cdi:locator"
+              "cdif:locator"
             ]
           }
         }
@@ -6486,7 +6486,7 @@
           },
           "minItems": 1
         },
-        "cdi:isDescribedBy": {
+        "cdif:isDescribedBy": {
           "description": "A ValueAndConceptDescription giving the formal description (ranges, patterns, classification level, expressions) of the values this domain admits.",
           "anyOf": [
             {
@@ -6507,7 +6507,7 @@
                   "type": "string",
                   "description": "Identifier for this ValueAndConceptDescription node"
                 },
-                "cdi:classificationLevel": {
+                "cdif:classificationLevel": {
                   "type": "string",
                   "enum": [
                     "Continuous",
@@ -6518,7 +6518,7 @@
                   ],
                   "description": "Indicates the type of relationship, nominal, ordinal, interval, ratio, or continuous. Use where appropriate for the representation type."
                 },
-                "cdi:description": {
+                "cdif:description": {
                   "type": "string",
                   "description": "A formal description of the set of values in human-readable language."
                 },
@@ -6530,19 +6530,19 @@
                   "type": "string",
                   "description": "A logical expression where the values of \"x\" making the expression true are the members of the set of valid values. For example, \"(all reals x such that x > 0)\" describes the real numbers greater than 0."
                 },
-                "cdi:maximumValueExclusive": {
+                "cdif:maximumValueExclusive": {
                   "type": "string",
                   "description": "A string denoting the maximum possible value (excluding this value). From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"maxExclusive: An atomic property that contains a single number or string that is the maximum valid value (exclusive). The value of this property becomes the maximum exclusive annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\""
                 },
-                "cdi:maximumValueInclusive": {
+                "cdif:maximumValueInclusive": {
                   "type": "string",
                   "description": "A string denoting the maximum possible value. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"maximum: An atomic property that contains a single number or string that is the maximum valid value (inclusive); equivalent to maxInclusive. The value of this property becomes the maximum annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\""
                 },
-                "cdi:minimumValueExclusive": {
+                "cdif:minimumValueExclusive": {
                   "type": "string",
                   "description": "A string denoting the minimum possible value (excluding this value). From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"minExclusive: An atomic property that contains a single number or string that is the minimum valid value (exclusive). The value of this property becomes the minimum exclusive annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\""
                 },
-                "cdi:minimumValueInclusive": {
+                "cdif:minimumValueInclusive": {
                   "type": "string",
                   "description": "A string denoting the minimum possible value. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"minimum: An atomic property that contains a single number or string that is the minimum valid value (inclusive); equivalent to minInclusive. The value of this property becomes the minimum annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\""
                 },
@@ -6558,13 +6558,13 @@
                 {
                   "if": {
                     "required": [
-                      "cdi:maximumValueInclusive"
+                      "cdif:maximumValueInclusive"
                     ]
                   },
                   "then": {
                     "not": {
                       "required": [
-                        "cdi:maximumValueExclusive"
+                        "cdif:maximumValueExclusive"
                       ]
                     }
                   }
@@ -6572,13 +6572,13 @@
                 {
                   "if": {
                     "required": [
-                      "cdi:minimumValueInclusive"
+                      "cdif:minimumValueInclusive"
                     ]
                   },
                   "then": {
                     "not": {
                       "required": [
-                        "cdi:minimumValueExclusive"
+                        "cdif:minimumValueExclusive"
                       ]
                     }
                   }
@@ -6965,7 +6965,7 @@
           },
           "minItems": 1
         },
-        "cdi:isDescribedBy": {
+        "cdif:isDescribedBy": {
           "description": "A ValueAndConceptDescription giving the formal description (ranges, patterns, classification level, expressions) of the values this domain admits.",
           "anyOf": [
             {
@@ -6986,7 +6986,7 @@
                   "type": "string",
                   "description": "Identifier for this ValueAndConceptDescription node"
                 },
-                "cdi:classificationLevel": {
+                "cdif:classificationLevel": {
                   "type": "string",
                   "enum": [
                     "Continuous",
@@ -6997,7 +6997,7 @@
                   ],
                   "description": "Indicates the type of relationship, nominal, ordinal, interval, ratio, or continuous. Use where appropriate for the representation type."
                 },
-                "cdi:description": {
+                "cdif:description": {
                   "type": "string",
                   "description": "A formal description of the set of values in human-readable language."
                 },
@@ -7009,19 +7009,19 @@
                   "type": "string",
                   "description": "A logical expression where the values of \"x\" making the expression true are the members of the set of valid values. For example, \"(all reals x such that x > 0)\" describes the real numbers greater than 0."
                 },
-                "cdi:maximumValueExclusive": {
+                "cdif:maximumValueExclusive": {
                   "type": "string",
                   "description": "A string denoting the maximum possible value (excluding this value). From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"maxExclusive: An atomic property that contains a single number or string that is the maximum valid value (exclusive). The value of this property becomes the maximum exclusive annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\""
                 },
-                "cdi:maximumValueInclusive": {
+                "cdif:maximumValueInclusive": {
                   "type": "string",
                   "description": "A string denoting the maximum possible value. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"maximum: An atomic property that contains a single number or string that is the maximum valid value (inclusive); equivalent to maxInclusive. The value of this property becomes the maximum annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\""
                 },
-                "cdi:minimumValueExclusive": {
+                "cdif:minimumValueExclusive": {
                   "type": "string",
                   "description": "A string denoting the minimum possible value (excluding this value). From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"minExclusive: An atomic property that contains a single number or string that is the minimum valid value (exclusive). The value of this property becomes the minimum exclusive annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\""
                 },
-                "cdi:minimumValueInclusive": {
+                "cdif:minimumValueInclusive": {
                   "type": "string",
                   "description": "A string denoting the minimum possible value. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"minimum: An atomic property that contains a single number or string that is the minimum valid value (inclusive); equivalent to minInclusive. The value of this property becomes the minimum annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\""
                 },
@@ -7037,13 +7037,13 @@
                 {
                   "if": {
                     "required": [
-                      "cdi:maximumValueInclusive"
+                      "cdif:maximumValueInclusive"
                     ]
                   },
                   "then": {
                     "not": {
                       "required": [
-                        "cdi:maximumValueExclusive"
+                        "cdif:maximumValueExclusive"
                       ]
                     }
                   }
@@ -7051,13 +7051,13 @@
                 {
                   "if": {
                     "required": [
-                      "cdi:minimumValueInclusive"
+                      "cdif:minimumValueInclusive"
                     ]
                   },
                   "then": {
                     "not": {
                       "required": [
-                        "cdi:minimumValueExclusive"
+                        "cdif:minimumValueExclusive"
                       ]
                     }
                   }
@@ -7115,7 +7115,7 @@
                   "type": "string",
                   "description": "Identifier for this DimensionalDataStructure node"
                 },
-                "cdi:has_DataStructureComponent": {
+                "cdif:hasDataStructureComponent": {
                   "type": "array",
                   "items": {
                     "anyOf": [
@@ -7156,7 +7156,7 @@
                   },
                   "minItems": 1
                 },
-                "cdif:has_PrimaryKey": {
+                "cdif:hasPrimaryKey": {
                   "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                   "anyOf": [
                     {
@@ -7167,7 +7167,7 @@
                     }
                   ]
                 },
-                "cdif:has_ForeignKey": {
+                "cdif:hasForeignKey": {
                   "description": "Variables whose values identify records in a different dataset.",
                   "type": "array",
                   "items": {
@@ -7185,7 +7185,7 @@
               },
               "required": [
                 "@type",
-                "cdi:has_DataStructureComponent"
+                "cdif:hasDataStructureComponent"
               ]
             },
             {
@@ -7211,7 +7211,7 @@
                   "type": "string",
                   "description": "Identifier for this LongDataStructure node"
                 },
-                "cdi:has_DataStructureComponent": {
+                "cdif:hasDataStructureComponent": {
                   "type": "array",
                   "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
                   "items": {
@@ -7258,7 +7258,7 @@
                   ],
                   "minItems": 3
                 },
-                "cdif:has_PrimaryKey": {
+                "cdif:hasPrimaryKey": {
                   "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                   "anyOf": [
                     {
@@ -7269,7 +7269,7 @@
                     }
                   ]
                 },
-                "cdif:has_ForeignKey": {
+                "cdif:hasForeignKey": {
                   "description": "Variables whose values identify records in a different dataset.",
                   "type": "array",
                   "items": {
@@ -7287,7 +7287,7 @@
               },
               "required": [
                 "@type",
-                "cdi:has_DataStructureComponent"
+                "cdif:hasDataStructureComponent"
               ]
             },
             {
@@ -7313,7 +7313,7 @@
                   "type": "string",
                   "description": "Identifier for this WideDataStructure node"
                 },
-                "cdi:has_DataStructureComponent": {
+                "cdif:hasDataStructureComponent": {
                   "type": "array",
                   "items": {
                     "anyOf": [
@@ -7333,7 +7333,7 @@
                   },
                   "minItems": 1
                 },
-                "cdif:has_PrimaryKey": {
+                "cdif:hasPrimaryKey": {
                   "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                   "anyOf": [
                     {
@@ -7344,7 +7344,7 @@
                     }
                   ]
                 },
-                "cdif:has_ForeignKey": {
+                "cdif:hasForeignKey": {
                   "description": "Variables whose values identify records in a different dataset.",
                   "type": "array",
                   "items": {
@@ -7362,7 +7362,7 @@
               },
               "required": [
                 "@type",
-                "cdi:has_DataStructureComponent"
+                "cdif:hasDataStructureComponent"
               ]
             },
             {
@@ -7399,7 +7399,7 @@
                     "type": "string",
                     "description": "Identifier for this DimensionalDataStructure node"
                   },
-                  "cdi:has_DataStructureComponent": {
+                  "cdif:hasDataStructureComponent": {
                     "type": "array",
                     "items": {
                       "anyOf": [
@@ -7440,7 +7440,7 @@
                     },
                     "minItems": 1
                   },
-                  "cdif:has_PrimaryKey": {
+                  "cdif:hasPrimaryKey": {
                     "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
@@ -7451,7 +7451,7 @@
                       }
                     ]
                   },
-                  "cdif:has_ForeignKey": {
+                  "cdif:hasForeignKey": {
                     "description": "Variables whose values identify records in a different dataset.",
                     "type": "array",
                     "items": {
@@ -7469,7 +7469,7 @@
                 },
                 "required": [
                   "@type",
-                  "cdi:has_DataStructureComponent"
+                  "cdif:hasDataStructureComponent"
                 ]
               },
               {
@@ -7495,7 +7495,7 @@
                     "type": "string",
                     "description": "Identifier for this LongDataStructure node"
                   },
-                  "cdi:has_DataStructureComponent": {
+                  "cdif:hasDataStructureComponent": {
                     "type": "array",
                     "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
                     "items": {
@@ -7542,7 +7542,7 @@
                     ],
                     "minItems": 3
                   },
-                  "cdif:has_PrimaryKey": {
+                  "cdif:hasPrimaryKey": {
                     "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
@@ -7553,7 +7553,7 @@
                       }
                     ]
                   },
-                  "cdif:has_ForeignKey": {
+                  "cdif:hasForeignKey": {
                     "description": "Variables whose values identify records in a different dataset.",
                     "type": "array",
                     "items": {
@@ -7571,7 +7571,7 @@
                 },
                 "required": [
                   "@type",
-                  "cdi:has_DataStructureComponent"
+                  "cdif:hasDataStructureComponent"
                 ]
               },
               {
@@ -7597,7 +7597,7 @@
                     "type": "string",
                     "description": "Identifier for this WideDataStructure node"
                   },
-                  "cdi:has_DataStructureComponent": {
+                  "cdif:hasDataStructureComponent": {
                     "type": "array",
                     "items": {
                       "anyOf": [
@@ -7617,7 +7617,7 @@
                     },
                     "minItems": 1
                   },
-                  "cdif:has_PrimaryKey": {
+                  "cdif:hasPrimaryKey": {
                     "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
@@ -7628,7 +7628,7 @@
                       }
                     ]
                   },
-                  "cdif:has_ForeignKey": {
+                  "cdif:hasForeignKey": {
                     "description": "Variables whose values identify records in a different dataset.",
                     "type": "array",
                     "items": {
@@ -7646,7 +7646,7 @@
                 },
                 "required": [
                   "@type",
-                  "cdi:has_DataStructureComponent"
+                  "cdif:hasDataStructureComponent"
                 ]
               },
               {
@@ -8203,7 +8203,7 @@
           },
           "minItems": 1
         },
-        "cdi:for": {
+        "cdif:for": {
           "description": "The Category this CategoryStatistics is for (inline Category node or an @id-reference).",
           "anyOf": [
             {
@@ -8265,7 +8265,7 @@
           "$ref": "#/$defs/cdifConceptOrTermOrString",
           "description": "Controlled-vocabulary entry naming the kind of statistic."
         },
-        "cdi:statistic": {
+        "cdif:statistic": {
           "type": "array",
           "description": "Per-category Statistic value objects.",
           "items": {
@@ -8273,15 +8273,15 @@
           },
           "minItems": 1
         },
-        "cdi:hasWeight": {
+        "cdif:hasWeight": {
           "$ref": "#/$defs/ObjectReference",
           "description": "The InstanceVariable whose values were used as weights, as an @id reference to a variable declared in schema:variableMeasured."
         }
       },
       "required": [
         "@type",
-        "cdi:for",
-        "cdi:statistic"
+        "cdif:for",
+        "cdif:statistic"
       ]
     },
     "IdentifierComponent": {
@@ -8306,7 +8306,7 @@
           },
           "required": [
             "@type",
-            "cdif:isDefinedBy_Variable"
+            "cdif:isDefinedByRepresentedVariable"
           ]
         }
       ]
@@ -8432,7 +8432,7 @@
           },
           "required": [
             "@type",
-            "cdif:isDefinedBy_Variable"
+            "cdif:isDefinedByRepresentedVariable"
           ]
         }
       ]
@@ -8482,7 +8482,7 @@
               },
               "minItems": 1
             },
-            "cdif:isDefinedBy_DescriptorVariable": {
+            "cdif:isDefinedByDescriptorVariable": {
               "title": "DDI-CDI Descriptor Variable",
               "type": "object",
               "description": "Variable that provides codes for variable identification in the context of a data structure. Descriptor Variables hold values which reference the logical variables in the data set, indicating which one the associated value in the corresponding Reference Variable is a measure/value for. Descriptor Variables are presentational variables found only in Long Data Sets. EA models this as its own association (connector 345) rather than a formal redefinition of the inherited isDefinedBy (connector 429), but CDIF treats it as a redefinition: the variable a VariableDescriptorComponent is a role of IS its DescriptorVariable, so the inherited property is disallowed below rather than left available.",
@@ -8558,7 +8558,7 @@
                                     "$ref": "#/$defs/cdifConceptOrTermOrString",
                                     "description": "The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary."
                                   },
-                                  "cdi:takesSentinelValuesFrom": {
+                                  "cdif:takesSentinelValuesFrom": {
                                     "type": "array",
                                     "items": {
                                       "anyOf": [
@@ -8573,7 +8573,7 @@
                                     "minItems": 1,
                                     "description": "Sentinel (missing / not-applicable) value domain(s) for this RepresentedVariable (RepresentedVariable.takesSentinelValuesFrom)."
                                   },
-                                  "cdi:takesSubstantiveValuesFrom": {
+                                  "cdif:takesSubstantiveValuesFrom": {
                                     "anyOf": [
                                       {
                                         "$ref": "#/$defs/SubstantiveValueDomain"
@@ -8584,7 +8584,7 @@
                                     ],
                                     "description": "The substantive value domain for this RepresentedVariable - the set of valid, meaningful values (RepresentedVariable.takesSubstantiveValuesFrom)."
                                   },
-                                  "cdi:simpleUnitOfMeasure": {
+                                  "cdif:simpleUnitOfMeasure": {
                                     "type": "string",
                                     "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). This is a RepresentedVariable's unit property: schema:unitText / schema:unitCode belong to variables also typed schema:PropertyValue (review F3)."
                                   },
@@ -8592,7 +8592,7 @@
                                     "type": "string",
                                     "description": "A short natural language account of the characteristics of the object."
                                   },
-                                  "cdi:measures": {
+                                  "cdif:measures": {
                                     "anyOf": [
                                       {
                                         "type": "object",
@@ -8651,7 +8651,7 @@
                                             ],
                                             "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
                                           },
-                                          "cdif:uses_Concept": {
+                                          "cdif:usesConcept": {
                                             "description": "Specifies the concept(s) that this variable expresses or aligns with.",
                                             "type": "array",
                                             "items": {
@@ -8721,7 +8721,7 @@
                                     ],
                                     "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
                                   },
-                                  "cdif:uses_Concept": {
+                                  "cdif:usesConcept": {
                                     "description": "Specifies the concept(s) that this variable expresses or aligns with.",
                                     "type": "array",
                                     "items": {
@@ -8789,16 +8789,16 @@
                 "cdif:name"
               ]
             },
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "not": {}
             },
-            "cdi:refersTo": {
+            "cdif:refersTo": {
               "$ref": "#/$defs/ObjectReference"
             }
           },
           "required": [
             "@type",
-            "cdif:isDefinedBy_DescriptorVariable"
+            "cdif:isDefinedByDescriptorVariable"
           ]
         }
       ]
@@ -9640,11 +9640,11 @@
                 "type": "string",
                 "description": "Identifier for this ComponentPosition node."
               },
-              "cdi:indexes": {
+              "cdif:indexes": {
                 "$ref": "#/$defs/ObjectReference",
-                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document, matching cdi:indexes on PrimaryKey. A key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists; framing inlines the target and the embedded copy then had to be told apart from authored content."
+                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document, matching cdif:indexes on PrimaryKey. A key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists; framing inlines the target and the embedded copy then had to be told apart from authored content."
               },
-              "cdi:value": {
+              "cdif:value": {
                 "type": "integer",
                 "minimum": 1,
                 "default": 1,
@@ -9653,12 +9653,12 @@
             },
             "required": [
               "@type",
-              "cdi:indexes",
-              "cdi:value"
+              "cdif:indexes",
+              "cdif:value"
             ]
           }
         },
-        "cdif:references_PrimaryKey": {
+        "cdif:references": {
           "$ref": "#/$defs/ObjectReference",
           "description": "references a primary key in a different dataset"
         }
@@ -9666,7 +9666,7 @@
       "required": [
         "@type",
         "cdif:isComposedOf",
-        "cdif:references_PrimaryKey"
+        "cdif:references"
       ]
     },
     "LanguageTaggedValue": {
@@ -9691,10 +9691,10 @@
     },
     "Statistic": {
       "title": "Statistic",
-      "description": "DDI-CDI Statistic dataType — a single computed value (mean, count, median, etc.). A value object with no identity; appears inline inside a cdi:statistic array.",
+      "description": "DDI-CDI Statistic dataType — a single computed value (mean, count, median, etc.). A value object with no identity; appears inline inside a cdif:statistic array.",
       "type": "object",
       "properties": {
-        "cdi:computationBase": {
+        "cdif:computationBase": {
           "type": "string",
           "enum": [
             "MissingOnly",
@@ -9703,18 +9703,18 @@
           ],
           "description": "The cases included in determining the statistic — Total (all cases, valid and missing), ValidOnly (valid values only), MissingOnly (invalid cases only)."
         },
-        "cdi:content": {
+        "cdif:content": {
           "type": "number",
           "description": "The value of the statistic expressed as a real number."
         },
-        "cdi:isWeighted": {
+        "cdif:isWeighted": {
           "type": "boolean",
           "default": false,
           "description": "True if the statistic was computed using a weighting variable."
         },
-        "cdi:typeOfNumericValue": {
+        "cdif:typeOfNumericValue": {
           "type": "string",
-          "description": "The type of numeric value carried in cdi:content — decimal, float, or double."
+          "description": "The type of numeric value carried in cdif:content — decimal, float, or double."
         }
       }
     },
@@ -9841,7 +9841,7 @@
           "$ref": "#/$defs/Identifier",
           "description": "Identifier for objects requiring short- or long-lasting referencing and management."
         },
-        "cdif:isDefinedBy_Variable": {
+        "cdif:isDefinedByRepresentedVariable": {
           "description": "The variable this component is a role of -- a RepresentedVariable or an InstanceVariable, inline or by @id reference. See the note above $defs.",
           "anyOf": [
             {
@@ -9871,7 +9871,7 @@
                   "$ref": "#/$defs/cdifConceptOrTermOrString",
                   "description": "The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary."
                 },
-                "cdi:takesSentinelValuesFrom": {
+                "cdif:takesSentinelValuesFrom": {
                   "type": "array",
                   "items": {
                     "anyOf": [
@@ -9886,7 +9886,7 @@
                   "minItems": 1,
                   "description": "Sentinel (missing / not-applicable) value domain(s) for this RepresentedVariable (RepresentedVariable.takesSentinelValuesFrom)."
                 },
-                "cdi:takesSubstantiveValuesFrom": {
+                "cdif:takesSubstantiveValuesFrom": {
                   "anyOf": [
                     {
                       "$ref": "#/$defs/SubstantiveValueDomain"
@@ -9897,7 +9897,7 @@
                   ],
                   "description": "The substantive value domain for this RepresentedVariable - the set of valid, meaningful values (RepresentedVariable.takesSubstantiveValuesFrom)."
                 },
-                "cdi:simpleUnitOfMeasure": {
+                "cdif:simpleUnitOfMeasure": {
                   "type": "string",
                   "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). This is a RepresentedVariable's unit property: schema:unitText / schema:unitCode belong to variables also typed schema:PropertyValue (review F3)."
                 },
@@ -9905,7 +9905,7 @@
                   "type": "string",
                   "description": "A short natural language account of the characteristics of the object."
                 },
-                "cdi:measures": {
+                "cdif:measures": {
                   "anyOf": [
                     {
                       "type": "object",
@@ -9964,7 +9964,7 @@
                           ],
                           "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
                         },
-                        "cdif:uses_Concept": {
+                        "cdif:usesConcept": {
                           "description": "Specifies the concept(s) that this variable expresses or aligns with.",
                           "type": "array",
                           "items": {
@@ -10034,7 +10034,7 @@
                   ],
                   "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
                 },
-                "cdif:uses_Concept": {
+                "cdif:usesConcept": {
                   "description": "Specifies the concept(s) that this variable expresses or aligns with.",
                   "type": "array",
                   "items": {

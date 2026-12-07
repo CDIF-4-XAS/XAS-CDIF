@@ -43,20 +43,20 @@
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
         }
       ],
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "ex:DV/CeO2/structure/1",
         "@type": [
           "cdi:DimensionalDataStructure"
         ],
         "schema:name": "CeO2 structure 1",
         "schema:description": "shared by 1 of 1 entries",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@id": "ex:DV/CeO2/1/dsc/incidentintensity",
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/CeO2/rv/incidentintensity",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -73,9 +73,9 @@
               ],
               "cdif:index": 2,
               "cdif:physicalDataType": "xsd:decimal",
-              "cdi:minimumLength": 17,
-              "cdi:maximumLength": 17,
-              "cdif:formats_InstanceVariable": {
+              "cdif:minimumLength": 17,
+              "cdif:maximumLength": 17,
+              "cdif:formatsInstanceVariable": {
                 "@id": "ex:DV/CeO2/iv/incidentintensity"
               }
             }
@@ -85,7 +85,7 @@
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/CeO2/rv/monochromatorenergy",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -102,9 +102,9 @@
               ],
               "cdif:index": 1,
               "cdif:physicalDataType": "xsd:decimal",
-              "cdi:minimumLength": 12,
-              "cdi:maximumLength": 12,
-              "cdif:formats_InstanceVariable": {
+              "cdif:minimumLength": 12,
+              "cdif:maximumLength": 12,
+              "cdif:formatsInstanceVariable": {
                 "@id": "ex:DV/CeO2/iv/monochromatorenergy"
               }
             }
@@ -114,7 +114,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/CeO2/rv/transmittedintensity",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -131,9 +131,9 @@
               ],
               "cdif:index": 3,
               "cdif:physicalDataType": "xsd:decimal",
-              "cdi:minimumLength": 17,
-              "cdi:maximumLength": 17,
-              "cdif:formats_InstanceVariable": {
+              "cdif:minimumLength": 17,
+              "cdif:maximumLength": 17,
+              "cdif:formatsInstanceVariable": {
                 "@id": "ex:DV/CeO2/iv/transmittedintensity"
               }
             }
@@ -445,7 +445,7 @@
         }
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/CeO2/rv/incidentintensity"
       }
     },
@@ -463,7 +463,7 @@
         }
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/CeO2/rv/monochromatorenergy"
       },
       "schema:unitText": "eV"
@@ -482,7 +482,7 @@
         }
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/CeO2/rv/transmittedintensity"
       }
     }
