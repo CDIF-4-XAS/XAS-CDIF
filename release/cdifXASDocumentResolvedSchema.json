@@ -5558,7 +5558,7 @@
                 "type": "string"
               },
               "minItems": 1,
-              "description": "Optional; should be an sf: (<http://www.opengis.net/ont/sf#>) SimpleFeature geometry type -- nothing checks it (review IG-1.2-simpleFeature). See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl"
+              "description": "Optional in this schema. SHACL warns unless it is one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection (sf: <http://www.opengis.net/ont/sf#>)."
             },
             "geosparql:asWKT": {
               "type": "object",
@@ -5584,13 +5584,9 @@
                 },
                 "@value": {
                   "type": "string",
-                  "description": "a WKT geometry description string, e.g. 'POINT(-76 -18)'"
+                  "description": "a WKT geometry description string, e.g. 'POINT(-76 -18)'. The coordinate reference system is CRS84 (longitude then latitude) unless the string starts with another CRS IRI in angle brackets, e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)'."
                 }
               }
-            },
-            "geosparql:crs": {
-              "$ref": "#/$defs/ObjectReference",
-              "description": "identifier string for coordinate reference system, e.g., 'CRS84'"
             }
           },
           "required": [

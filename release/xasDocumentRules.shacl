@@ -1517,6 +1517,11 @@ cdifd:geometryWktShape a sh:NodeShape ;
         [ sh:datatype geosparql:wktLiteral ;
             sh:message "geosparql:asWKT should be a geosparql:wktLiteral: write it as {\"@type\": \"geosparql:wktLiteral\", \"@value\": \"...\"}, with @type a single string. An array @type does not produce a wktLiteral in RDF." ;
             sh:path geosparql:asWKT ;
+            sh:severity sh:Warning ],
+        [ sh:in ( <http://www.opengis.net/ont/sf#Point> <http://www.opengis.net/ont/sf#LineString> <http://www.opengis.net/ont/sf#Polygon> <http://www.opengis.net/ont/sf#MultiPoint> <http://www.opengis.net/ont/sf#MultiLineString> <http://www.opengis.net/ont/sf#MultiPolygon> <http://www.opengis.net/ont/sf#GeometryCollection> ) ;
+            sh:message "A geometry should be typed with one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection." ;
+            sh:minCount 1 ;
+            sh:path rdf:type ;
             sh:severity sh:Warning ] ;
     sh:targetObjectsOf geosparql:hasGeometry .
 
