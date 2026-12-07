@@ -395,7 +395,7 @@
               },
               {
                 "title": "Direct data access to a resource via web service",
-                "description": "use schema.org Action to document url or url template and parameters to request data through a web accessible location. At this point, schema is set up for one action-- an HTTP Get that requests data. The url template parameters (in curly brackets '{}') specify query paramters to filter the source data, request particular output formats or other aspects of data.",
+                "description": "use schema.org Action to document url or url template and parameters to request data through a web accessible location. At this point, schema is set up for one action- an HTTP Get that requests data. The url template parameters (in curly brackets '{}') specify query paramters to filter the source data, request particular output formats or other aspects of data.",
                 "type": "object",
                 "properties": {
                   "@type": {
@@ -3900,10 +3900,10 @@
         },
         {
           "$ref": "#/$defs/ObjectReference",
-          "description": "object reference via URI or URI fragment to a cdif:Key defined elsewhere in the same document"
+          "description": "object reference via URI or URI fragment to a cdif:PrimaryKey defined elsewhere in the same document"
         }
       ],
-      "description": "Primary key of the dataset: a cdif:Key whose cdif:isComposedOf is an ordered list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely identify each data instance. Named cdif:hasPrimaryKey until 2026-12-01; renamed to match cdif:has_ForeignKey and the structure-level cdif:has_PrimaryKey."
+      "description": "Primary key of the dataset: a cdif:PrimaryKey whose cdif:isComposedOf is an ordered list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely identify each data instance. Named cdif:hasPrimaryKey until 2026-12-01; renamed to match cdif:has_ForeignKey and the structure-level cdif:has_PrimaryKey."
     },
     "cdif:statistics": {
       "type": "array",
@@ -4305,7 +4305,7 @@
                     "minItems": 1
                   },
                   "cdif:has_PrimaryKey": {
-                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:Key or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
                         "$ref": "#/$defs/CdifKey"
@@ -4407,7 +4407,7 @@
                     "minItems": 3
                   },
                   "cdif:has_PrimaryKey": {
-                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:Key or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
                         "$ref": "#/$defs/CdifKey"
@@ -4482,7 +4482,7 @@
                     "minItems": 1
                   },
                   "cdif:has_PrimaryKey": {
-                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:Key or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
                         "$ref": "#/$defs/CdifKey"
@@ -5635,7 +5635,7 @@
             "type": "string"
           },
           "contains": {
-            "const": "cdif:Key"
+            "const": "cdif:PrimaryKey"
           },
           "minItems": 1
         },
@@ -5645,7 +5645,7 @@
         },
         "cdif:isComposedOf": {
           "type": "array",
-          "description": "Ordered list of cdi:ComponentPosition wrappers. Each wrapper carries cdi:indexes (an @id-reference to a cdi:InstanceVariable declared elsewhere in the dataset) and cdi:value (the 1-based integer position in the key).",
+          "description": "Ordered list of 'cdi:ComponentPosition' wrappers. Each wrapper carries 'cdi:indexes' (an @id-reference to a 'cdi:InstanceVariable' declared elsewhere in the dataset) and 'cdi:value' (the 1-based integer position in the key).",
           "items": {
             "type": "object",
             "description": "ComponentPosition wrapper indexing one variable's position in the key.",
@@ -5666,7 +5666,7 @@
               },
               "cdi:indexes": {
                 "$ref": "#/$defs/ObjectReference",
-                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document. At dataset level (cdif:has_PrimaryKey) that is a cdi:InstanceVariable in schema:variableMeasured; at data-structure level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a cdi:RepresentedVariable in the structure. The value is a bare objectReference either way: a key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists."
+                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document. At dataset level (cdif:has_PrimaryKey) that is a 'cdi:InstanceVariable' in 'schema:variableMeasured'; at data-structure level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a cdi:RepresentedVariable in the structure. The value is a bare objectReference either way- a key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists."
               },
               "cdi:value": {
                 "type": "integer",
@@ -7134,7 +7134,7 @@
                   "minItems": 1
                 },
                 "cdif:has_PrimaryKey": {
-                  "description": "Variables in the structure that uniquely identify a record: an inline cdif:Key or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                  "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                   "anyOf": [
                     {
                       "$ref": "#/$defs/CdifKey"
@@ -7236,7 +7236,7 @@
                   "minItems": 3
                 },
                 "cdif:has_PrimaryKey": {
-                  "description": "Variables in the structure that uniquely identify a record: an inline cdif:Key or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                  "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                   "anyOf": [
                     {
                       "$ref": "#/$defs/CdifKey"
@@ -7311,7 +7311,7 @@
                   "minItems": 1
                 },
                 "cdif:has_PrimaryKey": {
-                  "description": "Variables in the structure that uniquely identify a record: an inline cdif:Key or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                  "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                   "anyOf": [
                     {
                       "$ref": "#/$defs/CdifKey"
@@ -7418,7 +7418,7 @@
                     "minItems": 1
                   },
                   "cdif:has_PrimaryKey": {
-                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:Key or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
                         "$ref": "#/$defs/CdifKey"
@@ -7520,7 +7520,7 @@
                     "minItems": 3
                   },
                   "cdif:has_PrimaryKey": {
-                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:Key or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
                         "$ref": "#/$defs/CdifKey"
@@ -7595,7 +7595,7 @@
                     "minItems": 1
                   },
                   "cdif:has_PrimaryKey": {
-                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:Key or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                       {
                         "$ref": "#/$defs/CdifKey"
@@ -9579,7 +9579,7 @@
     },
     "ForeignKey": {
       "type": "object",
-      "description": "A set of variables whose values reference a primary key elsewhere. cdif:, not cdi:, throughout: this is a CDIF simplification, not the DDI-CDI shape. DDI-CDI composes a foreign key from cdi:ForeignKeyComponent nodes, each with cdi:correspondsTo and cdi:references; this form composes the variables directly, each carrying cdif:position. The prefix is what makes that divergence visible, and it matches the sibling cdif:Key. Until 2026-09-05 the definition required 'cdif:isComposedOf' while declaring 'cdi:isComposedOf', so it could only be satisfied by an undeclared and therefore unconstrained property.",
+      "description": "A set of variables whose values reference a primary key elsewhere. cdif:, not cdi:, throughout: this is a CDIF simplification, not the DDI-CDI shape. DDI-CDI composes a foreign key from cdi:ForeignKeyComponent nodes, each with cdi:correspondsTo and cdi:references; this form composes the variables directly, each carrying cdif:position. The prefix is what makes that divergence visible, and it matches the sibling cdif:PrimaryKey. Until 2026-09-05 the definition required 'cdif:isComposedOf' while declaring 'cdi:isComposedOf', so it could only be satisfied by an undeclared and therefore unconstrained property.",
       "properties": {
         "@type": {
           "type": "array",
@@ -9598,7 +9598,7 @@
         "cdif:isComposedOf": {
           "type": "array",
           "minItems": 1,
-          "description": "Ordered list of cdi:ComponentPosition wrappers, one per key component, matching the sibling cdif:Key. The position sits on the wrapper rather than on the variable, and that is load-bearing: an earlier form required cdif:position on the item itself, which made the objectReference branch unsatisfiable, because objectReference is sealed with additionalProperties false. A key could then only be written by inlining whole variables, duplicating what schema:variableMeasured already holds.",
+          "description": "Ordered list of cdi:ComponentPosition wrappers, one per key component, matching the sibling cdif:PrimaryKey. The position sits on the wrapper rather than on the variable, and that is load-bearing: an earlier form required cdif:position on the item itself, which made the objectReference branch unsatisfiable, because objectReference is sealed with additionalProperties false. A key could then only be written by inlining whole variables, duplicating what schema:variableMeasured already holds.",
           "items": {
             "type": "object",
             "description": "cdi:ComponentPosition wrapper indexing one variable's position in the key.",

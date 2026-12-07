@@ -1101,11 +1101,11 @@ cdifd:cdifIdentifierComponentShape a sh:NodeShape ;
     sh:targetClass cdi:IdentifierComponent .
 
 cdifd:cdifKeyShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdif:Key must have at least one cdif:isComposedOf entry (an @id-reference to a cdi:InstanceVariable)." ;
+    sh:property [ sh:message "A cdif:PrimaryKey must have at least one cdif:isComposedOf entry (an @id-reference to a cdi:InstanceVariable)." ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/isComposedOf> ;
             sh:severity sh:Violation ] ;
-    sh:targetClass <https://w3id.org/cdif/Key> .
+    sh:targetClass <https://w3id.org/cdif/PrimaryKey> .
 
 cdifd:cdifProvActivityShape a sh:NodeShape ;
     sh:message "A cdifProvActivity must have at least one of schema:instrument, schema:object or schema:actionProcess" ;
