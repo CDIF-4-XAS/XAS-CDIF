@@ -3,7 +3,7 @@
 # GENERATED FILE -- DO NOT EDIT.
 # Synced from CDIF/validation/tools/FrameAndValidate.py (the normative source).
 # Edit there, then run:  python tools/sync_frameandvalidate.py --apply
-# src-sha256: fda102280096b5a4cd57091d1071cb1f7f684ff587a5793105dc09dc6e482012
+# src-sha256: f18375c15a82837e444ebc0767a1423fe739d752b23b6e2243a33f194042a58d
 # <<< CDIF-SYNC GENERATED <<<
 
 """
@@ -359,9 +359,9 @@ REFERENCE_ONLY_KEYS = (
     # once on the RepresentedVariable and deliberately not duplicated. The
     # RV node itself is reached through the data structure's components, so
     # collapsing the framing-embedded copy is non-lossy. This is the
-    # InstanceVariable's property only. The component's equivalent is now named
-    # cdif:isDefinedBy_Variable and may legitimately be inline, so it must NOT
-    # be added here; the two used to share this name and no longer do.
+    # InstanceVariable's property only. The component's equivalent is named
+    # cdif:isDefinedByVariable (1.1: cdif:isDefinedBy_Variable) and may
+    # legitimately be inline, so it must NOT be added here.
     'cdif:isDefinedBy_RepresentedVariable',
     # Sealed {@id} in cdifPhysicalMapping -- its own description reads
     # "Reference to a variable defined in schema:variableMeasured", so the
@@ -384,15 +384,14 @@ REFERENCE_ONLY_KEYS = (
     'cdif:references_PrimaryKey',
     # 2.0 spellings (D29, D41) of the names above.
     'cdif:refersTo', 'cdif:formatsInstanceVariable', 'cdif:indexes',
+    'cdif:isDefinedByRepresentedVariable',
 )
 
-# 2.0 gave two of those names a second use (D03, D04), so they are reference-only
-# on one class and ordinary links elsewhere: a data structure component may
-# define its variable inline under cdif:isDefinedByRepresentedVariable, and an
-# EnumerationDomain may inline its concept scheme under cdif:references.
+# 2.0 gave cdif:references a second use (D04), so it is reference-only on one class
+# and an ordinary link elsewhere: an EnumerationDomain may inline its concept
+# scheme under it.
 # {property: class of the node on which it is reference-only}
 CLASS_REFERENCE_ONLY_KEYS = {
-    'cdif:isDefinedByRepresentedVariable': 'InstanceVariable',
     'cdif:references': 'ForeignKey',
 }
 
@@ -469,7 +468,7 @@ def normalize_bare_structure(obj):
     if isinstance(obj, list):
         return [normalize_bare_structure(x) for x in obj]
     if isinstance(obj, dict):
-        # A component's cdif:isDefinedBy_Variable may be an InstanceVariable that
+        # A component's cdif:isDefinedByVariable may be an InstanceVariable that
         # framing inlined from schema:variableMeasured. There cdif:qualifies is a
         # single objectReference (cdifInstanceVariable), not the component's
         # array, so wrapping it would fail a valid variable.
