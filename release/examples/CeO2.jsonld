@@ -56,7 +56,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "https://w3id.org/cdif/testing/CeO2/rv/incidentintensity",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -85,7 +85,7 @@
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "https://w3id.org/cdif/testing/CeO2/rv/monochromatorenergy",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -114,7 +114,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "https://w3id.org/cdif/testing/CeO2/rv/transmittedintensity",
               "@type": [
                 "cdi:RepresentedVariable"

@@ -144,6 +144,11 @@ cdifd:CDIFCodelistConceptShape a sh:NodeShape ;
     sh:message "A CDIF codelist concept must have a resolvable IRI as @id." ;
     sh:nodeKind sh:IRI ;
     sh:property [ a sh:PropertyShape ;
+            sh:datatype xsd:string ;
+            sh:message "skos:notation is required on every concept." ;
+            sh:minCount 1 ;
+            sh:path skos:notation ],
+        [ a sh:PropertyShape ;
             sh:class skos:Concept ;
             sh:message "skos:broader should reference a skos:Concept." ;
             sh:path skos:broader ;
@@ -152,12 +157,7 @@ cdifd:CDIFCodelistConceptShape a sh:NodeShape ;
             sh:class skos:ConceptScheme ;
             sh:message "Every concept must declare skos:inScheme referencing its ConceptScheme." ;
             sh:minCount 1 ;
-            sh:path skos:inScheme ],
-        [ a sh:PropertyShape ;
-            sh:datatype xsd:string ;
-            sh:message "skos:notation is required on every concept." ;
-            sh:minCount 1 ;
-            sh:path skos:notation ] ;
+            sh:path skos:inScheme ] ;
     sh:targetObjectsOf skos:hasTopConcept,
         skos:narrower .
 
@@ -182,6 +182,10 @@ cdifd:CDIFCodelistShape a sh:NodeShape ;
             sh:message "schema:identifier is required on a CDIF codelist (string or PropertyValue)." ;
             sh:minCount 1 ;
             sh:path schema:identifier ],
+        [ a sh:PropertyShape ;
+            sh:message "A codelist should have at most one skos:prefLabel per language tag (SKOS integrity condition S14)." ;
+            sh:path skos:prefLabel ;
+            sh:uniqueLang true ],
         [ a sh:PropertyShape ;
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
@@ -968,6 +972,19 @@ cdifd:agentInRoleDefinedTermShape a sh:NodeShape ;
                         sh:path schema:identifier ] ] [ sh:property cdifd:termLabelProperty ] ) ;
     sh:targetClass schema:DefinedTerm .
 
+cdifd:catalogRecordAdditionalTypeIRIShape a sh:NodeShape ;
+    sh:property [ sh:message "Every schema:additionalType of a catalog record must be an IRI reference, written {\"@id\": ...}." ;
+            sh:nodeKind sh:IRI ;
+            sh:path schema:additionalType ;
+            sh:severity sh:Violation ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                ?this <http://schema.org/additionalType> <http://www.w3.org/ns/dcat#CatalogRecord> .
+            }
+        """ ] .
+
 cdifd:catalogRecordNotAClassShape a sh:NodeShape ;
     sh:message "dcat:CatalogRecord must not be an @type. Type the catalog record schema:Dataset and give dcat:CatalogRecord in schema:additionalType as the IRI reference {\"@id\": \"dcat:CatalogRecord\"}." ;
     sh:not [ sh:nodeKind sh:BlankNodeOrIRI ] ;
@@ -1095,9 +1112,9 @@ cdifd:cdifDescriptorVariableShape a sh:NodeShape ;
     sh:targetClass cdi:DescriptorVariable .
 
 cdifd:cdifDimensionComponentShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:DimensionComponent must carry cdif:isDefinedByRepresentedVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
+    sh:property [ sh:message "A cdi:DimensionComponent must carry cdif:isDefinedByVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/isDefinedByRepresentedVariable> ;
+            sh:path <https://w3id.org/cdif/isDefinedByVariable> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:DimensionComponent .
 
@@ -1122,9 +1139,9 @@ cdifd:cdifEnumerationDomainValuesStatedShape a sh:NodeShape ;
     sh:targetClass <https://w3id.org/cdif/EnumerationDomain> .
 
 cdifd:cdifIdentifierComponentShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:IdentifierComponent must carry cdif:isDefinedByRepresentedVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
+    sh:property [ sh:message "A cdi:IdentifierComponent must carry cdif:isDefinedByVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/isDefinedByRepresentedVariable> ;
+            sh:path <https://w3id.org/cdif/isDefinedByVariable> ;
             sh:severity sh:Violation ] ;
     sh:targetClass cdi:IdentifierComponent .
 
@@ -1394,10 +1411,10 @@ cdifd:componentRoleAgreementShape a sh:NodeShape ;
                 FILTER ( ?expected != "" )
                 BIND ( REPLACE(STR(?ct), "^http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/", "cdi:") AS ?ctype )
                 {
-                    $this <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?value .
+                    $this <https://w3id.org/cdif/isDefinedByVariable> ?value .
                     ?value <https://w3id.org/cdif/role> ?role .
                 } UNION {
-                    $this <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?rv .
+                    $this <https://w3id.org/cdif/isDefinedByVariable> ?rv .
                     ?value <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?rv ;
                            <https://w3id.org/cdif/role> ?role .
                 }

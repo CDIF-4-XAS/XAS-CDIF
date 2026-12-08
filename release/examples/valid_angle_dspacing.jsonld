@@ -67,7 +67,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:struct/DV/valid_angle_dspacing/rv/Column_1",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -80,7 +80,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:struct/DV/valid_angle_dspacing/rv/Column_2",
               "@type": [
                 "cdi:RepresentedVariable"

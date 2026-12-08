@@ -56,7 +56,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/absorptioncoefficient",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -83,7 +83,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/incidentintensity",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -110,7 +110,7 @@
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/monochromatorenergy",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -137,7 +137,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "https://w3id.org/cdif/testing/pt_metal_rt/rv/transmittedintensity",
               "@type": [
                 "cdi:RepresentedVariable"

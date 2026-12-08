@@ -65,7 +65,7 @@
                 "@type": [
                   "cdi:MeasureComponent"
                 ],
-                "cdif:isDefinedByRepresentedVariable": {
+                "cdif:isDefinedByVariable": {
                   "@id": "https://w3id.org/cdif/testing/FeXAS/rv/absorptioncoefficient",
                   "@type": [
                     "cdi:RepresentedVariable"
@@ -92,7 +92,7 @@
                 "@type": [
                   "cdi:MeasureComponent"
                 ],
-                "cdif:isDefinedByRepresentedVariable": {
+                "cdif:isDefinedByVariable": {
                   "@id": "https://w3id.org/cdif/testing/FeXAS/rv/fluorescenceabsorptioncoefficient",
                   "@type": [
                     "cdi:RepresentedVariable"
@@ -119,7 +119,7 @@
                 "@type": [
                   "cdi:MeasureComponent"
                 ],
-                "cdif:isDefinedByRepresentedVariable": {
+                "cdif:isDefinedByVariable": {
                   "@id": "https://w3id.org/cdif/testing/FeXAS/rv/fluorescenceintensity",
                   "@type": [
                     "cdi:RepresentedVariable"
@@ -146,7 +146,7 @@
                 "@type": [
                   "cdi:MeasureComponent"
                 ],
-                "cdif:isDefinedByRepresentedVariable": {
+                "cdif:isDefinedByVariable": {
                   "@id": "https://w3id.org/cdif/testing/FeXAS/rv/incidentintensity",
                   "@type": [
                     "cdi:RepresentedVariable"
@@ -173,7 +173,7 @@
                 "@type": [
                   "cdi:DimensionComponent"
                 ],
-                "cdif:isDefinedByRepresentedVariable": {
+                "cdif:isDefinedByVariable": {
                   "@id": "https://w3id.org/cdif/testing/FeXAS/rv/monochromatorenergy",
                   "@type": [
                     "cdi:RepresentedVariable"
@@ -200,7 +200,7 @@
                 "@type": [
                   "cdi:MeasureComponent"
                 ],
-                "cdif:isDefinedByRepresentedVariable": {
+                "cdif:isDefinedByVariable": {
                   "@id": "https://w3id.org/cdif/testing/FeXAS/rv/transmittedintensity",
                   "@type": [
                     "cdi:RepresentedVariable"
@@ -312,7 +312,7 @@
                 "@type": [
                   "cdi:MeasureComponent"
                 ],
-                "cdif:isDefinedByRepresentedVariable": {
+                "cdif:isDefinedByVariable": {
                   "@id": "https://w3id.org/cdif/testing/FeXAS/rv/fluorescenceabsorptioncoefficient",
                   "@type": [
                     "cdi:RepresentedVariable"
@@ -339,7 +339,7 @@
                 "@type": [
                   "cdi:MeasureComponent"
                 ],
-                "cdif:isDefinedByRepresentedVariable": {
+                "cdif:isDefinedByVariable": {
                   "@id": "https://w3id.org/cdif/testing/FeXAS/rv/fluorescenceintensity",
                   "@type": [
                     "cdi:RepresentedVariable"
@@ -366,7 +366,7 @@
                 "@type": [
                   "cdi:MeasureComponent"
                 ],
-                "cdif:isDefinedByRepresentedVariable": {
+                "cdif:isDefinedByVariable": {
                   "@id": "https://w3id.org/cdif/testing/FeXAS/rv/incidentintensity",
                   "@type": [
                     "cdi:RepresentedVariable"
@@ -393,7 +393,7 @@
                 "@type": [
                   "cdi:DimensionComponent"
                 ],
-                "cdif:isDefinedByRepresentedVariable": {
+                "cdif:isDefinedByVariable": {
                   "@id": "https://w3id.org/cdif/testing/FeXAS/rv/monochromatorenergy",
                   "@type": [
                     "cdi:RepresentedVariable"

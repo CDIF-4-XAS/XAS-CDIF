@@ -152,7 +152,7 @@
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -166,7 +166,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "#i0"
             }
           },
@@ -174,7 +174,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "#itrans"
             }
           }
