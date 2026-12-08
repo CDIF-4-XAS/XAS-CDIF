@@ -133,6 +133,15 @@ cdifd:CDIFCodelistAccessShape a sh:NodeShape ;
                 sh:path schema:conditionsOfAccess ] ) ;
     sh:targetClass skos:ConceptScheme .
 
+cdifd:CDIFCodelistConceptDefinitionShape a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            sh:message "Definitions should be included for codelist items (skos:definition)." ;
+            sh:minCount 1 ;
+            sh:path skos:definition ;
+            sh:severity sh:Info ] ;
+    sh:targetObjectsOf skos:hasTopConcept,
+        skos:narrower .
+
 cdifd:CDIFCodelistConceptPrefLabelShape a sh:NodeShape ;
     sh:message "skos:prefLabel is required on every concept." ;
     sh:or ( [ sh:class skos:Concept ] [ sh:minCount 1 ;
