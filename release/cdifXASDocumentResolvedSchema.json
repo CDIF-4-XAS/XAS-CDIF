@@ -45,6 +45,9 @@
         "geosparql": {
           "const": "http://www.opengis.net/ont/geosparql#"
         },
+        "sf": {
+          "const": "http://www.opengis.net/ont/sf#"
+        },
         "cdi": {
           "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
         },
@@ -278,7 +281,10 @@
                         "type": "string",
                         "description": "Unit of measure, e.g. 'pixel'."
                       }
-                    }
+                    },
+                    "required": [
+                      "schema:value"
+                    ]
                   },
                   "schema:height": {
                     "type": "object",
@@ -302,7 +308,10 @@
                         "type": "string",
                         "description": "Unit of measure, e.g. 'pixel'."
                       }
-                    }
+                    },
+                    "required": [
+                      "schema:value"
+                    ]
                   },
                   "spdx:checksum": {
                     "type": "object",
@@ -322,7 +331,9 @@
                         "type": "string"
                       },
                       "spdx:checksumValue": {
-                        "type": "string"
+                        "type": "string",
+                        "pattern": "^[0-9a-fA-F]+$",
+                        "description": "The checksum as hexadecimal digits."
                       }
                     },
                     "required": [
@@ -421,19 +432,23 @@
                   },
                   "schema:termsOfService": {
                     "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "default": "not specified"
-                      },
-                      {
-                        "$ref": "#/$defs/ObjectReference",
-                        "description": "a reference to a terms-of-service document"
-                      },
-                      {
-                        "$ref": "#/$defs/Reference"
-                      }
-                    ]
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "default": "not specified"
+                        },
+                        {
+                          "$ref": "#/$defs/ObjectReference",
+                          "description": "a reference to a terms-of-service document"
+                        },
+                        {
+                          "$ref": "#/$defs/Reference"
+                        }
+                      ]
+                    },
+                    "minItems": 1
                   },
                   "schema:documentation": {
                     "description": "a document that provides a machine-actionable description of a service instance. Examples include OpenAPI documents, OGC Capabilities documents. Software designed to utilise a particular service type will typically include functionality to parse such a description document and engage with the service endpoint. If such a document is available for the service instance providing the resource distribution, it should be included in the distribution metadata.",
@@ -1191,7 +1206,10 @@
                     "type": "string",
                     "description": "Unit of measure, e.g. 'pixel'."
                   }
-                }
+                },
+                "required": [
+                  "schema:value"
+                ]
               },
               "schema:height": {
                 "type": "object",
@@ -1215,7 +1233,10 @@
                     "type": "string",
                     "description": "Unit of measure, e.g. 'pixel'."
                   }
-                }
+                },
+                "required": [
+                  "schema:value"
+                ]
               },
               "spdx:checksum": {
                 "type": "object",
@@ -1235,7 +1256,9 @@
                     "type": "string"
                   },
                   "spdx:checksumValue": {
-                    "type": "string"
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]+$",
+                    "description": "The checksum as hexadecimal digits."
                   }
                 },
                 "required": [
@@ -1424,12 +1447,17 @@
                 "type": "string",
                 "description": "registered MIME types are expected"
               }
-            }
+            },
+            "required": [
+              "@type",
+              "schema:url"
+            ]
           }
         },
         "required": [
           "@type",
-          "schema:linkRelationship"
+          "schema:linkRelationship",
+          "schema:target"
         ]
       }
     },
@@ -2623,12 +2651,17 @@
                                             "type": "string",
                                             "description": "registered MIME types are expected"
                                           }
-                                        }
+                                        },
+                                        "required": [
+                                          "@type",
+                                          "schema:url"
+                                        ]
                                       }
                                     },
                                     "required": [
                                       "@type",
-                                      "schema:linkRelationship"
+                                      "schema:linkRelationship",
+                                      "schema:target"
                                     ]
                                   }
                                 },
@@ -3669,6 +3702,12 @@
           "schema:description": {
             "type": "string",
             "description": "free text description of the temporal extent. Declared here rather than in one interval form so that any object form below may carry it; the plain ISO 8601 string form cannot."
+          },
+          "time:intervalStartedBy": {
+            "$ref": "#/$defs/ObjectReference"
+          },
+          "time:intervalFinishedBy": {
+            "$ref": "#/$defs/ObjectReference"
           }
         },
         "anyOf": [
@@ -3690,14 +3729,12 @@
                 "minItems": 1
               },
               "time:intervalStartedBy": {
-                "type": "string",
-                "format": "uri",
-                "description": "identifier for a named time ordinal era that is older bound of time interval, e.g. 'isc:LowerDevonian' "
+                "$ref": "#/$defs/ObjectReference",
+                "description": "reference to the named time ordinal era that is the older bound of the interval, e.g. {'@id': 'isc:LowerDevonian'}"
               },
               "time:intervalFinishedBy": {
-                "type": "string",
-                "format": "uri",
-                "description": "identifier for a named time ordinal era that is younger bound of time interval, e.g. 'isc:LowerDevonian' "
+                "$ref": "#/$defs/ObjectReference",
+                "description": "reference to the named time ordinal era that is the younger bound of the interval, e.g. {'@id': 'isc:LowerDevonian'}"
               },
               "time:hasBeginning": {
                 "anyOf": [
@@ -3875,13 +3912,16 @@
             ]
           },
           "dqv:value": {
-            "description": "The reported result of the quality measure, as a string or a number. A vocabulary term identifies the measure, in dqv:isMeasurementOf, not the result; until 2026-12-01 this also accepted a schema:DefinedTerm (review G7).",
+            "description": "The reported result of the quality measure: a string, a number, or a schema:DefinedTerm for a result taken from a vocabulary. The measure itself is identified in dqv:isMeasurementOf.",
             "anyOf": [
               {
                 "type": "string"
               },
               {
                 "type": "number"
+              },
+              {
+                "$ref": "#/$defs/DefinedTerm"
               }
             ]
           }
@@ -4171,6 +4211,44 @@
       ]
     },
     {
+      "if": {
+        "required": [
+          "schema:subjectOf"
+        ],
+        "properties": {
+          "schema:subjectOf": {
+            "type": "object",
+            "required": [
+              "dcterms:conformsTo"
+            ],
+            "properties": {
+              "dcterms:conformsTo": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "@id"
+                  ],
+                  "properties": {
+                    "@id": {
+                      "const": "https://w3id.org/cdif/data_description/2.0"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "schema:variableMeasured": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
       "required": [
         "schema:variableMeasured"
       ]
@@ -4296,6 +4374,75 @@
                               }
                             }
                           }
+                        },
+                        {
+                          "$ref": "#/$defs/ObjectReference"
+                        }
+                      ]
+                    },
+                    "minItems": 1
+                  },
+                  "cdif:usesDimensionGroup": {
+                    "type": "array",
+                    "description": "Groups of dimensions this structure uses, inline or by @id.",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
+                          "properties": {
+                            "@type": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "contains": {
+                                "const": "cdi:DimensionGroup"
+                              },
+                              "minItems": 1
+                            },
+                            "@id": {
+                              "type": "string",
+                              "description": "Identifier for this DimensionGroup node"
+                            },
+                            "schema:identifier": {
+                              "$ref": "#/$defs/Identifier"
+                            },
+                            "cdif:name": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "minItems": 1
+                                }
+                              ],
+                              "description": "Human-understandable name of the group."
+                            },
+                            "cdif:hasDimensionComponent": {
+                              "type": "array",
+                              "description": "The dimension components in this group, inline or by @id.",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "$ref": "#/$defs/DimensionComponent"
+                                  },
+                                  {
+                                    "$ref": "#/$defs/ObjectReference"
+                                  }
+                                ]
+                              },
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "@type",
+                            "cdif:hasDimensionComponent"
+                          ]
                         },
                         {
                           "$ref": "#/$defs/ObjectReference"
@@ -5072,7 +5219,8 @@
               "minItems": 1
             },
             "schema:email": {
-              "type": "string"
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
             },
             "schema:url": {
               "type": "string",
@@ -5554,42 +5702,58 @@
           "properties": {
             "@type": {
               "type": "array",
+              "description": "The simple feature class of the geometry (sf: <http://www.opengis.net/ont/sf#>).",
               "items": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "sf:Point",
+                  "sf:LineString",
+                  "sf:Polygon",
+                  "sf:MultiPoint",
+                  "sf:MultiLineString",
+                  "sf:MultiPolygon",
+                  "sf:GeometryCollection"
+                ]
               },
               "minItems": 1,
-              "description": "Optional in this schema. SHACL warns unless it is one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection (sf: <http://www.opengis.net/ont/sf#>)."
+              "maxItems": 1
             },
             "geosparql:asWKT": {
-              "type": "object",
-              "properties": {
-                "@type": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "geosparql:wktLiteral"
-                    },
-                    {
-                      "type": "array",
-                      "description": "deprecated, invalid JSON-LD; use the string form",
-                      "items": {
-                        "type": "string"
-                      },
-                      "contains": {
+              "type": "array",
+              "description": "The geometry as WKT. Repeatable, for example to give the same geometry in more than one coordinate reference system.",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "@type": {
+                    "anyOf": [
+                      {
+                        "type": "string",
                         "const": "geosparql:wktLiteral"
                       },
-                      "minItems": 1
-                    }
-                  ]
-                },
-                "@value": {
-                  "type": "string",
-                  "description": "a WKT geometry description string, e.g. 'POINT(-76 -18)'. The coordinate reference system is CRS84 (longitude then latitude) unless the string starts with another CRS IRI in angle brackets, e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)'."
+                      {
+                        "type": "array",
+                        "description": "deprecated, invalid JSON-LD; use the string form",
+                        "items": {
+                          "type": "string"
+                        },
+                        "contains": {
+                          "const": "geosparql:wktLiteral"
+                        },
+                        "minItems": 1
+                      }
+                    ]
+                  },
+                  "@value": {
+                    "type": "string",
+                    "description": "a WKT geometry description string, e.g. 'POINT(-76 -18)'. The coordinate reference system is CRS84 (longitude then latitude) unless the string starts with another CRS IRI in angle brackets, e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)'."
+                  }
                 }
               }
             }
           },
           "required": [
+            "@type",
             "geosparql:asWKT"
           ]
         }
@@ -7156,6 +7320,75 @@
                   },
                   "minItems": 1
                 },
+                "cdif:usesDimensionGroup": {
+                  "type": "array",
+                  "description": "Groups of dimensions this structure uses, inline or by @id.",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
+                        "properties": {
+                          "@type": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "contains": {
+                              "const": "cdi:DimensionGroup"
+                            },
+                            "minItems": 1
+                          },
+                          "@id": {
+                            "type": "string",
+                            "description": "Identifier for this DimensionGroup node"
+                          },
+                          "schema:identifier": {
+                            "$ref": "#/$defs/Identifier"
+                          },
+                          "cdif:name": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "minItems": 1
+                              }
+                            ],
+                            "description": "Human-understandable name of the group."
+                          },
+                          "cdif:hasDimensionComponent": {
+                            "type": "array",
+                            "description": "The dimension components in this group, inline or by @id.",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "$ref": "#/$defs/DimensionComponent"
+                                },
+                                {
+                                  "$ref": "#/$defs/ObjectReference"
+                                }
+                              ]
+                            },
+                            "minItems": 1
+                          }
+                        },
+                        "required": [
+                          "@type",
+                          "cdif:hasDimensionComponent"
+                        ]
+                      },
+                      {
+                        "$ref": "#/$defs/ObjectReference"
+                      }
+                    ]
+                  },
+                  "minItems": 1
+                },
                 "cdif:hasPrimaryKey": {
                   "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                   "anyOf": [
@@ -7432,6 +7665,75 @@
                               }
                             }
                           }
+                        },
+                        {
+                          "$ref": "#/$defs/ObjectReference"
+                        }
+                      ]
+                    },
+                    "minItems": 1
+                  },
+                  "cdif:usesDimensionGroup": {
+                    "type": "array",
+                    "description": "Groups of dimensions this structure uses, inline or by @id.",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
+                          "properties": {
+                            "@type": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "contains": {
+                                "const": "cdi:DimensionGroup"
+                              },
+                              "minItems": 1
+                            },
+                            "@id": {
+                              "type": "string",
+                              "description": "Identifier for this DimensionGroup node"
+                            },
+                            "schema:identifier": {
+                              "$ref": "#/$defs/Identifier"
+                            },
+                            "cdif:name": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "minItems": 1
+                                }
+                              ],
+                              "description": "Human-understandable name of the group."
+                            },
+                            "cdif:hasDimensionComponent": {
+                              "type": "array",
+                              "description": "The dimension components in this group, inline or by @id.",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "$ref": "#/$defs/DimensionComponent"
+                                  },
+                                  {
+                                    "$ref": "#/$defs/ObjectReference"
+                                  }
+                                ]
+                              },
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "@type",
+                            "cdif:hasDimensionComponent"
+                          ]
                         },
                         {
                           "$ref": "#/$defs/ObjectReference"
@@ -8204,62 +8506,8 @@
           "minItems": 1
         },
         "cdif:for": {
-          "description": "The Category this CategoryStatistics is for (inline Category node or an @id-reference).",
-          "anyOf": [
-            {
-              "title": "Category",
-              "description": "Minimal Category shape used as a CategoryStatistics target. CDIF simplifies the DDI-CDI InternationalString / LabelForDisplay / ObjectName valued properties to plain strings carried under the cdif: namespace. A full CDIF treatment of categories lives in cdifEnumerationDomain / SKOS Concept.",
-              "type": "object",
-              "properties": {
-                "@id": {
-                  "type": "string"
-                },
-                "@type": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "contains": {
-                    "const": "cdi:Category"
-                  },
-                  "minItems": 1
-                },
-                "cdif:name": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "minItems": 1
-                    }
-                  ],
-                  "description": "Human-understandable name(s). CDIF-simplified from DDI-CDI Category.name (ObjectName) to plain strings."
-                },
-                "cdif:descriptiveText": {
-                  "type": "string",
-                  "description": "Short natural-language account of the category. CDIF-simplified from DDI-CDI Category.descriptiveText (InternationalString)."
-                },
-                "cdif:definition": {
-                  "type": "string",
-                  "description": "Natural-language definition of the category. CDIF-simplified from DDI-CDI Category.definition (InternationalString)."
-                },
-                "cdif:displayLabel": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "Human-readable display label(s). CDIF-simplified from DDI-CDI Category.displayLabel (LabelForDisplay)."
-                }
-              }
-            },
-            {
-              "$ref": "#/$defs/ObjectReference"
-            }
-          ]
+          "$ref": "#/$defs/cdifConceptOrTermOrString",
+          "description": "The category this CategoryStatistics is for: a string, a defined term, a skos:Concept, or an @id reference to one."
         },
         "cdif:typeOfStatistic": {
           "$ref": "#/$defs/cdifConceptOrTermOrString",
@@ -9328,12 +9576,17 @@
                           "type": "string",
                           "description": "registered MIME types are expected"
                         }
-                      }
+                      },
+                      "required": [
+                        "@type",
+                        "schema:url"
+                      ]
                     }
                   },
                   "required": [
                     "@type",
-                    "schema:linkRelationship"
+                    "schema:linkRelationship",
+                    "schema:target"
                   ]
                 }
               },

@@ -3,7 +3,7 @@
 # GENERATED FILE -- DO NOT EDIT.
 # Synced from CDIF/validation/tools/FrameAndValidate.py (the normative source).
 # Edit there, then run:  python tools/sync_frameandvalidate.py --apply
-# src-sha256: ecdcd703acff07d5a25e02c0a2aae816655130479b6c83c39bd3ffb0afc3af3d
+# src-sha256: fda102280096b5a4cd57091d1071cb1f7f684ff587a5793105dc09dc6e482012
 # <<< CDIF-SYNC GENERATED <<<
 
 """
@@ -113,6 +113,12 @@ ARRAY_PROPERTIES = [
     'cdif:takesSentinelValuesFrom',
     'cdif:statistic',
     'cdif:lineTerminator',
+    # Arrays since the accepted toolkit decisions (mBB #191; S35, S46, C5). Each is
+    # type: array at every site that declares it.
+    'schema:termsOfService',
+    'geosparql:asWKT',
+    'cdif:usesDimensionGroup',
+    'cdif:hasDimensionComponent',
     # SKOS properties (codelist / conceptscheme profiles)
     'skos:hasTopConcept',
     'skos:inScheme',
