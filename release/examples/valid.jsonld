@@ -67,7 +67,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/valid/rv/Column_1",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -80,7 +80,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/valid/rv/Column_2",
               "@type": [
                 "cdi:RepresentedVariable"

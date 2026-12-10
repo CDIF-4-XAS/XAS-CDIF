@@ -86,7 +86,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -101,7 +101,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -116,7 +116,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -131,7 +131,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],

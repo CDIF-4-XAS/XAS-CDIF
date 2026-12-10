@@ -67,7 +67,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/Se_Na2SeO4_rt_01/rv/Column_1",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -80,7 +80,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/Se_Na2SeO4_rt_01/rv/Column_2",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -93,7 +93,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:struct/DV/Se_Na2SeO4_rt_01/rv/Column_3",
               "@type": [
                 "cdi:RepresentedVariable"

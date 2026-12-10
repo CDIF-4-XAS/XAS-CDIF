@@ -56,7 +56,7 @@
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "https://w3id.org/cdif/testing/cu_metal_10K/rv/monochromatorenergy",
               "@type": [
                 "cdi:RepresentedVariable"
