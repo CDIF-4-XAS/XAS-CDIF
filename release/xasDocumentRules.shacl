@@ -1,4 +1,4 @@
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -746,7 +746,7 @@ cdifd:CDIFVariableMeasuredShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
       PREFIX schema: <http://schema.org/>
-      PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+      PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
       SELECT DISTINCT ?this
         WHERE {
         ?this a ?vt .
@@ -865,7 +865,7 @@ cdifd:InstanceVariableRepresentedVariableExclusivityShape a sh:NodeShape ;
             sh:path <https://w3id.org/cdif/definition> ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
-            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
             SELECT DISTINCT ?this
             WHERE {
@@ -886,7 +886,7 @@ cdifd:QualifiesCoherenceShape a sh:NodeShape ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "cdif:qualifies @id should reference the @id of another variableMeasured instance variable defined for the same dataset." ;
             sh:select """
-            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
             PREFIX schema: <http://schema.org/>
             SELECT $this (cdif:qualifies AS ?path) (?target AS ?value)
@@ -899,7 +899,7 @@ cdifd:QualifiesCoherenceShape a sh:NodeShape ;
             }""" ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
-            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
             PREFIX schema: <http://schema.org/>
             SELECT DISTINCT ?this
@@ -915,7 +915,7 @@ cdifd:QualifiesNotAllowedWithoutAttributeShape a sh:NodeShape ;
             sh:severity sh:Warning ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
-            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
             PREFIX schema: <http://schema.org/>
             SELECT DISTINCT ?this
@@ -939,7 +939,7 @@ cdifd:QualifiesRequiredForAttributeShape a sh:NodeShape ;
             sh:severity sh:Violation ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
-            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
             PREFIX schema: <http://schema.org/>
             SELECT DISTINCT ?this
@@ -1091,7 +1091,7 @@ cdifd:cdifDataStructure_abstractStructureShape a sh:NodeShape ;
     sh:not [ sh:nodeKind sh:BlankNodeOrIRI ] ;
     sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ;
-            sh:select "SELECT ?this WHERE { ?this a <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/DataStructure> }" ] .
+            sh:select "SELECT ?this WHERE { ?this a <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure> }" ] .
 
 cdifd:cdifDataStructure_inlineStructureShape a sh:NodeShape ;
     sh:severity sh:Warning ;
@@ -1332,7 +1332,7 @@ cdifd:cdifValueDomainContinuousNotEnumerableShape a sh:NodeShape ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "A value domain classified Continuous cannot also take its values from an enumeration: a continuous scale has uncountably many values. Either drop cdif:takesValuesFrom, or classify the domain Nominal or Ordinal." ;
             sh:select """
-			PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+			PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
 			PREFIX cdif: <https://w3id.org/cdif/>
 			SELECT DISTINCT $this (cdif:takesValuesFrom AS ?path) (?level AS ?value)
 			WHERE {
@@ -1349,7 +1349,7 @@ cdifd:cdifValueDomainEnumerationRedundancyShape a sh:NodeShape ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "This value domain names an enumeration in cdif:takesValuesFrom and also defines its values by a bound or a logical expression. The codelist and the description then state the value set twice, with nothing checking that the two agree; prefer the codelist, and keep cdif:isDescribedBy for cdif:classificationLevel and cdif:description." ;
             sh:select """
-			PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+			PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
 			PREFIX cdif: <https://w3id.org/cdif/>
 			SELECT DISTINCT $this (?p AS ?path) (?v AS ?value)
 			WHERE {
@@ -1410,15 +1410,15 @@ cdifd:componentRoleAgreementShape a sh:NodeShape ;
                 # No VALUES: SHACL forbids it in a SPARQL constraint (pyshacl then fails
                 # the whole validation, not just this shape).
                 $this a ?ct .
-                BIND ( IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/IdentifierComponent>, "UnitIdentifier",
-                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/MeasureComponent>, "Measure",
-                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/AttributeComponent>, "Attribute",
-                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/DimensionComponent>, "Dimension",
-                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/VariableDescriptorComponent>, "Descriptor",
-                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/VariableValueComponent>, "ReferenceVariable",
+                BIND ( IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/IdentifierComponent>, "UnitIdentifier",
+                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent>, "Measure",
+                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/AttributeComponent>, "Attribute",
+                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionComponent>, "Dimension",
+                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableDescriptorComponent>, "Descriptor",
+                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableValueComponent>, "ReferenceVariable",
                        "")))))) AS ?expected )
                 FILTER ( ?expected != "" )
-                BIND ( REPLACE(STR(?ct), "^http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/", "cdi:") AS ?ctype )
+                BIND ( REPLACE(STR(?ct), "^http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/", "cdi:") AS ?ctype )
                 {
                     $this <https://w3id.org/cdif/isDefinedByVariable> ?value .
                     ?value <https://w3id.org/cdif/role> ?role .
@@ -1702,7 +1702,7 @@ cdifd:physicalMappingShape a sh:NodeShape ;
             sh:severity sh:Warning ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
-            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
             SELECT ?this
             WHERE {

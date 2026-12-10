@@ -49,7 +49,7 @@
           "const": "http://www.opengis.net/ont/sf#"
         },
         "cdi": {
-          "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+          "const": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"
         },
         "cdif": {
           "const": "https://w3id.org/cdif/"

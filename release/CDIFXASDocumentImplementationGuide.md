@@ -229,7 +229,7 @@ to extract the Dataset from a graph before validating.
 | `dcterms` | `http://purl.org/dc/terms/` | conformsTo |
 | `dcat` | `http://www.w3.org/ns/dcat#` | CatalogRecord |
 | `prov` | `http://www.w3.org/ns/prov#` | provenance activity |
-| `cdi` | `http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/` | DDI-CDI data structure |
+| `cdi` | `http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/` | DDI-CDI data structure |
 | `cdif` | `https://w3id.org/cdif/` | CDIF-specific structural predicates (hasPhysicalMapping, etc.) |
 | `spdx` | `http://spdx.org/rdf/terms#` | Checksum |
 | `xas` | `https://w3id.org/cdif/xas/` | XAS SKOS glossary (concept URIs) |
