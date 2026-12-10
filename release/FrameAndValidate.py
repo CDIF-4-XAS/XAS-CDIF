@@ -3,7 +3,7 @@
 # GENERATED FILE -- DO NOT EDIT.
 # Synced from CDIF/validation/tools/FrameAndValidate.py (the normative source).
 # Edit there, then run:  python tools/sync_frameandvalidate.py --apply
-# src-sha256: f18375c15a82837e444ebc0767a1423fe739d752b23b6e2243a33f194042a58d
+# src-sha256: bd99cefd2c72967f9aeadb182436effef86cedee00c77256405f78e22439284d
 # <<< CDIF-SYNC GENERATED <<<
 
 """
@@ -269,7 +269,7 @@ TERM_MAPPINGS = {
 OUTPUT_CONTEXT = {
     # Namespace prefixes
     "schema": "http://schema.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     # cdif: was missing entirely, so every cdif:-namespaced property came out
     # of compaction as a full IRI -- 19 of them on a data-structure document.
     "cdif": "https://w3id.org/cdif/",
@@ -973,7 +973,7 @@ CANONICAL_PREFIX_BY_IRI = {
     "http://spdx.org/rdf/terms#": "spdx",
     "http://www.w3.org/2006/time#": "time",
     "http://www.w3.org/2004/02/skos/core#": "skos",
-    "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/": "cdi",
+    "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/": "cdi",
     "https://w3id.org/cdif/": "cdif",
     "http://www.w3.org/ns/csvw#": "csvw",
     "https://w3id.org/cdif/xas/": "xas",
