@@ -1183,6 +1183,13 @@ cdifd:cdifKeyShape a sh:NodeShape ;
             sh:severity sh:Violation ] ;
     sh:targetClass <https://w3id.org/cdif/PrimaryKey> .
 
+cdifd:cdifNoNestedCategoryStatisticsShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 0 ;
+            sh:message "cdif:hasCategoryStatistics is no longer a property of cdi:Statistics. Put each cdi:CategoryStatistics in the cdif:hasStatistics array of the cdi:StatisticsCollection, beside the Statistics." ;
+            sh:path <https://w3id.org/cdif/hasCategoryStatistics> ;
+            sh:severity sh:Violation ] ;
+    sh:targetSubjectsOf <https://w3id.org/cdif/hasCategoryStatistics> .
+
 cdifd:cdifProvActivityShape a sh:NodeShape ;
     sh:message "A cdifProvActivity must have at least one of schema:instrument, schema:object or schema:actionProcess" ;
     sh:or ( [ sh:minCount 1 ;
@@ -1308,7 +1315,7 @@ cdifd:cdifSentinelValueDomainShape a sh:NodeShape ;
     sh:targetClass <https://w3id.org/cdif/SentinelValueDomain> .
 
 cdifd:cdifStatisticsCollectionShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:StatisticsCollection must reference at least one cdi:Statistics node via cdif:hasStatistics." ;
+    sh:property [ sh:message "A cdi:StatisticsCollection must reference at least one cdi:Statistics or cdi:CategoryStatistics node via cdif:hasStatistics." ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/hasStatistics> ;
             sh:severity sh:Violation ] ;
