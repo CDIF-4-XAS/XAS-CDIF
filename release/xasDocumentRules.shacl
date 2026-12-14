@@ -473,10 +473,12 @@ cdifd:CDIFDiscoveryConformsToShape a sh:NodeShape ;
     	""" ] .
 
 cdifd:CDIFEntryPointShape a sh:NodeShape ;
-    sh:message "A schema:EntryPoint must say where it points: schema:url for a fixed address, or schema:urlTemplate for a parameterised one." ;
+    sh:message "A schema:EntryPoint must say what it points to: schema:url for a fixed address, schema:urlTemplate for a parameterised one, or at least a non-empty schema:name describing the target." ;
     sh:or ( [ sh:property [ sh:minCount 1 ;
                         sh:path schema:url ] ] [ sh:property [ sh:minCount 1 ;
-                        sh:path schema:urlTemplate ] ] ) ;
+                        sh:path schema:urlTemplate ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:minLength 1 ;
+                        sh:path schema:name ] ] ) ;
     sh:property [ a sh:PropertyShape ;
             sh:datatype xsd:string ;
             sh:message "If a schema:EntryPoint carries schema:url, it must be an http(s), ftp(s), sftp, s3 or gs URL." ;
@@ -1708,9 +1710,11 @@ cdifd:instrumentNode a sh:NodeShape ;
           }""" ] .
 
 cdifd:linkRoleTargetUrlShape a sh:NodeShape ;
-    sh:property [ sh:message "The schema:target of a schema:LinkRole must give its schema:url." ;
-            sh:minCount 1 ;
-            sh:path schema:url ] ;
+    sh:message "The schema:target of a schema:LinkRole must give a schema:url or a non-empty schema:name." ;
+    sh:or ( [ sh:property [ sh:minCount 1 ;
+                        sh:path schema:url ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:minLength 1 ;
+                        sh:path schema:name ] ] ) ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
             PREFIX schema: <http://schema.org/>
