@@ -801,7 +801,7 @@
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "text/html",
+        "schema:encodingFormat": ["text/html"],
         "schema:name": "name of the proposal",
         "schema:url": "https://example.org/locatorForProposalText",
         "schema:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"

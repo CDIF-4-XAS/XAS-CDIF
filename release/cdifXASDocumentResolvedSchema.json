@@ -328,7 +328,8 @@
                         "minItems": 1
                       },
                       "spdx:algorithm": {
-                        "type": "string"
+                        "$ref": "#/$defs/cdifConceptOrTermOrString",
+                        "description": "The algorithm that produced the checksum, e.g. SHA256. One value: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept."
                       },
                       "spdx:checksumValue": {
                         "type": "string",
@@ -420,15 +421,12 @@
                     "minItems": 1
                   },
                   "schema:serviceType": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "$ref": "#/$defs/DefinedTerm"
-                      }
-                    ],
-                    "description": "specify the kind of service. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/cdifConceptOrTermOrString"
+                    },
+                    "description": "specify the kind of service. An array since 2026-12-14; each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
                   },
                   "schema:termsOfService": {
                     "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
@@ -752,9 +750,16 @@
                                     "cdif:displayLabel": {
                                       "type": "array",
                                       "items": {
-                                        "type": "string"
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "$ref": "#/$defs/LanguageTaggedValue"
+                                          }
+                                        ]
                                       },
-                                      "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+                                      "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
                                     }
                                   }
                                 }
@@ -1065,9 +1070,16 @@
                                               "cdif:displayLabel": {
                                                 "type": "array",
                                                 "items": {
-                                                  "type": "string"
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "string"
+                                                    },
+                                                    {
+                                                      "$ref": "#/$defs/LanguageTaggedValue"
+                                                    }
+                                                  ]
                                                 },
-                                                "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+                                                "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
                                               }
                                             }
                                           }
@@ -1253,7 +1265,8 @@
                     "minItems": 1
                   },
                   "spdx:algorithm": {
-                    "type": "string"
+                    "$ref": "#/$defs/cdifConceptOrTermOrString",
+                    "description": "The algorithm that produced the checksum, e.g. SHA256. One value: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept."
                   },
                   "spdx:checksumValue": {
                     "type": "string",
@@ -1444,8 +1457,11 @@
                 "format": "uri"
               },
               "schema:encodingFormat": {
-                "type": "string",
-                "description": "registered MIME types are expected"
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "registered MIME types are expected; an array of strings since 2026-12-14"
               }
             },
             "required": [
@@ -1973,7 +1989,7 @@
                           "items": {
                             "anyOf": [
                               {
-                                "$ref": "#/$defs/propertyID_item"
+                                "$ref": "#/$defs/cdifConceptOrTermOrString"
                               },
                               {
                                 "enum": [
@@ -2009,7 +2025,7 @@
                               "items": {
                                 "anyOf": [
                                   {
-                                    "$ref": "#/$defs/propertyID_item"
+                                    "$ref": "#/$defs/cdifConceptOrTermOrString"
                                   },
                                   {
                                     "enum": [
@@ -2094,7 +2110,7 @@
                                   "items": {
                                     "anyOf": [
                                       {
-                                        "$ref": "#/$defs/propertyID_item"
+                                        "$ref": "#/$defs/cdifConceptOrTermOrString"
                                       },
                                       {
                                         "enum": [
@@ -2476,14 +2492,7 @@
                                   "description": "Alternate name(s), e.g. specific make/model designation, common abbreviation.",
                                   "type": "array",
                                   "items": {
-                                    "anyOf": [
-                                      {
-                                        "type": "string"
-                                      },
-                                      {
-                                        "$ref": "#/$defs/ObjectReference"
-                                      }
-                                    ]
+                                    "type": "string"
                                   }
                                 },
                                 "schema:identifier": {
@@ -2545,10 +2554,10 @@
                                   ]
                                 },
                                 "schema:category": {
-                                  "description": "Instrument type classification(s) from a controlled vocabulary.",
+                                  "description": "Instrument type classification(s) from a controlled vocabulary, each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (DefinedTerm only until 2026-12-14).",
                                   "type": "array",
                                   "items": {
-                                    "$ref": "#/$defs/DefinedTerm"
+                                    "$ref": "#/$defs/cdifConceptOrTermOrString"
                                   }
                                 },
                                 "schema:owner": {
@@ -2648,8 +2657,11 @@
                                             "format": "uri"
                                           },
                                           "schema:encodingFormat": {
-                                            "type": "string",
-                                            "description": "registered MIME types are expected"
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "description": "registered MIME types are expected; an array of strings since 2026-12-14"
                                           }
                                         },
                                         "required": [
@@ -3544,7 +3556,7 @@
             "$ref": "#/$defs/cdifConceptOrTermOrString"
           },
           {
-            "$ref": "#/$defs/DefinedTerm"
+            "$ref": "#/$defs/cdifConceptOrTermOrString"
           }
         ]
       },
@@ -3661,7 +3673,7 @@
                 "items": {
                   "anyOf": [
                     {
-                      "$ref": "#/$defs/propertyID_item"
+                      "$ref": "#/$defs/cdifConceptOrTermOrString"
                     },
                     {
                       "enum": [
@@ -3908,30 +3920,16 @@
             "minItems": 1
           },
           "dqv:isMeasurementOf": {
-            "description": "specify the quality measure that is reported, by name, with an ID ref, or as a Defined Term",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference",
-                "description": "a resolvable reference to a representation of a quality measure"
-              },
-              {
-                "$ref": "#/$defs/DefinedTerm"
-              }
-            ]
+            "description": "specify the quality measure that is reported. An array since 2026-12-14; each item is a name, an ID ref, a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union)",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/cdifConceptOrTermOrString"
+            }
           },
           "dqv:value": {
-            "description": "The reported result of the quality measure: a string, or a schema:DefinedTerm for a result taken from a vocabulary. Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/DefinedTerm"
-              }
-            ]
+            "$ref": "#/$defs/cdifConceptOrTermOrString",
+            "description": "The reported result of the quality measure: a string, or an @id reference, a schema:DefinedTerm or an inline skos:Concept for a result taken from a vocabulary (the shared cdifConceptOrTermOrString union since 2026-12-14). Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf."
           }
         },
         "required": [
@@ -3960,7 +3958,7 @@
         "anyOf": [
           {
             "title": "CDIF Statistics",
-            "description": "CDIF profile of the DDI-CDI Statistics / CategoryStatistics / StatisticsCollection classes (2026-03 model). A Statistics node carries one or more Statistic value objects; CategoryStatistics carries per-category results; a StatisticsCollection groups Statistics nodes. The root validates any of the three. CDIF divergences from canonical DDI-CDI: properties valued by InternationalString / LabelForDisplay / ObjectName are simplified to plain strings and carried under the cdif: namespace (cdif:name, cdif:descriptiveText, cdif:definition, cdif:displayLabel); the polymorphic cdi:has association is split into target-specific cdif:has_* keys; cdif:appliesTo and cdif:indexedBy are CDIF additions (not present in the canonical model) that link statistics to the InstanceVariable(s) they describe.",
+            "description": "CDIF profile of the DDI-CDI Statistics / CategoryStatistics / StatisticsCollection classes (2026-03 model). A Statistics node carries one or more Statistic value objects; CategoryStatistics carries per-category results; a StatisticsCollection groups Statistics nodes. The root validates any of the three. CDIF divergences from canonical DDI-CDI: properties valued by InternationalString / LabelForDisplay / ObjectName are simplified to plain strings and carried under the cdif: namespace (cdif:descriptiveText, cdif:definition, cdif:displayLabel; a name is schema:name); the polymorphic cdi:has association is split into target-specific cdif:has_* keys; cdif:appliesTo and cdif:indexedBy are CDIF additions (not present in the canonical model) that link statistics to the InstanceVariable(s) they describe.",
             "type": "object",
             "anyOf": [
               {
@@ -4402,20 +4400,9 @@
                                 }
                               ]
                             },
-                            "cdif:name": {
-                              "anyOf": [
-                                {
-                                  "type": "string"
-                                },
-                                {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "string"
-                                  },
-                                  "minItems": 1
-                                }
-                              ],
-                              "description": "Human-understandable name of the group."
+                            "schema:name": {
+                              "type": "string",
+                              "description": "Human-understandable name of the group: one plain string. Was cdif:name (a string or an array) until 2026-12-14."
                             },
                             "cdif:hasDimensionComponent": {
                               "type": "array",
@@ -5155,18 +5142,11 @@
           ]
         },
         "schema:alternateName": {
-          "description": "other labels by which the person might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          ]
+          "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "schema:affiliation": {
           "$ref": "#/$defs/Organization",
@@ -5293,18 +5273,11 @@
           "description": "string label for organization that is meaningful for human users"
         },
         "schema:alternateName": {
-          "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          ]
+          "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "schema:description": {
           "type": "string",
@@ -5456,37 +5429,24 @@
         "schema:propertyID": {
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              },
-              {
-                "$ref": "#/$defs/DefinedTerm"
-              }
-            ]
+            "$ref": "#/$defs/cdifConceptOrTermOrString"
           },
-          "description": "identifier or name for the property concept"
+          "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)."
         },
         "schema:unitText": {
           "type": "string",
           "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3)."
         },
         "schema:unitCode": {
+          "description": "URI or code identifying the unit of measure, as a string or a schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here (decided 2026-12-14); put a unit IRI in the string.",
           "anyOf": [
             {
               "type": "string"
             },
             {
-              "$ref": "#/$defs/ObjectReference"
-            },
-            {
               "$ref": "#/$defs/DefinedTerm"
             }
-          ],
-          "description": "URI or code identifying the unit of measure"
+          ]
         },
         "schema:minValue": {
           "type": "number",
@@ -5539,15 +5499,8 @@
           }
         },
         "schema:name": {
-          "description": "A place name for the location, either as a string or a DefinedTerm from a gazetteer.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/DefinedTerm"
-            }
-          ]
+          "$ref": "#/$defs/cdifConceptOrTermOrString",
+          "description": "A place name for the location. A place is a thing in the world, so the name may be a string or a vocabulary value, such as a gazetteer entry (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union since 2026-12-14). Other names go in schema:alternateName, other identifiers in schema:sameAs."
         },
         "schema:identifier": {
           "description": "Formal identifier for this place (e.g. ROR identifier for a facility).",
@@ -5561,7 +5514,14 @@
           ]
         },
         "schema:alternateName": {
-          "description": "Alternate or abbreviated name(s) for this place.",
+          "description": "Alternate or abbreviated name(s) for this place, as plain strings. An alternate identifier goes in schema:sameAs.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "schema:sameAs": {
+          "description": "other identifiers for the place, e.g. its entries in other gazetteers",
           "type": "array",
           "items": {
             "anyOf": [
@@ -5569,7 +5529,7 @@
                 "type": "string"
               },
               {
-                "$ref": "#/$defs/DefinedTerm"
+                "$ref": "#/$defs/ObjectReference"
               }
             ]
           }
@@ -5854,6 +5814,21 @@
           "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable (the usual schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode, and this property may also appear, since the model is open-world; a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property (review F3).",
           "type": "string"
         },
+        "cdif:displayLabel": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/LanguageTaggedValue"
+              }
+            ]
+          },
+          "minItems": 1,
+          "description": "Human-readable display label(s) for the variable, for when the one plain-string schema:name is not enough: each a plain string or a language-tagged value ({\"@value\", \"@language\"}). The same property as a RepresentedVariable's cdif:displayLabel. Declared here since 2026-12-14; until then examples carried it and nothing validated it. A variable's name is schema:name, not cdif:name."
+        },
         "cdif:usesConcept": {
           "type": "array",
           "items": {
@@ -5863,7 +5838,7 @@
         },
         "cdif:isDefinedByRepresentedVariable": {
           "$ref": "#/$defs/ObjectReference",
-          "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- a different name because it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
+          "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
         },
         "cdif:function": {
           "type": "array",
@@ -6001,19 +5976,8 @@
           ]
         },
         "cdif:describedUnitOfMeasure": {
-          "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure). For a plain-string unit, use cdif:simpleUnitOfMeasure instead.",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/ObjectReference",
-              "description": "reference to a skos concept for the data type"
-            },
-            {
-              "$ref": "#/$defs/DefinedTerm"
-            },
-            {
-              "$ref": "#/$defs/Concept"
-            }
-          ]
+          "$ref": "#/$defs/cdifConceptOrTermOrString",
+          "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): one value, a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it."
         },
         "cdif:qualifies": {
           "$ref": "#/$defs/ObjectReference",
@@ -6194,7 +6158,7 @@
         "schema:propertyID": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/propertyID_item"
+            "$ref": "#/$defs/cdifConceptOrTermOrString"
           },
           "minItems": 1,
           "description": "identifier or name for the property concept quantified by the values in this variable slot. Multiple values can specify the property at different levels of granularity."
@@ -6420,42 +6384,38 @@
                           ]
                         },
                         "schema:license": {
-                          "description": "License for the codelist. One value or an array.",
-                          "anyOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "$ref": "#/$defs/ObjectReference"
-                            },
-                            {
-                              "type": "array",
-                              "items": {
-                                "anyOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "$ref": "#/$defs/ObjectReference"
-                                  }
-                                ]
+                          "description": "License for the codelist. An array; each item a string, an @id reference or a labeled link (as on a Dataset).",
+                          "type": "array",
+                          "items": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "$ref": "#/$defs/ObjectReference"
+                              },
+                              {
+                                "$ref": "#/$defs/Reference"
                               }
-                            }
-                          ]
+                            ]
+                          }
                         },
                         "schema:conditionsOfAccess": {
-                          "description": "Text statement of access conditions for the codelist. One value or an array.",
-                          "anyOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "type": "array",
-                              "items": {
+                          "description": "Access conditions for the codelist. An array; each item a text statement, an @id reference or a labeled link (as on a Dataset).",
+                          "type": "array",
+                          "items": {
+                            "anyOf": [
+                              {
                                 "type": "string"
+                              },
+                              {
+                                "$ref": "#/$defs/ObjectReference"
+                              },
+                              {
+                                "$ref": "#/$defs/Reference"
                               }
-                            }
-                          ]
+                            ]
+                          }
                         },
                         "skos:prefLabel": {
                           "description": "Preferred lexical label for the concept scheme. Required. A single\nstring, a single language-tagged value, or an array of language-tagged\nvalues.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Multilinguality.** For codelists intended for multilingual use,\nsupply an array of language-tagged values — one per supported locale.\nWhen a bare string is supplied (no `@language` tag), consumers treat\nit as untagged and MAY infer the language from the enclosing document's\n`@context` or from `schema:inLanguage` on the codelist itself.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept scheme has exactly one preferred label per\nlanguage.\n",
@@ -6638,10 +6598,17 @@
         "cdif:displayLabel": {
           "type": "array",
           "items": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/LanguageTaggedValue"
+              }
+            ]
           },
           "minItems": 1,
-          "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations."
+          "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14)."
         },
         "cdif:recommendedDataType": {
           "type": "array",
@@ -6966,42 +6933,38 @@
                           ]
                         },
                         "schema:license": {
-                          "description": "License for the codelist. One value or an array.",
-                          "anyOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "$ref": "#/$defs/ObjectReference"
-                            },
-                            {
-                              "type": "array",
-                              "items": {
-                                "anyOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "$ref": "#/$defs/ObjectReference"
-                                  }
-                                ]
+                          "description": "License for the codelist. An array; each item a string, an @id reference or a labeled link (as on a Dataset).",
+                          "type": "array",
+                          "items": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "$ref": "#/$defs/ObjectReference"
+                              },
+                              {
+                                "$ref": "#/$defs/Reference"
                               }
-                            }
-                          ]
+                            ]
+                          }
                         },
                         "schema:conditionsOfAccess": {
-                          "description": "Text statement of access conditions for the codelist. One value or an array.",
-                          "anyOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "type": "array",
-                              "items": {
+                          "description": "Access conditions for the codelist. An array; each item a text statement, an @id reference or a labeled link (as on a Dataset).",
+                          "type": "array",
+                          "items": {
+                            "anyOf": [
+                              {
                                 "type": "string"
+                              },
+                              {
+                                "$ref": "#/$defs/ObjectReference"
+                              },
+                              {
+                                "$ref": "#/$defs/Reference"
                               }
-                            }
-                          ]
+                            ]
+                          }
                         },
                         "skos:prefLabel": {
                           "description": "Preferred lexical label for the concept scheme. Required. A single\nstring, a single language-tagged value, or an array of language-tagged\nvalues.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Multilinguality.** For codelists intended for multilingual use,\nsupply an array of language-tagged values — one per supported locale.\nWhen a bare string is supplied (no `@language` tag), consumers treat\nit as untagged and MAY infer the language from the enclosing document's\n`@context` or from `schema:inLanguage` on the codelist itself.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept scheme has exactly one preferred label per\nlanguage.\n",
@@ -7184,10 +7147,17 @@
         "cdif:displayLabel": {
           "type": "array",
           "items": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/LanguageTaggedValue"
+              }
+            ]
           },
           "minItems": 1,
-          "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple."
+          "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14)."
         },
         "cdif:recommendedDataType": {
           "type": "array",
@@ -7435,20 +7405,9 @@
                           }
                         ]
                       },
-                      "cdif:name": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            },
-                            "minItems": 1
-                          }
-                        ],
-                        "description": "Human-understandable name of the group."
+                      "schema:name": {
+                        "type": "string",
+                        "description": "Human-understandable name of the group: one plain string. Was cdif:name (a string or an array) until 2026-12-14."
                       },
                       "cdif:hasDimensionComponent": {
                         "type": "array",
@@ -7666,19 +7625,6 @@
         },
         {
           "$ref": "#/$defs/ObjectReference"
-        }
-      ]
-    },
-    "propertyID_item": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "$ref": "#/$defs/ObjectReference"
-        },
-        {
-          "$ref": "#/$defs/DefinedTerm"
         }
       ]
     },
@@ -8242,6 +8188,26 @@
         "cdif:statistic"
       ]
     },
+    "LanguageTaggedValue": {
+      "type": "object",
+      "description": "An RDF literal value with a language tag, serialized as a JSON-LD value object.",
+      "properties": {
+        "@value": {
+          "type": "string",
+          "description": "The text content."
+        },
+        "@language": {
+          "type": "string",
+          "description": "BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).",
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+        }
+      },
+      "required": [
+        "@value",
+        "@language"
+      ],
+      "additionalProperties": false
+    },
     "IdentifierComponent": {
       "description": "Role given to a represented variable in the context of a long or wide data structure to identify the units associated to data points, and in dimensional and key value data structures to provide identifying fields for the instance values.",
       "allOf": [
@@ -8288,20 +8254,9 @@
               },
               "minItems": 1
             },
-            "cdif:name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "minItems": 1
-                }
-              ],
-              "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
+            "schema:name": {
+              "type": "string",
+              "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14."
             }
           },
           "required": [
@@ -8581,10 +8536,17 @@
                                           "cdif:displayLabel": {
                                             "type": "array",
                                             "items": {
-                                              "type": "string"
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "$ref": "#/$defs/LanguageTaggedValue"
+                                                }
+                                              ]
                                             },
                                             "minItems": 1,
-                                            "description": "A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations."
+                                            "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
                                           },
                                           "cdif:externalDefinition": {
                                             "$ref": "#/$defs/Reference",
@@ -8601,39 +8563,15 @@
                                             ],
                                             "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                                           },
-                                          "cdif:name": {
-                                            "anyOf": [
-                                              {
-                                                "type": "string"
-                                              },
-                                              {
-                                                "type": "array",
-                                                "items": {
-                                                  "type": "string"
-                                                },
-                                                "minItems": 1
-                                              }
-                                            ],
-                                            "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
+                                          "schema:name": {
+                                            "type": "string",
+                                            "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
                                           },
                                           "cdif:usesConcept": {
-                                            "description": "Specifies the concept(s) that this variable expresses or aligns with.",
+                                            "description": "Specifies the concept(s) that this unit type expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
                                             "type": "array",
                                             "items": {
-                                              "anyOf": [
-                                                {
-                                                  "title": "SKOS Concept",
-                                                  "description": "JSON Schema for a SKOS Concept in JSON-LD form. A unit of thought within a concept scheme. Supports labels (prefLabel, altLabel, hiddenLabel), notations, hierarchical relations (broader/narrower), associative relations (related), cross-scheme mapping properties, scheme membership, and documentary notes. Based on the W3C SKOS Reference (https://www.w3.org/TR/skos-reference/).",
-                                                  "allOf": [
-                                                    {
-                                                      "$ref": "#/$defs/Concept"
-                                                    }
-                                                  ]
-                                                },
-                                                {
-                                                  "$ref": "#/$defs/ObjectReference"
-                                                }
-                                              ]
+                                              "$ref": "#/$defs/cdifConceptOrTermOrString"
                                             },
                                             "minItems": 1
                                           }
@@ -8658,10 +8596,17 @@
                                   "cdif:displayLabel": {
                                     "type": "array",
                                     "items": {
-                                      "type": "string"
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "$ref": "#/$defs/LanguageTaggedValue"
+                                        }
+                                      ]
                                     },
                                     "minItems": 1,
-                                    "description": "A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations."
+                                    "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
                                   },
                                   "cdif:externalDefinition": {
                                     "$ref": "#/$defs/Reference",
@@ -8678,39 +8623,15 @@
                                     ],
                                     "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                                   },
-                                  "cdif:name": {
-                                    "anyOf": [
-                                      {
-                                        "type": "string"
-                                      },
-                                      {
-                                        "type": "array",
-                                        "items": {
-                                          "type": "string"
-                                        },
-                                        "minItems": 1
-                                      }
-                                    ],
-                                    "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
+                                  "schema:name": {
+                                    "type": "string",
+                                    "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
                                   },
                                   "cdif:usesConcept": {
-                                    "description": "Specifies the concept(s) that this variable expresses or aligns with.",
+                                    "description": "Specifies the concept(s) that this variable expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on an InstanceVariable. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
                                     "type": "array",
                                     "items": {
-                                      "anyOf": [
-                                        {
-                                          "title": "SKOS Concept",
-                                          "description": "JSON Schema for a SKOS Concept in JSON-LD form. A unit of thought within a concept scheme. Supports labels (prefLabel, altLabel, hiddenLabel), notations, hierarchical relations (broader/narrower), associative relations (related), cross-scheme mapping properties, scheme membership, and documentary notes. Based on the W3C SKOS Reference (https://www.w3.org/TR/skos-reference/).",
-                                          "allOf": [
-                                            {
-                                              "$ref": "#/$defs/Concept"
-                                            }
-                                          ]
-                                        },
-                                        {
-                                          "$ref": "#/$defs/ObjectReference"
-                                        }
-                                      ]
+                                      "$ref": "#/$defs/cdifConceptOrTermOrString"
                                     },
                                     "minItems": 1
                                   }
@@ -8739,26 +8660,15 @@
                     "cdif:takesValuesFrom"
                   ]
                 },
-                "cdif:name": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "minItems": 1
-                    }
-                  ],
-                  "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
+                "schema:name": {
+                  "type": "string",
+                  "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14."
                 }
               },
               "required": [
                 "@type",
                 "cdif:hasValuesFrom",
-                "cdif:name"
+                "schema:name"
               ]
             },
             "cdif:isDefinedByRepresentedVariable": {
@@ -9125,14 +9035,7 @@
                 "description": "Alternate name(s), e.g. specific make/model designation, common abbreviation.",
                 "type": "array",
                 "items": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "$ref": "#/$defs/ObjectReference"
-                    }
-                  ]
+                  "type": "string"
                 }
               },
               "schema:identifier": {
@@ -9194,10 +9097,10 @@
                 ]
               },
               "schema:category": {
-                "description": "Instrument type classification(s) from a controlled vocabulary.",
+                "description": "Instrument type classification(s) from a controlled vocabulary, each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (DefinedTerm only until 2026-12-14).",
                 "type": "array",
                 "items": {
-                  "$ref": "#/$defs/DefinedTerm"
+                  "$ref": "#/$defs/cdifConceptOrTermOrString"
                 }
               },
               "schema:owner": {
@@ -9297,8 +9200,11 @@
                           "format": "uri"
                         },
                         "schema:encodingFormat": {
-                          "type": "string",
-                          "description": "registered MIME types are expected"
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "registered MIME types are expected; an array of strings since 2026-12-14"
                         }
                       },
                       "required": [
@@ -9646,26 +9552,6 @@
         "cdif:references"
       ]
     },
-    "LanguageTaggedValue": {
-      "type": "object",
-      "description": "An RDF literal value with a language tag, serialized as a JSON-LD value object.",
-      "properties": {
-        "@value": {
-          "type": "string",
-          "description": "The text content."
-        },
-        "@language": {
-          "type": "string",
-          "description": "BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).",
-          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
-        }
-      },
-      "required": [
-        "@value",
-        "@language"
-      ],
-      "additionalProperties": false
-    },
     "Statistic": {
       "title": "Statistic",
       "description": "DDI-CDI Statistic dataType — a single computed value (mean, count, median, etc.). A value object with no identity; appears inline inside a cdif:statistic array.",
@@ -9985,10 +9871,17 @@
                         "cdif:displayLabel": {
                           "type": "array",
                           "items": {
-                            "type": "string"
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "$ref": "#/$defs/LanguageTaggedValue"
+                              }
+                            ]
                           },
                           "minItems": 1,
-                          "description": "A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations."
+                          "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
                         },
                         "cdif:externalDefinition": {
                           "$ref": "#/$defs/Reference",
@@ -10005,39 +9898,15 @@
                           ],
                           "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                         },
-                        "cdif:name": {
-                          "anyOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              },
-                              "minItems": 1
-                            }
-                          ],
-                          "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
+                        "schema:name": {
+                          "type": "string",
+                          "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
                         },
                         "cdif:usesConcept": {
-                          "description": "Specifies the concept(s) that this variable expresses or aligns with.",
+                          "description": "Specifies the concept(s) that this unit type expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
                           "type": "array",
                           "items": {
-                            "anyOf": [
-                              {
-                                "title": "SKOS Concept",
-                                "description": "JSON Schema for a SKOS Concept in JSON-LD form. A unit of thought within a concept scheme. Supports labels (prefLabel, altLabel, hiddenLabel), notations, hierarchical relations (broader/narrower), associative relations (related), cross-scheme mapping properties, scheme membership, and documentary notes. Based on the W3C SKOS Reference (https://www.w3.org/TR/skos-reference/).",
-                                "allOf": [
-                                  {
-                                    "$ref": "#/$defs/Concept"
-                                  }
-                                ]
-                              },
-                              {
-                                "$ref": "#/$defs/ObjectReference"
-                              }
-                            ]
+                            "$ref": "#/$defs/cdifConceptOrTermOrString"
                           },
                           "minItems": 1
                         }
@@ -10062,10 +9931,17 @@
                 "cdif:displayLabel": {
                   "type": "array",
                   "items": {
-                    "type": "string"
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "$ref": "#/$defs/LanguageTaggedValue"
+                      }
+                    ]
                   },
                   "minItems": 1,
-                  "description": "A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations."
+                  "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
                 },
                 "cdif:externalDefinition": {
                   "$ref": "#/$defs/Reference",
@@ -10082,39 +9958,15 @@
                   ],
                   "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                 },
-                "cdif:name": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "minItems": 1
-                    }
-                  ],
-                  "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
+                "schema:name": {
+                  "type": "string",
+                  "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
                 },
                 "cdif:usesConcept": {
-                  "description": "Specifies the concept(s) that this variable expresses or aligns with.",
+                  "description": "Specifies the concept(s) that this variable expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on an InstanceVariable. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
                   "type": "array",
                   "items": {
-                    "anyOf": [
-                      {
-                        "title": "SKOS Concept",
-                        "description": "JSON Schema for a SKOS Concept in JSON-LD form. A unit of thought within a concept scheme. Supports labels (prefLabel, altLabel, hiddenLabel), notations, hierarchical relations (broader/narrower), associative relations (related), cross-scheme mapping properties, scheme membership, and documentary notes. Based on the W3C SKOS Reference (https://www.w3.org/TR/skos-reference/).",
-                        "allOf": [
-                          {
-                            "$ref": "#/$defs/Concept"
-                          }
-                        ]
-                      },
-                      {
-                        "$ref": "#/$defs/ObjectReference"
-                      }
-                    ]
+                    "$ref": "#/$defs/cdifConceptOrTermOrString"
                   },
                   "minItems": 1
                 }

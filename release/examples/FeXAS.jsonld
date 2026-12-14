@@ -2611,9 +2611,7 @@
       "cdif:isDefinedByRepresentedVariable": {
         "@id": "https://w3id.org/cdif/testing/FeXAS/rv/fluorescenceabsorptioncoefficient"
       },
-      "schema:unitCode": {
-        "@id": "http://qudt.org/vocab/unit/UNITLESS"
-      }
+      "schema:unitCode": "http://qudt.org/vocab/unit/UNITLESS"
     },
     {
       "@id": "ex:DV/FeXAS/iv/fluorescenceintensity",

@@ -705,7 +705,7 @@ cdifd:CDIFVariableMeasuredShape a sh:NodeShape ;
             sh:path schema:description ;
             sh:severity sh:Warning ],
         [ sh:message "measurementTechnique describes how the variable values were determined" ;
-            sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] ) ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] ) ;
             sh:path schema:measurementTechnique ;
             sh:severity sh:Info ],
         [ sh:message "a propertID must be a uri reference, a name string, or a schema:DefinedTerm" ;
@@ -730,7 +730,7 @@ cdifd:CDIFVariableMeasuredShape a sh:NodeShape ;
             sh:path schema:unitText ;
             sh:severity sh:Info ],
         [ sh:message "unitCode identifies the unit of measurement, preferably as a URI from QUDT or similar vocabulary" ;
-            sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] ) ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:DefinedTerm ] ) ;
             sh:path schema:unitCode ;
             sh:severity sh:Info ],
         [ sh:message "minValue is the minimum numeric value in the dataset for this variable" ;
@@ -792,9 +792,9 @@ cdifd:CDIFadditionalPropertyShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path schema:propertyID ;
             sh:severity sh:Warning ],
-        [ sh:message "The propertyID identifies the kind of property represented. A propertyID must be a URI reference, a name string, or a schema:DefinedTerm." ;
+        [ sh:message "The propertyID identifies the kind of property represented. A propertyID must be a URI reference, a name string, a schema:DefinedTerm or a skos:Concept." ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ;
-                        sh:minLength 1 ] [ sh:class schema:DefinedTerm ] ) ;
+                        sh:minLength 1 ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] ) ;
             sh:path schema:propertyID ;
             sh:severity sh:Warning ],
         cdifd:additionalPropertyNameProperty ;
@@ -834,6 +834,22 @@ cdifd:ConceptShape a sh:NodeShape ;
             sh:path skos:prefLabel ],
         cdifd:conceptPrefLabelProperty ;
     sh:targetClass skos:Concept .
+
+cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "cdif:isDefinedByRepresentedVariable on a cdi:InstanceVariable must point to a cdi:RepresentedVariable; the target is typed otherwise (for example as another cdi:InstanceVariable)." ;
+            sh:select """
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
+            PREFIX cdif: <https://w3id.org/cdif/>
+            SELECT $this ?value
+            WHERE {
+                $this cdif:isDefinedByRepresentedVariable ?value .
+                ?value rdf:type ?someType .
+                FILTER NOT EXISTS { ?value rdf:type cdi:RepresentedVariable }
+            }""" ] ;
+    sh:targetClass cdi:InstanceVariable .
 
 cdifd:InstanceVariableRepresentedVariableExclusivityShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
@@ -1248,9 +1264,14 @@ cdifd:cdifQualifiesTargetShape a sh:NodeShape ;
     sh:targetObjectsOf <https://w3id.org/cdif/qualifies> .
 
 cdifd:cdifRepresentedVariable_RepresentedVariableShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:RepresentedVariable should carry at least one cdif:name: a plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+    sh:property [ sh:message "A cdi:RepresentedVariable should carry a schema:name: one plain string (cdif:name until 2026-12-14). CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/name> ;
+            sh:path schema:name ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A cdi:RepresentedVariable's schema:name, if given, must be one plain string; the JSON Schema rejects anything else. Further or language-tagged labels go in cdif:displayLabel." ;
+            sh:path schema:name ;
             sh:severity sh:Warning ],
         [ sh:message "A cdi:RepresentedVariable should carry at least one cdif:usesConcept naming the concept(s) it expresses." ;
             sh:minCount 1 ;
@@ -1259,9 +1280,14 @@ cdifd:cdifRepresentedVariable_RepresentedVariableShape a sh:NodeShape ;
     sh:targetClass cdi:RepresentedVariable .
 
 cdifd:cdifRepresentedVariable_UnitTypeShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:UnitType should carry at least one cdif:name: a plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+    sh:property [ sh:message "A cdi:UnitType should carry a schema:name: one plain string (cdif:name until 2026-12-14). CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/name> ;
+            sh:path schema:name ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A cdi:UnitType's schema:name, if given, must be one plain string; the JSON Schema rejects anything else. Further or language-tagged labels go in cdif:displayLabel." ;
+            sh:path schema:name ;
             sh:severity sh:Warning ] ;
     sh:targetClass cdi:UnitType .
 
@@ -1274,8 +1300,8 @@ cdifd:cdifSentinelValueDomainShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/displayLabel> ;
             sh:severity sh:Warning ],
-        [ sh:datatype xsd:string ;
-            sh:message "A cdif:SentinelValueDomain's cdif:displayLabel must be a string." ;
+        [ sh:message "A cdif:SentinelValueDomain's cdif:displayLabel must be a string, plain or language-tagged." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
             sh:path <https://w3id.org/cdif/displayLabel> ;
             sh:severity sh:Warning ] ;
     sh:severity sh:Violation ;
@@ -1304,8 +1330,8 @@ cdifd:cdifSubstantiveValueDomainShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path <https://w3id.org/cdif/displayLabel> ;
             sh:severity sh:Warning ],
-        [ sh:datatype xsd:string ;
-            sh:message "A cdif:SubstantiveValueDomain's cdif:displayLabel must be a string." ;
+        [ sh:message "A cdif:SubstantiveValueDomain's cdif:displayLabel must be a string, plain or language-tagged." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
             sh:path <https://w3id.org/cdif/displayLabel> ;
             sh:severity sh:Warning ] ;
     sh:severity sh:Violation ;
@@ -1387,6 +1413,7 @@ cdifd:checksumNode a sh:NodeShape ;
     sh:class spdx:Checksum ;
     sh:message "an spdx:checksum value must be typed spdx:Checksum." ;
     sh:property cdifd:checksumAlgorithmProperty,
+        cdifd:checksumAlgorithmValueProperty,
         cdifd:checksumValueProperty ;
     sh:targetObjectsOf spdx:checksum .
 
@@ -1730,16 +1757,16 @@ cdifd:prefLabelUniqueLangShape a sh:NodeShape ;
     sh:targetClass skos:Concept .
 
 cdifd:qualityMeasurementNode a sh:NodeShape ;
-    sh:property [ sh:message "a quality measurement must specify the Measurement test with a name, IRI ref, or Defined Term" ;
+    sh:property [ sh:message "a quality measurement must specify the Measurement test with a name, IRI ref, Defined Term or skos:Concept" ;
             sh:minCount 1 ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ;
-                        sh:minLength 1 ] [ sh:class schema:DefinedTerm ] ) ;
+                        sh:minLength 1 ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] ) ;
             sh:path dqv:isMeasurementOf ],
         [ sh:message "a dataquality measurement must report a result value" ;
             sh:minCount 1 ;
             sh:path dqv:value ],
-        [ sh:message "dqv:value must be a string or a schema:DefinedTerm." ;
-            sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:DefinedTerm ] ) ;
+        [ sh:message "dqv:value must be a string, an IRI, a schema:DefinedTerm or a skos:Concept." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] ) ;
             sh:path dqv:value ] ;
     sh:targetClass dqv:QualityMeasurement .
 
@@ -1749,7 +1776,7 @@ cdifd:spatialPlaceShape a sh:NodeShape ;
                         sh:minCount 1 ;
                         sh:or ( [ sh:node cdifd:geoCoordinatesNode ] [ sh:node cdifd:geoShapeNode ] ) ;
                         sh:path schema:geo ] ] [ sh:property [ sh:minCount 1 ;
-                        sh:or ( [ sh:datatype xsd:string ] [ sh:node cdifd:spatialExtentDefinedTermShape ] ) ;
+                        sh:or ( [ sh:datatype xsd:string ] [ sh:node cdifd:spatialExtentDefinedTermShape ] [ sh:nodeKind sh:IRI ] [ sh:class skos:Concept ] ) ;
                         sh:path schema:name ] ] [ sh:property [ sh:minCount 1 ;
                         sh:or ( [ sh:nodeKind sh:IRIOrLiteral ] [ sh:class schema:PropertyValue ] ) ;
                         sh:path schema:identifier ] ] [ sh:property [ sh:minCount 1 ;
@@ -1824,11 +1851,16 @@ cdifd:timePositionNode a sh:NodeShape ;
     sh:targetClass time:TimePosition .
 
 cdifd:webAPINode a sh:NodeShape ;
-    sh:property [ sh:message "A WebAPI node must specify a service type with a string, IRI, or DefinedTerm" ;
+    sh:property [ sh:message "A WebAPI node must specify a service type with a string, IRI, DefinedTerm or skos:Concept" ;
             sh:minCount 1 ;
-            sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:datatype xsd:string ;
+            sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] [ sh:datatype xsd:string ;
                         sh:minLength 1 ] ) ;
             sh:path schema:serviceType ],
+        [ sh:message "a link or URL to a machine-actionable service distribution object should be provided if it exists" ;
+            sh:minCount 1 ;
+            sh:or ( [ sh:class schema:CreativeWork ] [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] ) ;
+            sh:path schema:documentation ;
+            sh:severity sh:Info ],
         [ sh:message "A WebAPI must specify terms of service (schema:termsOfService) as a string, IRI, or CreativeWork." ;
             sh:minCount 1 ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] [ sh:class schema:CreativeWork ] ) ;
@@ -1836,12 +1868,7 @@ cdifd:webAPINode a sh:NodeShape ;
         [ sh:message "at least one action must be provided for a webAPI distribution" ;
             sh:minCount 1 ;
             sh:or ( [ sh:class schema:Action ] [ sh:class schema:AssessAction ] [ sh:class schema:ConsumeAction ] [ sh:class schema:ControlAction ] [ sh:class schema:CreateAction ] [ sh:class schema:DeleteAction ] [ sh:class schema:FindAction ] [ sh:class schema:InteractAction ] [ sh:class schema:MoveAction ] [ sh:class schema:PlayAction ] [ sh:class schema:SearchAction ] [ sh:class schema:TransferAction ] [ sh:class schema:UpdateAction ] ) ;
-            sh:path schema:potentialAction ],
-        [ sh:message "a link or URL to a machine-actionable service distribution object should be provided if it exists" ;
-            sh:minCount 1 ;
-            sh:or ( [ sh:class schema:CreativeWork ] [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] ) ;
-            sh:path schema:documentation ;
-            sh:severity sh:Info ] ;
+            sh:path schema:potentialAction ] ;
     sh:targetClass schema:WebAPI .
 
 cdifd:xasAnalysisLocationClassified a sh:NodeShape ;
@@ -1954,9 +1981,14 @@ cdifd:catalogRecordTypeProperty a sh:PropertyShape ;
     sh:path schema:additionalType .
 
 cdifd:checksumAlgorithmProperty a sh:PropertyShape ;
-    sh:datatype xsd:string ;
-    sh:message "an spdx:Checksum must give its spdx:algorithm as a string, e.g. SHA256." ;
+    sh:maxCount 1 ;
+    sh:message "an spdx:Checksum must give exactly one spdx:algorithm, e.g. SHA256." ;
     sh:minCount 1 ;
+    sh:path spdx:algorithm .
+
+cdifd:checksumAlgorithmValueProperty a sh:PropertyShape ;
+    sh:message "spdx:algorithm must be a string, an IRI, a schema:DefinedTerm or a skos:Concept." ;
+    sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] ) ;
     sh:path spdx:algorithm .
 
 cdifd:checksumValueProperty a sh:PropertyShape ;
@@ -2070,7 +2102,7 @@ cdifd:personNameProperty a sh:PropertyShape ;
 cdifd:roleNameProperty a sh:PropertyShape ;
     sh:message "a Role must provide a roleName, ideally the value is a term from a controlled vocabulary or an IRI for a role concept. For terms from a vocabulary, recommend using schema:DefinedTerm" ;
     sh:minCount 1 ;
-    sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:DefinedTerm ] ) ;
+    sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] ) ;
     sh:path schema:roleName .
 
 cdifd:spatialExtentDefinedTermShape a sh:NodeShape ;

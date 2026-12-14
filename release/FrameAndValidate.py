@@ -3,7 +3,7 @@
 # GENERATED FILE -- DO NOT EDIT.
 # Synced from CDIF/validation/tools/FrameAndValidate.py (the normative source).
 # Edit there, then run:  python tools/sync_frameandvalidate.py --apply
-# src-sha256: 16d0737a6c43c8c54cb5e9fc2d32438e4f6fb5dff054bf6ee36a0604c6a0fc31
+# src-sha256: 0c3ffc7d316a1674d1481026a3fe9bfd47ad21d0697a89ccc8382566bec2eb3f
 # <<< CDIF-SYNC GENERATED <<<
 
 """
@@ -59,10 +59,12 @@ ARRAY_PROPERTIES = [
     'schema:query-input',
     'schema:participant',
     'schema:additionalProperty',
-    # cdif:name is type: array in all 41 places it is constrained across every
-    # resolved schema, and a string in none -- so restoring it is unambiguous.
-    # It went unnoticed while the component's variable link was collapsed to a
-    # bare {@id} by REFERENCE_ONLY_KEYS: the name never survived to be validated.
+    # cdif:name is here for CDIF 1.1 records only. The 1.1 schemas type it as an
+    # array at every site and a string at none, so restoring the array is
+    # unambiguous there. CDIF 2.0 replaced it with a single-string schema:name on
+    # 2026-12-14 (mBB #201) and no 2.0 schema constrains cdif:name any more, so
+    # wrapping a leftover one changes no 2.0 verdict. Do not add schema:name here:
+    # it is a plain string everywhere.
     'cdif:name',
     # An activity commonly uses several instruments in one role, so the
     # profiles pin prov:used's schema:instrument wrapper to an array.
@@ -234,6 +236,22 @@ ARRAY_PROPERTIES = [
     'prov:wasAssociatedWith',
     'prov:wasInformedBy',
     'schema:category',
+    # Array-only at every CDIF 2.0 site since 2026-12-14 (mBB #202): each takes
+    # several vocabulary values, and a single bare value no longer validates.
+    # serviceType, isMeasurementOf, motivatedBy and statType were ONE value in
+    # CDIF 1.1; restore_cdif_1_scalars puts that back for a record that declares
+    # only 1.x profiles. The rest are in no 1.1 schema.
+    'schema:serviceType',
+    'dqv:isMeasurementOf',
+    'oa:motivatedBy',
+    'schema:statType',
+    'schema:measurementMethod',
+    'schema:programmingLanguage',
+    'nde:species',
+    'schema:healthCondition',
+    'schema:infectiousAgent',
+    'nde:cellType',
+    'cdifniaid:assayformat',
     'schema:hasDefinedTerm',
     'schema:step',
     'skos:member',
@@ -242,8 +260,10 @@ ARRAY_PROPERTIES = [
 # Properties that are arrays only in specific contexts (not globally) are handled
 # via context-aware logic in remove_nulls_and_normalize():
 # - schema:measurementTechnique: array at root, scalar inside variableMeasured
-# - schema:encodingFormat: array on DataDownload/MediaObject, string on EntryPoint
-# - schema:propertyID / schema:alternateName: array inside variableMeasured items
+# - schema:encodingFormat / schema:alternateName: arrays everywhere in CDIF 2.0. In
+#   CDIF 1.1 the first is a string on an EntryPoint and an OpenAPI content item and
+#   the second a string on a Person or Organization (restore_cdif_1_scalars)
+# - schema:propertyID: array inside variableMeasured items
 
 # Term mappings: unprefixed -> prefixed (to match schema expectations)
 TERM_MAPPINGS = {
@@ -402,7 +422,9 @@ CLASS_REFERENCE_ONLY_KEYS = {
 }
 
 # Keys the (bare-structure) schema requires as arrays but framing collapses to a
-# scalar / single object when there is exactly one value.
+# scalar / single object when there is exactly one value. cdif:name is kept for
+# CDIF 1.1 structures; 2.0 names a variable with a single-string schema:name
+# (mBB #201), which needs no wrapping.
 STRUCTURE_ARRAY_KEYS = ('cdif:name', 'cdif:qualifies', 'cdif:semantic')
 
 
@@ -824,7 +846,9 @@ def remove_nulls_and_normalize(obj, parent_key=None):
         # were plain strings in 1.1 and were exempted here until 2026-12-04 (mBB review
         # V8). Framing collapses a one-element array to a scalar, which is how ["Jan"]
         # on a cdi:Category became "Jan" and failed a schema the source document
-        # satisfied.
+        # satisfied. Since mBB #201 an item may also be a language-tagged value
+        # ({"@value", "@language"}); a lone one frames to a bare object, which is
+        # wrapped here like a lone string.
         if 'cdif:displayLabel' in result and not isinstance(result['cdif:displayLabel'], list):
             result['cdif:displayLabel'] = [result['cdif:displayLabel']]
 
@@ -871,22 +895,18 @@ def remove_nulls_and_normalize(obj, parent_key=None):
             if about is not None and not isinstance(about, list):
                 result['schema:about'] = [about]
 
-        # schema:encodingFormat: array on DataDownload and on MediaObject
-        # (archive member files in schema:hasPart), string on EntryPoint.
-        # A schema:hasPart item is a manifest part whatever its type -- untyped
-        # parts (NIAID's) carry an encodingFormat the manifest types as an array.
-        # Keyed on the parent rather than added to ARRAY_PROPERTIES because 19
-        # constraints (an OpenAPI content item, a related link's EntryPoint
-        # target) type it as a string; none of those sit under schema:hasPart.
-        if ('schema:DataDownload' in type_list or 'schema:MediaObject' in type_list
-                or parent_key == 'schema:hasPart' and 'schema:EntryPoint' not in type_list):
-            ef = result.get('schema:encodingFormat')
-            if ef is not None and not isinstance(ef, list):
-                result['schema:encodingFormat'] = [ef]
-        elif 'schema:EntryPoint' in type_list:
-            ef = result.get('schema:encodingFormat')
-            if isinstance(ef, list) and len(ef) == 1:
-                result['schema:encodingFormat'] = ef[0]
+        # schema:encodingFormat: an array of strings at EVERY site in CDIF 2.0 since
+        # 2026-12-14 (the mBB name/label/vocabulary decisions): a DataDownload, a
+        # MediaObject, a manifest part, and now a related link's EntryPoint target
+        # and an OpenAPI content item, which were strings until then. Framing
+        # collapses a one-element array to a scalar, so restore it wherever the
+        # property appears. CDIF 1.1 still types the last two as a string;
+        # frame_cdif puts the string back for a record that declares only 1.x
+        # profiles (restore_cdif_1_scalars). It is done there because the
+        # version is a property of the record, which this function cannot see.
+        ef = result.get('schema:encodingFormat')
+        if ef is not None and not isinstance(ef, list):
+            result['schema:encodingFormat'] = [ef]
 
         # schema:contributor / schema:participant inside Role: unwrap a single-element
         # array to the bare value. Both are in ARRAY_PROPERTIES (a dataset's contributors,
@@ -898,18 +918,13 @@ def remove_nulls_and_normalize(obj, parent_key=None):
                 if isinstance(inner, list) and len(inner) == 1:
                     result[k] = inner[0]
 
-        # schema:alternateName: array on variableMeasured and spatialCoverage items,
-        # on an instrument and on its schema:hasPart components (typed schema:Thing,
-        # which separates them from a manifest's parts), string on Person/Organization
-        is_var_or_place = ('cdi:InstanceVariable' in type_list or
-                           'schema:PropertyValue' in type_list and parent_key == 'schema:variableMeasured' or
-                           'schema:Place' in type_list)
-        is_instrument_or_part = (parent_key == 'schema:instrument' or
-                                 parent_key == 'schema:hasPart' and 'schema:Thing' in type_list)
+        # schema:alternateName: an array of strings at every CDIF 2.0 site since
+        # 2026-12-14 (mBB #202), a Person and an Organization included. It was an
+        # array only on a variable, a place, an instrument and an instrument's
+        # components until then; restore_cdif_1_scalars keeps that for CDIF 1.1.
         alt = result.get('schema:alternateName')
-        if alt is not None:
-            if (is_var_or_place or is_instrument_or_part) and not isinstance(alt, list):
-                result['schema:alternateName'] = [alt]
+        if alt is not None and not isinstance(alt, list):
+            result['schema:alternateName'] = [alt]
 
         # schema:identifier: single object/string on Person/Organization agents
         # (the schema types it anyOf[Identifier, string], not an array). Framing --
@@ -1056,6 +1071,73 @@ def canonicalize_cdif_prefixes(doc):
 GEN_DELIMS = (':', '/', '?', '#', '[', ']', '@')
 
 
+def declares_only_cdif_1(*docs):
+    """True when the record declares CDIF conformance and every CDIF profile it
+    declares is a 1.x version.
+
+    A record that declares a 2.x profile is a 2.0 record whatever else it lists:
+    a domain profile built on 2.0 keeps its own version number (xasCore/1.2,
+    niaid/1.0) and is always declared beside core/2.0. A record that declares
+    nothing is treated as current, so this is False for it."""
+    majors = set()
+    for d in docs:
+        if not isinstance(d, dict):
+            continue
+        for uri in _declared_conformance(d):
+            if uri.startswith(CDIF_URI_PREFIX):
+                majors.add(uri.rstrip('/').rsplit('/', 1)[-1].split('.', 1)[0])
+    return bool(majors) and majors == {'1'}
+
+
+# One value in CDIF 1.1 at every site, an array in CDIF 2.0 (mBB #202).
+CDIF_1_SCALARS = ('schema:serviceType', 'dqv:isMeasurementOf', 'oa:motivatedBy',
+                  'schema:statType')
+
+
+def restore_cdif_1_scalars(obj, parent_key=None):
+    """Put back the single values CDIF 1.1 types where CDIF 2.0 has an array.
+
+    remove_nulls_and_normalize wraps these properties in arrays everywhere,
+    which is what CDIF 2.0 wants. For a 1.1 record a one-element array goes
+    back to the bare value:
+    - CDIF_1_SCALARS, at every site;
+    - schema:encodingFormat, except on a file -- a DataDownload, a MediaObject
+      or a schema:hasPart item. That leaves an EntryPoint (a related link's
+      target) and an OpenAPI content item, which 1.1 types as a string;
+    - schema:alternateName, except on a variable, a place, an instrument and an
+      instrument's schema:hasPart components (typed schema:Thing, which
+      separates them from a manifest's parts). That leaves a Person and an
+      Organization, which 1.1 types as a string."""
+    if isinstance(obj, list):
+        return [restore_cdif_1_scalars(x, parent_key) for x in obj]
+    if not isinstance(obj, dict):
+        return obj
+    out = {k: (v if k == '@context' else restore_cdif_1_scalars(v, k))
+           for k, v in obj.items()}
+    obj_type = out.get('@type', '')
+    type_list = obj_type if isinstance(obj_type, list) else ([obj_type] if obj_type else [])
+
+    def unwrap(key):
+        value = out.get(key)
+        if isinstance(value, list) and len(value) == 1:
+            out[key] = value[0]
+
+    for key in CDIF_1_SCALARS:
+        unwrap(key)
+    is_file = ('schema:DataDownload' in type_list or 'schema:MediaObject' in type_list
+               or parent_key == 'schema:hasPart' and 'schema:EntryPoint' not in type_list)
+    if not is_file:
+        unwrap('schema:encodingFormat')
+    is_var_or_place = ('cdi:InstanceVariable' in type_list or
+                       'schema:PropertyValue' in type_list and parent_key == 'schema:variableMeasured' or
+                       'schema:Place' in type_list)
+    is_instrument_or_part = (parent_key == 'schema:instrument' or
+                             parent_key == 'schema:hasPart' and 'schema:Thing' in type_list)
+    if not (is_var_or_place or is_instrument_or_part):
+        unwrap('schema:alternateName')
+    return out
+
+
 def frame_cdif(doc, frame=None, verbose=False):
     """Frame an in-memory CDIF JSON-LD document and normalize it into the form
     the StructuredSchemas validate against. `frame` is a frame object, or None
@@ -1119,6 +1201,13 @@ def frame_cdif(doc, frame=None, verbose=False):
     # Step 5: Post-process to remove nulls, normalize terms and array properties
     say("Post-processing output...")
     result = remove_nulls_and_normalize(result)
+
+    # Step 5b: a CDIF 1.1 record keeps the single values 1.1 types (a service
+    # type, a link target's encoding format, a person's alternate name, ...).
+    # Read the declaration from the source document as well as the framed tree,
+    # because framing can drop schema:subjectOf.
+    if declares_only_cdif_1(doc, result):
+        result = restore_cdif_1_scalars(result)
 
     # Originally gated on a structure-rooted document, because the same keys are
     # typed differently on Dataset / manifest / data-description docs. That held
