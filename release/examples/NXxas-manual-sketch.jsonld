@@ -61,10 +61,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "schema:name": "incident intensity",
-              "cdif:name": [
-                "incident intensity"
-              ]
+              "schema:name": "incident intensity"
             },
             "cdif:hasPhysicalMapping": {
               "@id": "ex:DV/NXxas-manual-sketch/1/pm/incidentintensity",
@@ -88,10 +85,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "schema:name": "monochromator energy",
-              "cdif:name": [
-                "monochromator energy"
-              ]
+              "schema:name": "monochromator energy"
             },
             "cdif:hasPhysicalMapping": {
               "@id": "ex:DV/NXxas-manual-sketch/1/pm/monochromatorenergy",
@@ -115,10 +109,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "schema:name": "temperature",
-              "cdif:name": [
-                "temperature"
-              ]
+              "schema:name": "temperature"
             },
             "cdif:hasPhysicalMapping": {
               "@id": "ex:DV/NXxas-manual-sketch/1/pm/temperature",

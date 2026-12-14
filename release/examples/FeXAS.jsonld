@@ -70,10 +70,7 @@
                   "@type": [
                     "cdi:RepresentedVariable"
                   ],
-                  "schema:name": "absorptioncoefficient",
-                  "cdif:name": [
-                    "absorptioncoefficient"
-                  ]
+                  "schema:name": "absorptioncoefficient"
                 },
                 "cdif:hasPhysicalMapping": {
                   "@id": "ex:DV/FeXAS/1/pm/absorptioncoefficient",
@@ -97,10 +94,7 @@
                   "@type": [
                     "cdi:RepresentedVariable"
                   ],
-                  "schema:name": "fluorescence absorptioncoefficient",
-                  "cdif:name": [
-                    "fluorescence absorptioncoefficient"
-                  ]
+                  "schema:name": "fluorescence absorptioncoefficient"
                 },
                 "cdif:hasPhysicalMapping": {
                   "@id": "ex:DV/FeXAS/1/pm/fluorescenceabsorptioncoefficient",
@@ -124,10 +118,7 @@
                   "@type": [
                     "cdi:RepresentedVariable"
                   ],
-                  "schema:name": "fluorescence intensity",
-                  "cdif:name": [
-                    "fluorescence intensity"
-                  ]
+                  "schema:name": "fluorescence intensity"
                 },
                 "cdif:hasPhysicalMapping": {
                   "@id": "ex:DV/FeXAS/1/pm/fluorescenceintensity",
@@ -151,10 +142,7 @@
                   "@type": [
                     "cdi:RepresentedVariable"
                   ],
-                  "schema:name": "incident intensity",
-                  "cdif:name": [
-                    "incident intensity"
-                  ]
+                  "schema:name": "incident intensity"
                 },
                 "cdif:hasPhysicalMapping": {
                   "@id": "ex:DV/FeXAS/1/pm/incidentintensity",
@@ -178,10 +166,7 @@
                   "@type": [
                     "cdi:RepresentedVariable"
                   ],
-                  "schema:name": "monochromator energy",
-                  "cdif:name": [
-                    "monochromator energy"
-                  ]
+                  "schema:name": "monochromator energy"
                 },
                 "cdif:hasPhysicalMapping": {
                   "@id": "ex:DV/FeXAS/1/pm/monochromatorenergy",
@@ -205,10 +190,7 @@
                   "@type": [
                     "cdi:RepresentedVariable"
                   ],
-                  "schema:name": "transmitted intensity",
-                  "cdif:name": [
-                    "transmitted intensity"
-                  ]
+                  "schema:name": "transmitted intensity"
                 },
                 "cdif:hasPhysicalMapping": {
                   "@id": "ex:DV/FeXAS/1/pm/transmittedintensity",
@@ -317,10 +299,7 @@
                   "@type": [
                     "cdi:RepresentedVariable"
                   ],
-                  "schema:name": "fluorescence absorptioncoefficient",
-                  "cdif:name": [
-                    "fluorescence absorptioncoefficient"
-                  ]
+                  "schema:name": "fluorescence absorptioncoefficient"
                 },
                 "cdif:hasPhysicalMapping": {
                   "@id": "ex:DV/FeXAS/2/pm/fluorescenceabsorptioncoefficient",
@@ -344,10 +323,7 @@
                   "@type": [
                     "cdi:RepresentedVariable"
                   ],
-                  "schema:name": "fluorescence intensity",
-                  "cdif:name": [
-                    "fluorescence intensity"
-                  ]
+                  "schema:name": "fluorescence intensity"
                 },
                 "cdif:hasPhysicalMapping": {
                   "@id": "ex:DV/FeXAS/2/pm/fluorescenceintensity",
@@ -371,10 +347,7 @@
                   "@type": [
                     "cdi:RepresentedVariable"
                   ],
-                  "schema:name": "incident intensity",
-                  "cdif:name": [
-                    "incident intensity"
-                  ]
+                  "schema:name": "incident intensity"
                 },
                 "cdif:hasPhysicalMapping": {
                   "@id": "ex:DV/FeXAS/2/pm/incidentintensity",
@@ -398,10 +371,7 @@
                   "@type": [
                     "cdi:RepresentedVariable"
                   ],
-                  "schema:name": "monochromator energy",
-                  "cdif:name": [
-                    "monochromator energy"
-                  ]
+                  "schema:name": "monochromator energy"
                 },
                 "cdif:hasPhysicalMapping": {
                   "@id": "ex:DV/FeXAS/2/pm/monochromatorenergy",

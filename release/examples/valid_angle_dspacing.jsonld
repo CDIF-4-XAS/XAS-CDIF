@@ -72,7 +72,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "cdif:name": "angle"
+              "schema:name": "angle"
             }
           },
           {
@@ -85,7 +85,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "cdif:name": "mutrans"
+              "schema:name": "mutrans"
             }
           }
         ]

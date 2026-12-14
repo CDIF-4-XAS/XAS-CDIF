@@ -157,9 +157,7 @@
                 "cdi:RepresentedVariable"
               ],
               "@id": "#rv-energy",
-              "cdif:name": [
-                "monochromator energy"
-              ]
+              "schema:name": "monochromator energy"
             }
           },
           {
@@ -743,8 +741,7 @@
       "cdif:isDefinedByRepresentedVariable": {
         "@id": "#rv-energy"
       },
-      "cdif:name": "energy",
-      "cdif:displayLabel": "monochromator energy"
+      "cdif:displayLabel": ["monochromator energy"]
     },
     {
       "@id": "#i0",
@@ -754,7 +751,8 @@
       ],
       "schema:name": "i0 monitor intensity",
       "schema:alternateName": [
-        "Monitor intensity"
+        "Monitor intensity",
+        "i0"
       ],
       "schema:description": "The measured X-ray intensity before it interacts with the sample.",
       "schema:propertyID": [
@@ -767,8 +765,7 @@
       "cdif:usesConcept": [
         {"@id": "xas:incidentintensity"}
       ],
-      "cdif:name": "i0",
-      "cdif:displayLabel": "monitor intensity"
+      "cdif:displayLabel": ["monitor intensity"]
     },
     {
       "@id": "#itrans",
@@ -791,8 +788,7 @@
       "cdif:usesConcept": [
         {"@id": "xas:transmittedintensity"}
       ],
-      "cdif:name": "itrans",
-      "cdif:displayLabel": "transmission intensity"
+      "cdif:displayLabel": ["transmission intensity"]
     }
   ],
   "schema:relatedLink": [
