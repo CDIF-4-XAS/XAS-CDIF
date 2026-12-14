@@ -61,10 +61,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "schema:name": "monochromator energy",
-              "cdif:name": [
-                "monochromator energy"
-              ]
+              "schema:name": "monochromator energy"
             },
             "cdif:hasPhysicalMapping": {
               "@id": "ex:DV/cu_metal_10K/1/pm/monochromatorenergy",

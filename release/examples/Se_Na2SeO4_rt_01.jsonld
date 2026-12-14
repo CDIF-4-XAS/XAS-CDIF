@@ -72,7 +72,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "cdif:name": "energy"
+              "schema:name": "energy"
             }
           },
           {
@@ -85,7 +85,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "cdif:name": "itrans"
+              "schema:name": "itrans"
             }
           },
           {
@@ -98,7 +98,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "cdif:name": "i0"
+              "schema:name": "i0"
             }
           }
         ]
