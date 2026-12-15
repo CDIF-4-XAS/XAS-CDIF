@@ -3,7 +3,7 @@
 # GENERATED FILE -- DO NOT EDIT.
 # Synced from CDIF/validation/tools/FrameAndValidate.py (the normative source).
 # Edit there, then run:  python tools/sync_frameandvalidate.py --apply
-# src-sha256: 0c3ffc7d316a1674d1481026a3fe9bfd47ad21d0697a89ccc8382566bec2eb3f
+# src-sha256: 3bfae0a14835b35648975c4d0e3a47ca1e533c497122d4076c33326330b7527f
 # <<< CDIF-SYNC GENERATED <<<
 
 """
@@ -866,11 +866,14 @@ def remove_nulls_and_normalize(obj, parent_key=None):
             mt = result.get('schema:measurementTechnique')
             if mt is not None and not isinstance(mt, list):
                 result['schema:measurementTechnique'] = [mt]
-            # schema:creator is a JSON-LD @list object OR a plain array at every site
-            # that constrains it (the dataset, in 7 resolved schemas), so it cannot go
-            # in ARRAY_PROPERTIES, which would wrap the @list form too. Framing
-            # collapses a one-creator array to a bare agent, which is how 12 XAS
-            # release examples, correct on disk, failed here (mBB review V1).
+        # schema:creator is a JSON-LD @list object OR a plain array at every site
+        # that constrains it (the dataset, in 7 resolved schemas), so it cannot go
+        # in ARRAY_PROPERTIES, which would wrap the @list form too. Framing
+        # collapses a one-creator array to a bare agent, which is how 12 XAS
+        # release examples, correct on disk, failed here (mBB review V1).
+        # A codelist or concept scheme (skos:ConceptScheme) takes the same two
+        # forms since mBB #207 (2026-12-14); it accepted a bare agent until then.
+        if 'schema:Dataset' in type_list or 'skos:ConceptScheme' in type_list:
             cr = result.get('schema:creator')
             if cr is not None and not isinstance(cr, list) and not (isinstance(cr, dict) and '@list' in cr):
                 result['schema:creator'] = [cr]
