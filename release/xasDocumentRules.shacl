@@ -318,19 +318,24 @@ cdifd:CDIFDataDownloadShape a sh:NodeShape ;
 cdifd:CDIFDataStructureConformsToShape a sh:NodeShape ;
     sh:property [ a sh:PropertyShape ;
             sh:hasValue <https://w3id.org/cdif/data_structure/2.0> ;
-            sh:message "A catalog record on a dataset using CDIF data structure properties should include dcterms:conformsTo <https://w3id.org/cdif/data_structure/2.0>." ;
-            sh:minCount 1 ;
+            sh:message "The catalog record of a dataset whose distribution has cdif:isStructuredBy must include dcterms:conformsTo <https://w3id.org/cdif/data_structure/2.0>." ;
             sh:path dcterms:conformsTo ;
             sh:severity sh:Violation ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
 			PREFIX schema: <http://schema.org/>
 			PREFIX dcat: <http://www.w3.org/ns/dcat#>
+			PREFIX cdif: <https://w3id.org/cdif/>
 			SELECT DISTINCT ?this WHERE {
 			    ?this a schema:Dataset ;
 			          schema:additionalType dcat:CatalogRecord .
 			    { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
-			    ?resource a schema:Dataset .
+			    ?resource a schema:Dataset ;
+			              schema:distribution ?dist .
+			    { ?dist cdif:isStructuredBy ?structure }
+			    UNION { ?dist schema:hasPart ?part . ?part cdif:isStructuredBy ?structure }
+			    UNION { ?dist schema:potentialAction ?action . ?action schema:result ?result .
+			            ?result cdif:isStructuredBy ?structure }
 			}
 		""" ] .
 
@@ -976,11 +981,18 @@ cdifd:XasCoreConformsToShape a sh:NodeShape ;
             sh:select """
             PREFIX schema: <http://schema.org/>
             PREFIX dcat: <http://www.w3.org/ns/dcat#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
             SELECT DISTINCT ?this WHERE {
                 ?this a schema:Dataset ;
                       schema:additionalType dcat:CatalogRecord .
                 { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
                 ?resource a schema:Dataset .
+                { ?resource prov:wasGeneratedBy ?activity .
+                  ?activity schema:additionalType <https://w3id.org/cdif/xas/analysisevent> }
+                UNION
+                { ?resource schema:measurementTechnique ?technique .
+                  ?technique schema:identifier ?panet .
+                  FILTER(STR(?panet) = "http://purl.org/pan-science/PaNET/PaNET01196") }
             }
         """ ] .
 
@@ -1821,7 +1833,7 @@ cdifd:tabularTextDataSetMappingsShape a sh:NodeShape ;
 cdifd:temporalCoverageNode a sh:NodeShape ;
     sh:property cdifd:temporalCoverageObjectProperty,
         cdifd:temporalExtentProperty ;
-    sh:targetSubjectsOf schema:temporalCoverage .
+    sh:targetClass schema:Dataset .
 
 cdifd:timeInstantNode a sh:NodeShape ;
     sh:property [ sh:class time:TimePosition ;
