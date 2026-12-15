@@ -124,15 +124,6 @@ cdifd:CDIFCatalogRecordShape a sh:NodeShape ;
             }
         """ ] .
 
-cdifd:CDIFCodelistAccessShape a sh:NodeShape ;
-    sh:message "Either schema:license or schema:conditionsOfAccess must be provided." ;
-    sh:or ( [ a sh:PropertyShape ;
-                sh:minCount 1 ;
-                sh:path schema:license ] [ a sh:PropertyShape ;
-                sh:minCount 1 ;
-                sh:path schema:conditionsOfAccess ] ) ;
-    sh:targetClass skos:ConceptScheme .
-
 cdifd:CDIFCodelistConceptDefinitionShape a sh:NodeShape ;
     sh:property [ a sh:PropertyShape ;
             sh:message "Definitions should be included for codelist items (skos:definition)." ;
@@ -153,6 +144,11 @@ cdifd:CDIFCodelistConceptShape a sh:NodeShape ;
     sh:message "A CDIF codelist concept must have a resolvable IRI as @id." ;
     sh:nodeKind sh:IRI ;
     sh:property [ a sh:PropertyShape ;
+            sh:class skos:ConceptScheme ;
+            sh:message "Every concept must declare skos:inScheme referencing its ConceptScheme." ;
+            sh:minCount 1 ;
+            sh:path skos:inScheme ],
+        [ a sh:PropertyShape ;
             sh:datatype xsd:string ;
             sh:message "skos:notation is required on every concept." ;
             sh:minCount 1 ;
@@ -161,12 +157,7 @@ cdifd:CDIFCodelistConceptShape a sh:NodeShape ;
             sh:class skos:Concept ;
             sh:message "skos:broader should reference a skos:Concept." ;
             sh:path skos:broader ;
-            sh:severity sh:Warning ],
-        [ a sh:PropertyShape ;
-            sh:class skos:ConceptScheme ;
-            sh:message "Every concept must declare skos:inScheme referencing its ConceptScheme." ;
-            sh:minCount 1 ;
-            sh:path skos:inScheme ] ;
+            sh:severity sh:Warning ] ;
     sh:targetObjectsOf skos:hasTopConcept,
         skos:narrower .
 
@@ -188,18 +179,13 @@ cdifd:CDIFCodelistShape a sh:NodeShape ;
     sh:message "A CDIF codelist must have a resolvable IRI as @id." ;
     sh:nodeKind sh:IRI ;
     sh:property [ a sh:PropertyShape ;
-            sh:message "schema:identifier is required on a CDIF codelist (string or PropertyValue)." ;
-            sh:minCount 1 ;
-            sh:path schema:identifier ],
-        [ a sh:PropertyShape ;
             sh:message "A codelist should have at most one skos:prefLabel per language tag (SKOS integrity condition S14)." ;
             sh:path skos:prefLabel ;
             sh:uniqueLang true ],
         [ a sh:PropertyShape ;
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
-            sh:message "schema:dateModified is required, as an ISO 8601 date: YYYY, YYYY-MM, YYYY-MM-DD or a date-time." ;
-            sh:minCount 1 ;
+            sh:message "schema:dateModified must be one ISO 8601 date: YYYY, YYYY-MM, YYYY-MM-DD or a date-time." ;
             sh:path schema:dateModified ;
             sh:pattern "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$" ],
         [ a sh:PropertyShape ;

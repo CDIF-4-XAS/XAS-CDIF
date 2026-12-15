@@ -6533,11 +6533,8 @@
                           "default": "http://www.opengis.net/def/nil/OGC/0/missing"
                         },
                         "schema:creator": {
-                          "description": "Author or originator of the vocabulary. One agent or an array of agents; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF).",
+                          "description": "Author or originator of the vocabulary. An array of agents, also for one agent; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF). The same two forms as cdifCore, so the module composes with it; a single agent object was accepted until 2026-12-14.",
                           "anyOf": [
-                            {
-                              "$ref": "#/$defs/CdifCodelist_creatorAgent"
-                            },
                             {
                               "type": "array",
                               "minItems": 1,
@@ -6643,7 +6640,7 @@
                           ]
                         },
                         "schema:subjectOf": {
-                          "description": "Catalog record describing this codelist as CDIF-conformant metadata. Must declare conformance to the cdifCodelist profile via dcterms:conformsTo and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.",
+                          "description": "Catalog record describing this codelist as CDIF-conformant metadata. Optional; cdifCore requires it of a CDIF resource document. Where given, it must declare conformance to the cdifCodelist profile via dcterms:conformsTo and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.",
                           "type": "object",
                           "properties": {
                             "@type": {
@@ -6717,24 +6714,10 @@
                           ]
                         }
                       },
-                      "anyOf": [
-                        {
-                          "required": [
-                            "schema:license"
-                          ]
-                        },
-                        {
-                          "required": [
-                            "schema:conditionsOfAccess"
-                          ]
-                        }
-                      ],
                       "required": [
                         "@id",
                         "@type",
                         "skos:prefLabel",
-                        "schema:identifier",
-                        "schema:dateModified",
                         "skos:hasTopConcept"
                       ]
                     },
@@ -7082,11 +7065,8 @@
                           "default": "http://www.opengis.net/def/nil/OGC/0/missing"
                         },
                         "schema:creator": {
-                          "description": "Author or originator of the vocabulary. One agent or an array of agents; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF).",
+                          "description": "Author or originator of the vocabulary. An array of agents, also for one agent; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF). The same two forms as cdifCore, so the module composes with it; a single agent object was accepted until 2026-12-14.",
                           "anyOf": [
-                            {
-                              "$ref": "#/$defs/CdifCodelist_creatorAgent"
-                            },
                             {
                               "type": "array",
                               "minItems": 1,
@@ -7192,7 +7172,7 @@
                           ]
                         },
                         "schema:subjectOf": {
-                          "description": "Catalog record describing this codelist as CDIF-conformant metadata. Must declare conformance to the cdifCodelist profile via dcterms:conformsTo and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.",
+                          "description": "Catalog record describing this codelist as CDIF-conformant metadata. Optional; cdifCore requires it of a CDIF resource document. Where given, it must declare conformance to the cdifCodelist profile via dcterms:conformsTo and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.",
                           "type": "object",
                           "properties": {
                             "@type": {
@@ -7266,24 +7246,10 @@
                           ]
                         }
                       },
-                      "anyOf": [
-                        {
-                          "required": [
-                            "schema:license"
-                          ]
-                        },
-                        {
-                          "required": [
-                            "schema:conditionsOfAccess"
-                          ]
-                        }
-                      ],
                       "required": [
                         "@id",
                         "@type",
                         "skos:prefLabel",
-                        "schema:identifier",
-                        "schema:dateModified",
                         "skos:hasTopConcept"
                       ]
                     },
