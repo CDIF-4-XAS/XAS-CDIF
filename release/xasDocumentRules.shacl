@@ -325,30 +325,23 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
               FILTER NOT EXISTS { ?dpi schema:instrument ?this . }
               FILTER NOT EXISTS { ?dib schema:isBasedOn ?this . }
               FILTER NOT EXISTS { ?dsrc dcterms:source ?this . }
-              # Exclude datasets that are MEMBERS OF A DISTRIBUTION -- files
-              # inside a packaged download. Measured 2026-11-06 against the
-              # Astromat record in doc-discoverydatadescription: a zip
-              # distribution lists its two component files as schema:hasPart,
-              # both typed schema:Dataset, and this shape then demanded an
-              # identifier, a licence, a dateModified and a landing page of
-              # each -- 8 of that record's 11 violations -- while the
-              # distribution's own description says the components "are not
-              # individually accessible". The only way to satisfy it was to
-              # invent metadata for a file nobody can fetch.
+              # Exclude datasets that are MEMBERS OF A DISTRIBUTION -- files inside a
+              # packaged download. A zip distribution may list its component files as
+              # schema:hasPart, each typed schema:Dataset; they are not individually
+              # accessible, so an identifier, a licence, a dateModified and a landing
+              # page cannot be asked of them.
               #
-              # At any depth (2026-12-16): an archive inside the archive is still
-              # inside the download, and so is a file below a collection part that is
-              # itself a schema:DataDownload. The one-step test read a Dataset-typed
-              # file two levels down as a collection member or a documented dataset;
-              # the JSON Schema does neither.
+              # At any depth: an archive inside the archive is still inside the
+              # download, and so is a file below a collection part that is itself a
+              # schema:DataDownload.
               #
               # Member datasets of a collection are a separate case, below.
               FILTER NOT EXISTS {
                 ?bundle schema:hasPart+ ?this .
                 { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
               }
-              # Not a member dataset of a collection. cdifCore does not read schema:hasPart
-              # (maintainer decision 2026-12-16), so what hangs below it is left alone
+              # Not a member dataset of a collection. cdifCore does not read schema:hasPart,
+              # so what hangs below it is left alone
               # here; cdifManifest's CDIFCollectionMemberShape states what a member needs.
               FILTER NOT EXISTS {
                 ?coll schema:hasPart ?this .
@@ -532,6 +525,25 @@ cdifd:CDIFLabeledLinkShape a sh:NodeShape ;
             }
         """ ] .
 
+cdifd:CDIFLabeledLinkTypeShape a sh:NodeShape ;
+    sh:class schema:CreativeWork ;
+    sh:message "A dcat:Relationship used as a labeled link (a licence, terms of service, documentation, publishing principles, conditions of access, external definition or source) must also be typed schema:CreativeWork and carry a schema:url." ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+            PREFIX schema: <http://schema.org/>
+            PREFIX spdx: <http://spdx.org/rdf/terms#>
+            PREFIX cdif: <https://w3id.org/cdif/>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            PREFIX dcat: <http://www.w3.org/ns/dcat#>
+            SELECT DISTINCT ?this WHERE {
+                ?s (schema:license|schema:conditionsOfAccess|schema:publishingPrinciples
+                    |schema:documentation|schema:termsOfService|spdx:license
+                    |cdif:externalDefinition|prov:wasDerivedFrom|schema:url) ?this .
+                ?this a dcat:Relationship .
+            }
+        """ ] .
+
 cdifd:CDIFLabeledLinkUrlValueShape a sh:NodeShape ;
     sh:property [ sh:datatype xsd:string ;
             sh:message "A schema:CreativeWork's schema:url should be an http(s), ftp(s), sftp, s3 or gs URL. Whether it resolves is not tested." ;
@@ -599,7 +611,7 @@ cdifd:CDIFRecordSubjectTypeShape a sh:NodeShape ;
       """ ] .
 
 cdifd:CDIFRelationShape a sh:NodeShape ;
-    sh:message "On a dcat:Relationship, dcterms:relation names the related resource and dcat:hadRole (a skos:Concept) classifies the relation. A Relationship that also declares schema:CreativeWork is a labeled link as well, and CDIFLabeledLinkShape asks for its schema:url." ;
+    sh:message "On a dcat:Relationship, dcterms:relation names the related resource and dcat:hadRole (a skos:Concept) classifies the relation. Used as a CDIF labeled link, a Relationship must also declare schema:CreativeWork, and CDIFLabeledLinkShape asks for its schema:url." ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "dcterms:relation must be an @id reference to the related resource (recommended) or a URI-shaped string. DCMI recommends the URI form and permits the string form." ;
@@ -1152,7 +1164,7 @@ cdifd:cdifKeyShape a sh:NodeShape ;
 
 cdifd:cdifNoNestedCategoryStatisticsShape a sh:NodeShape ;
     sh:property [ sh:maxCount 0 ;
-            sh:message "cdif:hasCategoryStatistics is no longer a property of cdi:Statistics. Put each cdi:CategoryStatistics in the cdif:hasStatistics array of the cdi:StatisticsCollection, beside the Statistics." ;
+            sh:message "cdif:hasCategoryStatistics is not a property of cdi:Statistics. Put each cdi:CategoryStatistics in the cdif:hasStatistics array of the cdi:StatisticsCollection, beside the Statistics." ;
             sh:path <https://w3id.org/cdif/hasCategoryStatistics> ;
             sh:severity sh:Violation ] ;
     sh:targetSubjectsOf <https://w3id.org/cdif/hasCategoryStatistics> .
@@ -1238,7 +1250,7 @@ cdifd:cdifQualifiesTargetShape a sh:NodeShape ;
     sh:targetObjectsOf <https://w3id.org/cdif/qualifies> .
 
 cdifd:cdifRepresentedVariable_RepresentedVariableShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:RepresentedVariable should carry a schema:name: one plain string (cdif:name until 2026-12-14). CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+    sh:property [ sh:message "A cdi:RepresentedVariable should carry a schema:name: one plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
             sh:minCount 1 ;
             sh:path schema:name ;
             sh:severity sh:Warning ],
@@ -1254,7 +1266,7 @@ cdifd:cdifRepresentedVariable_RepresentedVariableShape a sh:NodeShape ;
     sh:targetClass cdi:RepresentedVariable .
 
 cdifd:cdifRepresentedVariable_UnitTypeShape a sh:NodeShape ;
-    sh:property [ sh:message "A cdi:UnitType should carry a schema:name: one plain string (cdif:name until 2026-12-14). CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+    sh:property [ sh:message "A cdi:UnitType should carry a schema:name: one plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
             sh:minCount 1 ;
             sh:path schema:name ;
             sh:severity sh:Warning ],

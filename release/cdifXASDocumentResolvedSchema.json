@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "title": "CDIF XAS document profile",
-  "description": "CDIF document-level profile for X-ray Absorption Spectroscopy datasets. Composes the four base CDIF 1.1 profiles (core, discovery, data description, data structure) with the two XAS extensions (xasCore mandatory, xasOptional recommended) so a conforming document is discoverable, describes its measured variables, describes its physical/tabular structure, and carries the XAS-specific metadata that lets a domain client interpret the spectrum.",
+  "description": "CDIF document-level profile for X-ray Absorption Spectroscopy datasets. Composes the four base CDIF profiles (core, discovery, data description, data structure) with the two XAS extensions (xasCore mandatory, xasOptional recommended) so a conforming document is discoverable, describes its measured variables, describes its physical/tabular structure, and carries the XAS-specific metadata that lets a domain client interpret the spectrum.",
   "properties": {
     "@context": {
       "type": "object",
@@ -10,7 +10,7 @@
       "properties": {
         "schema": {
           "const": "http://schema.org/",
-          "description": "Must be http://schema.org/ (http, not https). https://schema.org/ is a different IRI: under it schema:Dataset expands to a term no CDIF shape targets, and this const rejects it. Many generators emit an https schema.org context, so check it first when a record fails here (review G11)."
+          "description": "Must be http://schema.org/ (http, not https). https://schema.org/ is a different IRI: under it schema:Dataset expands to a term no CDIF shape targets, and this const rejects it. Many generators emit an https schema.org context, so check it first when a record fails here."
         },
         "dcterms": {
           "const": "http://purl.org/dc/terms/"
@@ -204,6 +204,7 @@
     "schema:url": {
       "type": "string",
       "format": "uri",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
       "description": "Web Location of a page describing the dataset (landing page), typically providing links or instructions to get the actual resource content; analogous to dcat:accessURL. If a direct link is available to get the data, put in distribution/contentUrl"
     },
     "schema:distribution": {
@@ -239,7 +240,8 @@
                   },
                   "schema:contentUrl": {
                     "type": "string",
-                    "format": "uri"
+                    "format": "uri",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                   },
                   "schema:encodingFormat": {
                     "type": "array",
@@ -261,7 +263,7 @@
                   },
                   "schema:width": {
                     "type": "object",
-                    "description": "Pixel width of this distribution when it is a single raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize above is a plain string for historical reasons; that inconsistency is left alone rather than widened.)",
+                    "description": "Pixel width of this distribution when it is a single raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
                     "properties": {
                       "@type": {
                         "type": "array",
@@ -283,12 +285,13 @@
                       }
                     },
                     "required": [
+                      "@type",
                       "schema:value"
                     ]
                   },
                   "schema:height": {
                     "type": "object",
-                    "description": "Pixel height of this distribution when it is a single raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize above is a plain string for historical reasons; that inconsistency is left alone rather than widened.)",
+                    "description": "Pixel height of this distribution when it is a single raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
                     "properties": {
                       "@type": {
                         "type": "array",
@@ -310,6 +313,7 @@
                       }
                     },
                     "required": [
+                      "@type",
                       "schema:value"
                     ]
                   },
@@ -421,7 +425,7 @@
                     "items": {
                       "$ref": "#/$defs/cdifConceptOrTermOrString"
                     },
-                    "description": "specify the kind of service. An array since 2026-12-14; each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
+                    "description": "specify the kind of service. An array; each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
                   },
                   "schema:termsOfService": {
                     "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
@@ -551,6 +555,7 @@
                             }
                           },
                           "required": [
+                            "@type",
                             "schema:urlTemplate"
                           ]
                         },
@@ -592,7 +597,10 @@
                                 "$ref": "#/$defs/ObjectReference"
                               }
                             }
-                          }
+                          },
+                          "required": [
+                            "@type"
+                          ]
                         },
                         "schema:object": {
                           "type": "object",
@@ -611,7 +619,10 @@
                             "schema:description": {
                               "type": "string"
                             }
-                          }
+                          },
+                          "required": [
+                            "@type"
+                          ]
                         },
                         "schema:query-input": {
                           "type": "array",
@@ -650,6 +661,7 @@
                               }
                             },
                             "required": [
+                              "@type",
                               "schema:valueName",
                               "schema:description"
                             ]
@@ -690,7 +702,7 @@
                   "properties": {
                     "cdif:hasPhysicalMapping": {
                       "type": "array",
-                      "description": "Per-field physical mappings linking the variables measured by this DataDownload distribution to their physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping; an item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization (cdifTextMapping for tabular text, cdifLocatorMapping for structured data). Dispatch is on @type, not anyOf: with anyOf, a TextMapping matched the open base branch and its own properties were never checked (review K2, 2026-12-01).",
+                      "description": "Per-field physical mappings linking the variables measured by this DataDownload distribution to their physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping; an item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization (cdifTextMapping for tabular text, cdifLocatorMapping for structured data). Dispatch is on @type.",
                       "items": {
                         "allOf": [
                           {
@@ -754,7 +766,7 @@
                                           }
                                         ]
                                       },
-                                      "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
+                                      "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
                                     }
                                   }
                                 }
@@ -875,7 +887,7 @@
                       "items": {
                         "type": "string"
                       },
-                      "description": "Allowed line terminators, in order. No default -- the [CRLF, LF] this description named until 2026-12-01 came from CSVW and DDI-CDI defines none (review G6)."
+                      "description": "Allowed line terminators, in order. No default -- DDI-CDI defines none."
                     },
                     "cdif:nullSequence": {
                       "type": "string",
@@ -895,7 +907,7 @@
                     },
                     "cdif:skipInitialSpace": {
                       "type": "boolean",
-                      "description": "Whether whitespace at the start of a value is ignored. No default -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true); the default of true this carried until 2026-12-01 picked one silently (review G6)."
+                      "description": "Whether whitespace at the start of a value is ignored. No default -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true)."
                     },
                     "cdif:skipRows": {
                       "type": "integer",
@@ -908,7 +920,7 @@
                         "Ltr",
                         "Rtl"
                       ],
-                      "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default; the Auto this carried until 2026-12-01 is not defined by DDI-CDI (review G6)."
+                      "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default."
                     },
                     "cdif:textDirection": {
                       "type": "string",
@@ -1074,7 +1086,7 @@
                                                     }
                                                   ]
                                                 },
-                                                "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
+                                                "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
                                               }
                                             }
                                           }
@@ -1171,7 +1183,8 @@
               },
               "schema:contentUrl": {
                 "type": "string",
-                "format": "uri"
+                "format": "uri",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
               },
               "schema:encodingFormat": {
                 "type": "array",
@@ -1193,7 +1206,7 @@
               },
               "schema:width": {
                 "type": "object",
-                "description": "Pixel width of this distribution when it is a single raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize above is a plain string for historical reasons; that inconsistency is left alone rather than widened.)",
+                "description": "Pixel width of this distribution when it is a single raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
                 "properties": {
                   "@type": {
                     "type": "array",
@@ -1215,12 +1228,13 @@
                   }
                 },
                 "required": [
+                  "@type",
                   "schema:value"
                 ]
               },
               "schema:height": {
                 "type": "object",
-                "description": "Pixel height of this distribution when it is a single raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize above is a plain string for historical reasons; that inconsistency is left alone rather than widened.)",
+                "description": "Pixel height of this distribution when it is a single raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
                 "properties": {
                   "@type": {
                     "type": "array",
@@ -1242,6 +1256,7 @@
                   }
                 },
                 "required": [
+                  "@type",
                   "schema:value"
                 ]
               },
@@ -1362,7 +1377,7 @@
           },
           "dcterms:conformsTo": {
             "type": "array",
-            "description": "The distribution must declare the format specification its bytes follow. XDI and NeXus are the two serializations of XAS data in scope, so either satisfies this. The '@type' constraint above is already format-neutral (tabular text or structured binary); requiring the XDI specification here contradicted it and made a conforming NeXus/HDF5 distribution impossible to describe.",
+            "description": "The distribution must declare the format specification its bytes follow. XDI and NeXus are the two serializations of XAS data in scope, so either satisfies this. The '@type' constraint above is already format-neutral (tabular text or structured binary).",
             "contains": {
               "type": "object",
               "additionalProperties": false,
@@ -1400,9 +1415,9 @@
     },
     "schema:relatedLink": {
       "type": "array",
-      "description": "Links to related resources. schema:linkRelationship says how the target relates to this resource. Defined by schemaorgProperties/linkRole since 2026-09-23; it was inline here, which is why schemaorgProperties/instrument could not reuse it and defined the same property as a labeled link instead.",
+      "description": "Links to related resources. schema:linkRelationship says how the target relates to this resource. Defined by schemaorgProperties/linkRole.",
       "items": {
-        "description": "A typed link, implemented as a schema.org LinkRole: schema:linkRelationship names how the target relates to the subject, and schema:target carries the EntryPoint actually being linked to.\nThis is the right shape when the relationship itself is the point -- \"this is the canonical version of\", \"this is the download endpoint for\". Where the value is simply a work at a URL, such as a license or a terms-of-service document, use schemaorgProperties/labeledLink instead: a licence is a work, not a role, and wrapping it in a Role forces every consumer through an indirection to reach the thing itself.\nDefined here as a block rather than inline in a profile (where it lived until 2026-09-23) so that more than one consumer can reuse it. While it was inline in cdifCore, schemaorgProperties/instrument could not reach it and defined schema:relatedLink as a labeled link instead -- the same property carrying two different shapes depending on which node held it.",
+        "description": "A typed link, implemented as a schema.org LinkRole: schema:linkRelationship names how the target relates to the subject, and schema:target carries the EntryPoint actually being linked to.\nThis is the right shape when the relationship itself is the point -- \"this is the canonical version of\", \"this is the download endpoint for\". Where the value is simply a work at a URL, such as a license or a terms-of-service document, use schemaorgProperties/labeledLink instead: a licence is a work, not a role, and wrapping it in a Role forces every consumer through an indirection to reach the thing itself.\nDefined here as a block rather than inline in a profile so that more than one consumer can reuse it.",
         "type": "object",
         "properties": {
           "@type": {
@@ -1445,14 +1460,15 @@
               },
               "schema:url": {
                 "type": "string",
-                "format": "uri"
+                "format": "uri",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
               },
               "schema:encodingFormat": {
                 "type": "array",
                 "items": {
                   "type": "string"
                 },
-                "description": "registered MIME types are expected; an array of strings since 2026-12-14"
+                "description": "registered MIME types are expected; an array of strings"
               }
             },
             "required": [
@@ -1634,7 +1650,7 @@
             "minItems": 1
           },
           "schema:identifier": {
-            "description": "identifier for a particular grant: a PropertyValue, or a plain string (a URI or a grant number), as on Dataset, Person and Organization (review IG-1.1-grantIdentifier).",
+            "description": "identifier for a particular grant: a PropertyValue, or a plain string (a URI or a grant number), as on Dataset, Person and Organization.",
             "anyOf": [
               {
                 "$ref": "#/$defs/Identifier"
@@ -1667,6 +1683,9 @@
             ]
           }
         },
+        "required": [
+          "@type"
+        ],
         "anyOf": [
           {
             "required": [
@@ -2468,7 +2487,7 @@
                                     "type": "string"
                                   },
                                   "minItems": 1,
-                                  "description": "Must include schema:Product. schema:Thing is allowed but no longer required -- Product is a subclass of Thing, so it adds nothing. May include additional types.",
+                                  "description": "Must include schema:Product. schema:Thing is allowed but not required -- Product is a subclass of Thing, so it adds nothing. May include additional types.",
                                   "contains": {
                                     "const": "schema:Product"
                                   }
@@ -2483,7 +2502,7 @@
                                 },
                                 "schema:name": {
                                   "type": "string",
-                                  "minLength": 3,
+                                  "minLength": 1,
                                   "description": "Human-readable name for this instrument."
                                 },
                                 "schema:description": {
@@ -2514,6 +2533,7 @@
                                 "schema:url": {
                                   "type": "string",
                                   "format": "uri",
+                                  "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                                   "description": "Landing page URL for this instrument."
                                 },
                                 "schema:manufacturer": {
@@ -2556,7 +2576,7 @@
                                   ]
                                 },
                                 "schema:category": {
-                                  "description": "Instrument type classification(s) from a controlled vocabulary, each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (DefinedTerm only until 2026-12-14).",
+                                  "description": "Instrument type classification(s) from a controlled vocabulary, each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.",
                                   "type": "array",
                                   "items": {
                                     "$ref": "#/$defs/cdifConceptOrTermOrString"
@@ -2612,9 +2632,9 @@
                                 },
                                 "schema:relatedLink": {
                                   "type": "array",
-                                  "description": "Links to related resources (manuals, datasheets, calibration records, related instruments), each naming how the target relates to the instrument. Uses the same linkRole block as cdifCore; before 2026-09-23 this property was a labeled link here and a LinkRole there.",
+                                  "description": "Links to related resources (manuals, datasheets, calibration records, related instruments), each naming how the target relates to the instrument. Uses the same linkRole block as cdifCore.",
                                   "items": {
-                                    "description": "A typed link, implemented as a schema.org LinkRole: schema:linkRelationship names how the target relates to the subject, and schema:target carries the EntryPoint actually being linked to.\nThis is the right shape when the relationship itself is the point -- \"this is the canonical version of\", \"this is the download endpoint for\". Where the value is simply a work at a URL, such as a license or a terms-of-service document, use schemaorgProperties/labeledLink instead: a licence is a work, not a role, and wrapping it in a Role forces every consumer through an indirection to reach the thing itself.\nDefined here as a block rather than inline in a profile (where it lived until 2026-09-23) so that more than one consumer can reuse it. While it was inline in cdifCore, schemaorgProperties/instrument could not reach it and defined schema:relatedLink as a labeled link instead -- the same property carrying two different shapes depending on which node held it.",
+                                    "description": "A typed link, implemented as a schema.org LinkRole: schema:linkRelationship names how the target relates to the subject, and schema:target carries the EntryPoint actually being linked to.\nThis is the right shape when the relationship itself is the point -- \"this is the canonical version of\", \"this is the download endpoint for\". Where the value is simply a work at a URL, such as a license or a terms-of-service document, use schemaorgProperties/labeledLink instead: a licence is a work, not a role, and wrapping it in a Role forces every consumer through an indirection to reach the thing itself.\nDefined here as a block rather than inline in a profile so that more than one consumer can reuse it.",
                                     "type": "object",
                                     "properties": {
                                       "@type": {
@@ -2657,14 +2677,15 @@
                                           },
                                           "schema:url": {
                                             "type": "string",
-                                            "format": "uri"
+                                            "format": "uri",
+                                            "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                                           },
                                           "schema:encodingFormat": {
                                             "type": "array",
                                             "items": {
                                               "type": "string"
                                             },
-                                            "description": "registered MIME types are expected; an array of strings since 2026-12-14"
+                                            "description": "registered MIME types are expected; an array of strings"
                                           }
                                         },
                                         "required": [
@@ -2873,7 +2894,7 @@
                   },
                   "schema:location": {
                     "title": "definitions a Facility location, type schema:Place",
-                    "description": "The facility where XAS data was acquired: a synchrotron, X-ray free electron laser, or laboratory.\nExtends the core CDIF spatialExtent (schema:Place) rather than redeclaring it. A facility is an ordinary CDIF place that happens to be classified as a facility, so it should be described by the same block as any other place; the only thing this block adds is the requirement that schema:additionalType classify it.\nRedeclaring meant this block described four of spatialExtent's properties and silently ignored the rest: schema:geo, geosparql: hasGeometry and schema:alternateName were accepted on a facility but never validated, so a facility whose coordinates were an unparseable string passed. Composing the core block instead constrains them.\ngeochemBuildingBlocks composes the same core block for its laboratory building block, so both profiles now describe this kind of place the same way. They still differ on the classification term -- that block uses a NeXus base class where this one uses xas:facility -- which is a separate question from where the place structure comes from.\nxas:facility is deliberately NOT among the concepts retired onto NeXus base classes: it covers a synchrotron, an XFEL or a laboratory facility, while NXsource is the storage ring specifically. The narrower xas:synchrotonfacility is the one that corresponds to NXsource, and the glossary records it as skos:narrower of this concept.",
+                    "description": "The facility where XAS data was acquired: a synchrotron, X-ray free electron laser, or laboratory.\nExtends the core CDIF spatialExtent (schema:Place) rather than redeclaring it. A facility is an ordinary CDIF place that happens to be classified as a facility, so it should be described by the same block as any other place; the only thing this block adds is the requirement that schema:additionalType classify it.\ngeochemBuildingBlocks composes the same core block for its laboratory building block, so both profiles describe this kind of place the same way. They still differ on the classification term -- that block uses a NeXus base class where this one uses xas:facility -- which is a separate question from where the place structure comes from.\nxas:facility is deliberately NOT mapped onto a NeXus base class: it covers a synchrotron, an XFEL or a laboratory facility, while NXsource is the storage ring specifically. The narrower xas:synchrotonfacility is the one that corresponds to NXsource, and the glossary records it as skos:narrower of this concept.",
                     "allOf": [
                       {
                         "$ref": "#/$defs/SpatialExtent"
@@ -3366,7 +3387,7 @@
     },
     "schema:subjectOf": {
       "type": "object",
-      "description": "A catalog record, the metadata about a CDIF description. It is typed schema:Dataset and marked as a catalog record by the IRI reference {\"@id\": \"dcat:CatalogRecord\"} in schema:additionalType. dcat:CatalogRecord is never an @type, on this node or any other (review G1). See https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13 for discussion on how to make assertion about the sample registration and metadata distinct from statements about the physical object",
+      "description": "A catalog record, the metadata about a CDIF description. It is typed schema:Dataset and marked as a catalog record by the IRI reference {\"@id\": \"dcat:CatalogRecord\"} in schema:additionalType. dcat:CatalogRecord is never an @type, on this node or any other. See https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13 for discussion on how to make assertion about the sample registration and metadata distinct from statements about the physical object",
       "properties": {
         "@type": {
           "type": "array",
@@ -3412,7 +3433,7 @@
         },
         "schema:description": {
           "type": "string",
-          "description": "Free-text description of the metadata record -- what it is and where it came from, not the resource it describes. Declared so the property the implementation guide documents is type-checked (review IG-1.1-crDescription)."
+          "description": "Free-text description of the metadata record -- what it is and where it came from, not the resource it describes. Declared so the property the implementation guide documents is type-checked."
         },
         "schema:about": {
           "$ref": "#/$defs/ObjectReference",
@@ -3525,6 +3546,7 @@
             "schema:url": {
               "type": "string",
               "format": "uri",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
               "description": "locator to access a landing page for the collection or catalog"
             },
             "schema:identifier": {
@@ -3538,7 +3560,10 @@
               ],
               "description": "identifier for the collection or catalog; use identifier_type to provide information on identifier scheme and context for identifier"
             }
-          }
+          },
+          "required": [
+            "@type"
+          ]
         }
       },
       "required": [
@@ -3648,7 +3673,7 @@
               },
               {
                 "type": "object",
-                "description": "At the Data Description profile level, InstanceVariables may also carry substantive and sentinel value domains directly (in profiles that introduce a RepresentedVariable - e.g., CDIFDataStructureProfile - these properties live on the RepresentedVariable instead and are disallowed here).",
+                "description": "At the Data Description profile level, InstanceVariables may also carry substantive and sentinel value domains directly (in profiles that introduce a RepresentedVariable - e.g., cdifDataStructure - these properties live on the RepresentedVariable instead and are disallowed here).",
                 "properties": {
                   "cdif:takesSentinelValuesFrom": {
                     "type": "array",
@@ -3934,12 +3959,8 @@
             "minItems": 1
           },
           "dqv:isMeasurementOf": {
-            "description": "specify the quality measure that is reported. An array since 2026-12-14; each item is a name, an ID ref, a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union)",
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "$ref": "#/$defs/cdifConceptOrTermOrString"
-            }
+            "$ref": "#/$defs/cdifConceptOrTermOrString",
+            "description": "specify the quality measure that is reported: ONE value -- a name, an ID ref, a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union). A quality measurement reports the result of ONE measure, which is what pairs it with the single dqv:value below -- two measures in one measurement would leave the result ambiguous between them."
           },
           "dqv:value": {
             "$ref": "#/$defs/cdifConceptOrTermOrString",
@@ -4008,7 +4029,7 @@
                   },
                   "cdif:hasWeight": {
                     "$ref": "#/$defs/ObjectReference",
-                    "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured (review IG-1.4-hasWeight)."
+                    "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured."
                   },
                   "cdif:appliesTo": {
                     "type": "array",
@@ -4145,7 +4166,7 @@
                             },
                             "cdif:hasWeight": {
                               "$ref": "#/$defs/ObjectReference",
-                              "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured (review IG-1.4-hasWeight)."
+                              "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured."
                             },
                             "cdif:appliesTo": {
                               "type": "array",
@@ -4519,7 +4540,7 @@
                             },
                             "schema:name": {
                               "type": "string",
-                              "description": "Human-understandable name of the group: one plain string. Was cdif:name (a string or an array) until 2026-12-14."
+                              "description": "Human-understandable name of the group: one plain string."
                             },
                             "cdif:hasDimensionComponent": {
                               "type": "array",
@@ -4550,7 +4571,7 @@
                     "minItems": 1
                   },
                   "cdif:hasPrimaryKey": {
-                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node.",
                     "anyOf": [
                       {
                         "$ref": "#/$defs/CdifKey"
@@ -4606,7 +4627,7 @@
                   },
                   "cdif:hasDataStructureComponent": {
                     "type": "array",
-                    "description": "A LongDataStructure is expected to include exactly one IdentifierComponent, exactly one VariableDescriptorComponent and exactly one VariableValueComponent, plus zero or more AttributeComponents. That count is advisory (a SHACL Warning, review C17, R-DS-07), not a schema requirement. Measure and Dimension components are not allowed. Any component may be given inline or as an @id reference.",
+                    "description": "A LongDataStructure is expected to include exactly one IdentifierComponent, exactly one VariableDescriptorComponent and exactly one VariableValueComponent, plus zero or more AttributeComponents. That count is advisory (a SHACL Warning), not a schema requirement. Measure and Dimension components are not allowed. Any component may be given inline or as an @id reference.",
                     "items": {
                       "anyOf": [
                         {
@@ -4629,7 +4650,7 @@
                     "minItems": 1
                   },
                   "cdif:hasPrimaryKey": {
-                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node.",
                     "anyOf": [
                       {
                         "$ref": "#/$defs/CdifKey"
@@ -4704,7 +4725,7 @@
                     "minItems": 1
                   },
                   "cdif:hasPrimaryKey": {
-                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node.",
                     "anyOf": [
                       {
                         "$ref": "#/$defs/CdifKey"
@@ -4932,6 +4953,7 @@
     },
     {
       "required": [
+        "@type",
         "prov:wasGeneratedBy",
         "schema:measurementTechnique"
       ]
@@ -5006,7 +5028,7 @@
           ]
         },
         "schema:inDefinedTermSet": {
-          "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+          "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
           "anyOf": [
             {
               "type": "string"
@@ -5060,7 +5082,7 @@
       ]
     },
     "Identifier": {
-      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
       "type": "object",
       "properties": {
         "@type": {
@@ -5091,6 +5113,7 @@
         "schema:url": {
           "type": "string",
           "format": "uri",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
           "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
         }
       },
@@ -5117,11 +5140,11 @@
       ]
     },
     "Reference": {
-      "description": "Schema for a labeled link, a profile of schema.org/CreativeWork: a resolvable URL with an optional name and description. Optionally carries the DCAT relation surface (dcat:hadRole, dcterms:relation) for a link that expresses a typed relationship rather than a plain reference.\nThose two properties were a separate block, cdifDataType/cdifReference, which was an allOf of this schema plus exactly those two optional properties and nothing else -- its dcat:Relationship co-type mandate had already been removed because it made every labeled link unsatisfiable and broke every schema:license example that followed schema.org's own advice. Since both are optional, folding them in here changes no document's validity while removing a block and five levels of $defs/Reference indirection. cdifReference was retired 2026-09-23.",
+      "description": "Schema for a labeled link, a profile of schema.org/CreativeWork: a resolvable URL (schema:url, required) with an optional name and description. @type must contain schema:CreativeWork, and that is the only type required; other types may be declared beside it. Optionally carries the DCAT relation surface (dcat:hadRole, dcterms:relation) for a link that also expresses a typed relationship; such a link may add dcat:Relationship to @type, but a node typed dcat:Relationship alone is not a labeled link and does not validate.",
       "type": "object",
       "properties": {
         "@type": {
-          "description": "Either construct, or both. A labeled link is a schema:CreativeWork at a URL; a dcat:Relationship is DCAT's association class for a typed relation to another resource. A node may declare both -- CDIF's own relation examples do -- but NEITHER IS REQUIRED TO ACCOMPANY THE OTHER.\nThat is the whole point of the anyOf. Until 2026-09-08 this block's Relation half required contains: dcat:Relationship while the labeled-link half required contains: schema:CreativeWork, and under allOf both applied to every instance, so an ordinary labeled link was unsatisfiable. Of profile-core's licenses the 29 plain strings and 1 @id-reference passed while the 10 that followed schema.org's own recommendation -- \"use schema:CreativeWork to provide a label (name) for the license\" -- failed. 412782113 fixed that by deleting the dcat:Relationship mandate outright, which left the JSON Schema with no notion of dcat:Relationship at all while rules.shacl went on targeting it as a class. A pure DCAT relation then met a SHACL requirement with no schema counterpart. This anyOf restores the type to the schema WITHOUT restoring the conjunction.",
+          "description": "Must contain schema:CreativeWork: a labeled link is a work at a URL. Other types may be listed beside it. A link that also expresses a DCAT relation may add dcat:Relationship, with dcat:hadRole and dcterms:relation; a node typed dcat:Relationship alone is not a labeled link.",
           "default": [
             "schema:CreativeWork"
           ],
@@ -5130,18 +5153,9 @@
             "type": "string"
           },
           "minItems": 1,
-          "anyOf": [
-            {
-              "contains": {
-                "const": "schema:CreativeWork"
-              }
-            },
-            {
-              "contains": {
-                "const": "dcat:Relationship"
-              }
-            }
-          ]
+          "contains": {
+            "const": "schema:CreativeWork"
+          }
         },
         "schema:name": {
           "type": "string"
@@ -5151,10 +5165,11 @@
         },
         "schema:url": {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
         },
         "dcat:hadRole": {
-          "description": "Role of the related resource. Present only on a link that expresses a relationship; a plain labeled link such as a license omits it.\nDCAT's declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and dcat:Role rdfs:subClassOf skos:Concept), so the DCAT-native form is a node typed dcat:Role. That form was NOT accepted here before 2026-10-01: this property was cdifConceptOrTermOrString alone, which matches a bare string, a sealed @id reference, a schema:DefinedTerm or a skos:Concept -- none of which a dcat:Role-typed node satisfies, because JSON Schema does no subclass reasoning.\ndcat:Role is added as a branch rather than replacing the others, so the DCAT-native form becomes valid without invalidating anything already written. Note this leaves CDIF LOOSER than DCAT, deliberately: DCAT's range is dcat:Role alone, and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id reference and a string. That is the same both-forms stance taken on dcterms:relation, and it is a choice rather than an oversight -- do not read the extra branches as something not yet tightened.",
+          "description": "Role of the related resource. Present only on a link that expresses a relationship; a plain labeled link such as a license omits it.\nDCAT's declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and dcat:Role rdfs:subClassOf skos:Concept), so the DCAT-native form is a node typed dcat:Role. It is a branch of its own beside cdifConceptOrTermOrString, which matches a bare string, a sealed @id reference, a schema:DefinedTerm or a skos:Concept -- none of which a dcat:Role-typed node satisfies, because JSON Schema does no subclass reasoning.\nNote this leaves CDIF LOOSER than DCAT, deliberately: DCAT's range is dcat:Role alone, and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id reference and a string. That is the same both-forms stance taken on dcterms:relation, and it is a choice rather than an oversight -- do not read the extra branches as something not yet tightened.",
           "anyOf": [
             {
               "description": "A dcat:Role -- DCAT's declared range for dcat:hadRole. Defined inline rather than as its own building block because nothing else in the register needs it yet; dcat:hadRole's domain is owl:unionOf [prov:Attribution, dcat:Relationship], so promote it to a block if a qualified attribution ever needs the same shape.\ndcat:Role rdfs:subClassOf skos:Concept, so the skos:prefLabel / skos:inScheme furniture of a concept is permitted alongside; it is not required here because DCAT states no cardinality constraints on the class -- dcat.ttl declares no rdfs:subClassOf and no owl:Restriction on dcat:Relationship, and the \"mandatory\" wording in the DCAT-3 document is prose in the spec tables rather than an axiom in the vocabulary.",
@@ -5185,41 +5200,22 @@
           ]
         },
         "dcterms:relation": {
-          "description": "The related resource -- the DCAT canonical pointer to what is being related to, which is distinct from schema:url, the presentation URL of the link itself.\nAn @id reference is the RECOMMENDED form and a string is permitted, which is DCMI's own position: \"Recommended practice is to identify the related resource by means of a URI. If this is not possible or feasible, a string conforming to a formal identification system may be provided.\" DCMI declares no rdfs:range for this property, and of the 13 DCMI properties carrying an \"intended to be used with non-literal values\" restriction, this is deliberately not one. dcat.ttl does not re-declare or constrain it at all -- the only triple mentioning it in the whole DCAT vocabulary is `dcat:distribution rdfs:subPropertyOf dcterms:relation`.\nSo objectReference-only would be stricter than both DCAT and DCMI and would reject a form the specification sanctions. The anyOf matches how schema:additionalType is handled here: both forms valid, the object form used in examples and required only where a `contains` pins a specific value.\nIt was string-only until 2026-10-01, which rejected the @id form outright. Reported from outside by a PSDI validator taking a things-not-strings approach (profile-core#16): their DCAT catalogue mirrors the DCAT-3 spec examples and wrote {\"@id\": ...}, which failed both layers -- while CDIF's own documented URI serialization policy (agents.md) says URI values SHOULD be {\"@id\": ...}. The register required the one form its own policy argues against.",
+          "description": "The related resource -- the DCAT canonical pointer to what is being related to, which is distinct from schema:url, the presentation URL of the link itself.\nAn @id reference is the RECOMMENDED form and a string is permitted, which is DCMI's own position: \"Recommended practice is to identify the related resource by means of a URI. If this is not possible or feasible, a string conforming to a formal identification system may be provided.\" DCMI declares no rdfs:range for this property, and of the 13 DCMI properties carrying an \"intended to be used with non-literal values\" restriction, this is deliberately not one. dcat.ttl does not re-declare or constrain it at all -- the only triple mentioning it in the whole DCAT vocabulary is `dcat:distribution rdfs:subPropertyOf dcterms:relation`.\nSo objectReference-only would be stricter than both DCAT and DCMI and would reject a form the specification sanctions. The anyOf matches how schema:additionalType is handled here: both forms valid, the object form used in examples and required only where a `contains` pins a specific value.",
           "anyOf": [
             {
               "$ref": "#/$defs/ObjectReference"
             },
             {
               "type": "string",
-              "format": "uri"
+              "format": "uri",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
             }
           ]
         }
       },
       "required": [
-        "@type"
-      ],
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "@type"
-            ],
-            "properties": {
-              "@type": {
-                "contains": {
-                  "const": "schema:CreativeWork"
-                }
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "schema:url"
-            ]
-          }
-        }
+        "@type",
+        "schema:url"
       ]
     },
     "Person": {
@@ -5259,19 +5255,29 @@
           ]
         },
         "schema:alternateName": {
-          "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "description": "other labels by which the person might be known, as an array of strings.",
           "type": "array",
           "items": {
             "type": "string"
           }
         },
         "schema:affiliation": {
-          "$ref": "#/$defs/Organization",
-          "description": "if affiliation is present, value must be a schema:Organization."
+          "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Organization"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Organization"
+              }
+            }
+          ]
         },
         "schema:contactPoint": {
           "type": "object",
-          "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so requiring email made such records invalid.",
+          "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so email is not required.",
           "properties": {
             "@type": {
               "default": [
@@ -5292,7 +5298,8 @@
             },
             "schema:url": {
               "type": "string",
-              "format": "uri"
+              "format": "uri",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
             }
           },
           "required": [
@@ -5355,24 +5362,13 @@
           "type": "string"
         },
         "@type": {
+          "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
           "default": [
             "schema:Organization"
           ],
           "type": "array",
           "items": {
-            "type": "string",
-            "enum": [
-              "schema:Organization",
-              "schema:FundingAgency",
-              "schema:Consortium",
-              "schema:Corporation",
-              "schema:EducationalOrganization",
-              "schema:FundingScheme",
-              "schema:GovernmentOrganization",
-              "schema:NGO",
-              "schema:Project",
-              "schema:ResearchOrganization"
-            ]
+            "type": "string"
           },
           "contains": {
             "const": "schema:Organization"
@@ -5390,7 +5386,7 @@
           "description": "string label for organization that is meaningful for human users"
         },
         "schema:alternateName": {
-          "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "description": "other labels by which the organization might be known, as an array of strings.",
           "type": "array",
           "items": {
             "type": "string"
@@ -5505,7 +5501,7 @@
       "type": "object",
       "properties": {
         "@type": {
-          "description": "Must include schema:PropertyValue - a measured VALUE - or schema:PropertyValueSpecification - a SPECIFICATION of one, stating the permitted range, default or unit rather than an observed result. Protocol and method descriptions declare the latter, and pinning the array to PropertyValue alone left them no valid spelling. Additional type URIs may be included.",
+          "description": "Must include schema:PropertyValue - a measured VALUE - or schema:PropertyValueSpecification - a SPECIFICATION of one, stating the permitted range, default or unit rather than an observed result. Protocol and method descriptions declare the latter. Additional type URIs may be included.",
           "type": "array",
           "items": {
             "type": "string"
@@ -5541,21 +5537,21 @@
         },
         "schema:measurementTechnique": {
           "$ref": "#/$defs/cdifConceptOrTermOrString",
-          "description": "Text description or URI specifying how values for the variable were obtained. A string, an object reference, a schema:DefinedTerm or an inline skos:Concept, the shared cdifConceptOrTermOrString union used for the dataset-level property; until 2026-12-01 this hand-written anyOf omitted skos:Concept (review K6)."
+          "description": "Text description or URI specifying how values for the variable were obtained. A string, an object reference, a schema:DefinedTerm or an inline skos:Concept, the shared cdifConceptOrTermOrString union used for the dataset-level property."
         },
         "schema:propertyID": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/cdifConceptOrTermOrString"
           },
-          "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)."
+          "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union)."
         },
         "schema:unitText": {
           "type": "string",
-          "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3)."
+          "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead."
         },
         "schema:unitCode": {
-          "description": "URI or code identifying the unit of measure, as a string or a schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here (decided 2026-12-14); put a unit IRI in the string.",
+          "description": "URI or code identifying the unit of measure, as a string or a schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here; put a unit IRI in the string.",
           "anyOf": [
             {
               "type": "string"
@@ -5578,6 +5574,7 @@
             {
               "type": "string",
               "format": "uri",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
               "description": "link to a web page useful for interpreting the variable"
             },
             {
@@ -5617,7 +5614,7 @@
         },
         "schema:name": {
           "$ref": "#/$defs/cdifConceptOrTermOrString",
-          "description": "A place name for the location. A place is a thing in the world, so the name may be a string or a vocabulary value, such as a gazetteer entry (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union since 2026-12-14). Other names go in schema:alternateName, other identifiers in schema:sameAs."
+          "description": "A place name for the location. A place is a thing in the world, so the name may be a string or a vocabulary value, such as a gazetteer entry (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union). Other names go in schema:alternateName, other identifiers in schema:sameAs."
         },
         "schema:identifier": {
           "description": "Formal identifier for this place (e.g. ROR identifier for a facility).",
@@ -5834,7 +5831,7 @@
     },
     "CdifKey": {
       "title": "CDIF Key",
-      "description": "Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an ordered set of cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely identify a data instance. Each variable's position in the key is recorded with an explicit cdi:ComponentPosition wrapper carrying cdif:indexes (the variable) and cdif:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure in ddicdiDataStructure.",
+      "description": "Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an ordered set of cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely identify a data instance. Each variable's position in the key is recorded with an explicit cdi:ComponentPosition wrapper carrying cdif:indexes (the variable) and cdif:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure.",
       "type": "object",
       "properties": {
         "@type": {
@@ -5880,7 +5877,7 @@
                 "type": "integer",
                 "minimum": 1,
                 "default": 1,
-                "description": "1-based position of this variable in the ordered key. Pinned to a minimum of 1 because a key that might be 0- or 1-based has ambiguous ordering, which defeats the purpose of recording a position at all -- and because both structure-level key definitions already rejected 0, so the latitude this description used to advertise was never honoured anywhere."
+                "description": "1-based position of this variable in the ordered key. Pinned to a minimum of 1 because a key that might be 0- or 1-based has ambiguous ordering, which defeats the purpose of recording a position at all."
               }
             },
             "required": [
@@ -5925,10 +5922,10 @@
             "Descriptor",
             "ReferenceVariable"
           ],
-          "description": "Specifies the role this variable plays in a data structure. UnitIdentifier names the unit a row describes; Measure holds observed/derived values; Attribute qualifies an observation; Dimension addresses a cell in a multi-dimensional cube; Descriptor names the variable that a Reference column records values for (long format); ReferenceVariable holds those recorded values. Within a data structure, the type of the component that references this variable governs (UnitIdentifier = cdi:IdentifierComponent, Measure = cdi:MeasureComponent, Attribute = cdi:AttributeComponent, Dimension = cdi:DimensionComponent, Descriptor = cdi:VariableDescriptorComponent, ReferenceVariable = cdi:VariableValueComponent), and cdif:role should agree with it. It is kept because it is the only role carrier in a Data Description record that has no structure (review F5)."
+          "description": "Specifies the role this variable plays in a data structure. UnitIdentifier names the unit a row describes; Measure holds observed/derived values; Attribute qualifies an observation; Dimension addresses a cell in a multi-dimensional cube; Descriptor names the variable that a Reference column records values for (long format); ReferenceVariable holds those recorded values. Within a data structure, the type of the component that references this variable governs (UnitIdentifier = cdi:IdentifierComponent, Measure = cdi:MeasureComponent, Attribute = cdi:AttributeComponent, Dimension = cdi:DimensionComponent, Descriptor = cdi:VariableDescriptorComponent, ReferenceVariable = cdi:VariableValueComponent), and cdif:role should agree with it. It is the only role carrier in a Data Description record that has no structure."
         },
         "cdif:simpleUnitOfMeasure": {
-          "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable (the usual schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode, and this property may also appear, since the model is open-world; a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property (review F3).",
+          "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable (the usual schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode, and this property may also appear, since the model is open-world; a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property.",
           "type": "string"
         },
         "cdif:displayLabel": {
@@ -5944,14 +5941,14 @@
             ]
           },
           "minItems": 1,
-          "description": "Human-readable display label(s) for the variable, for when the one plain-string schema:name is not enough: each a plain string or a language-tagged value ({\"@value\", \"@language\"}). The same property as a RepresentedVariable's cdif:displayLabel. Declared here since 2026-12-14; until then examples carried it and nothing validated it. A variable's name is schema:name, not cdif:name."
+          "description": "Human-readable display label(s) for the variable, for when the one plain-string schema:name is not enough: each a plain string or a language-tagged value ({\"@value\", \"@language\"}). The same property as a RepresentedVariable's cdif:displayLabel. A variable's name is schema:name."
         },
         "cdif:usesConcept": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/cdifConceptOrTermOrString"
           },
-          "description": "The concept(s) this variable measures or represents -- a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states; no RDF subproperty axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable's and a UnitType's cdif:usesConcept; this was cdif:uses until 2026-12-01 (review F4)."
+          "description": "The concept(s) this variable measures or represents -- a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states; no RDF subproperty axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable's and a UnitType's cdif:usesConcept."
         },
         "cdif:isDefinedByRepresentedVariable": {
           "$ref": "#/$defs/ObjectReference",
@@ -6043,7 +6040,7 @@
                           },
                           "cdif:hasWeight": {
                             "$ref": "#/$defs/ObjectReference",
-                            "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured (review IG-1.4-hasWeight)."
+                            "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured."
                           },
                           "cdif:appliesTo": {
                             "type": "array",
@@ -6147,11 +6144,11 @@
         },
         "cdif:describedUnitOfMeasure": {
           "$ref": "#/$defs/cdifConceptOrTermOrString",
-          "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): one value, a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it."
+          "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): one value, a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it."
         },
         "cdif:qualifies": {
           "$ref": "#/$defs/ObjectReference",
-          "description": "Reference to the instance variable, defined for this dataset, that this attribute variable qualifies. For Data Description records with no data structure; within a structure, the cdi:AttributeComponent's cdif:qualifies governs, and this should agree with it (review G5)."
+          "description": "Reference to the instance variable, defined for this dataset, that this attribute variable qualifies. For Data Description records with no data structure; within a structure, the cdi:AttributeComponent's cdif:qualifies governs, and this should agree with it."
         }
       },
       "allOf": [
@@ -6269,6 +6266,9 @@
           "description": "Reference to a variable defined in schema:variableMeasured."
         }
       },
+      "required": [
+        "@type"
+      ],
       "allOf": [
         {
           "if": {
@@ -6367,6 +6367,7 @@
         }
       },
       "required": [
+        "@type",
         "schema:name",
         "schema:value"
       ]
@@ -6488,7 +6489,8 @@
                                   },
                                   "contains": {
                                     "const": "schema:PropertyValue"
-                                  }
+                                  },
+                                  "minItems": 1
                                 },
                                 "schema:propertyID": {
                                   "anyOf": [
@@ -6505,9 +6507,13 @@
                                 },
                                 "schema:url": {
                                   "type": "string",
-                                  "format": "uri"
+                                  "format": "uri",
+                                  "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                                 }
-                              }
+                              },
+                              "required": [
+                                "@type"
+                              ]
                             }
                           ]
                         },
@@ -6519,11 +6525,12 @@
                         "schema:url": {
                           "type": "string",
                           "format": "uri",
+                          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                           "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
                           "default": "http://www.opengis.net/def/nil/OGC/0/missing"
                         },
                         "schema:creator": {
-                          "description": "Author or originator of the vocabulary. An array of agents, also for one agent; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF). The same two forms as cdifCore, so the module composes with it; a single agent object was accepted until 2026-12-14.",
+                          "description": "Author or originator of the vocabulary. An array of agents, also for one agent; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF). The same two forms as cdifCore, so the module composes with it.",
                           "anyOf": [
                             {
                               "type": "array",
@@ -6761,7 +6768,7 @@
             ]
           },
           "minItems": 1,
-          "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14)."
+          "description": "Human-readable display label(s) for the domain (an array). Repeat for labels with different content, for example, labels with differing length limitations. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"})."
         },
         "cdif:recommendedDataType": {
           "type": "array",
@@ -7020,7 +7027,8 @@
                                   },
                                   "contains": {
                                     "const": "schema:PropertyValue"
-                                  }
+                                  },
+                                  "minItems": 1
                                 },
                                 "schema:propertyID": {
                                   "anyOf": [
@@ -7037,9 +7045,13 @@
                                 },
                                 "schema:url": {
                                   "type": "string",
-                                  "format": "uri"
+                                  "format": "uri",
+                                  "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                                 }
-                              }
+                              },
+                              "required": [
+                                "@type"
+                              ]
                             }
                           ]
                         },
@@ -7051,11 +7063,12 @@
                         "schema:url": {
                           "type": "string",
                           "format": "uri",
+                          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                           "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
                           "default": "http://www.opengis.net/def/nil/OGC/0/missing"
                         },
                         "schema:creator": {
-                          "description": "Author or originator of the vocabulary. An array of agents, also for one agent; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF). The same two forms as cdifCore, so the module composes with it; a single agent object was accepted until 2026-12-14.",
+                          "description": "Author or originator of the vocabulary. An array of agents, also for one agent; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF). The same two forms as cdifCore, so the module composes with it.",
                           "anyOf": [
                             {
                               "type": "array",
@@ -7293,7 +7306,7 @@
             ]
           },
           "minItems": 1,
-          "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14)."
+          "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType). Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"})."
         },
         "cdif:recommendedDataType": {
           "type": "array",
@@ -7543,7 +7556,7 @@
                       },
                       "schema:name": {
                         "type": "string",
-                        "description": "Human-understandable name of the group: one plain string. Was cdif:name (a string or an array) until 2026-12-14."
+                        "description": "Human-understandable name of the group: one plain string."
                       },
                       "cdif:hasDimensionComponent": {
                         "type": "array",
@@ -7574,7 +7587,7 @@
               "minItems": 1
             },
             "cdif:hasPrimaryKey": {
-              "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+              "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node.",
               "anyOf": [
                 {
                   "$ref": "#/$defs/CdifKey"
@@ -7630,7 +7643,7 @@
             },
             "cdif:hasDataStructureComponent": {
               "type": "array",
-              "description": "A LongDataStructure is expected to include exactly one IdentifierComponent, exactly one VariableDescriptorComponent and exactly one VariableValueComponent, plus zero or more AttributeComponents. That count is advisory (a SHACL Warning, review C17, R-DS-07), not a schema requirement. Measure and Dimension components are not allowed. Any component may be given inline or as an @id reference.",
+              "description": "A LongDataStructure is expected to include exactly one IdentifierComponent, exactly one VariableDescriptorComponent and exactly one VariableValueComponent, plus zero or more AttributeComponents. That count is advisory (a SHACL Warning), not a schema requirement. Measure and Dimension components are not allowed. Any component may be given inline or as an @id reference.",
               "items": {
                 "anyOf": [
                   {
@@ -7653,7 +7666,7 @@
               "minItems": 1
             },
             "cdif:hasPrimaryKey": {
-              "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+              "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node.",
               "anyOf": [
                 {
                   "$ref": "#/$defs/CdifKey"
@@ -7728,7 +7741,7 @@
               "minItems": 1
             },
             "cdif:hasPrimaryKey": {
-              "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+              "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node.",
               "anyOf": [
                 {
                   "$ref": "#/$defs/CdifKey"
@@ -8223,11 +8236,12 @@
               "minItems": 1
             },
             "time:hasTRS": {
-              "description": "identifier for a temporal reference system, as a URI string or an object reference ({\"@id\": ...}), matching the SHACL rule and the guide (review IG-1.2-hasTRS); default is million years before present as a decimal number",
+              "description": "identifier for a temporal reference system, as a URI string or an object reference ({\"@id\": ...}), matching the SHACL rule and the guide; default is million years before present as a decimal number",
               "anyOf": [
                 {
                   "type": "string",
-                  "format": "uri"
+                  "format": "uri",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                 },
                 {
                   "$ref": "#/$defs/ObjectReference"
@@ -8346,7 +8360,7 @@
             },
             "schema:name": {
               "type": "string",
-              "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14."
+              "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
             }
           },
           "required": [
@@ -8376,7 +8390,7 @@
             },
             "cdif:qualifies": {
               "type": "array",
-              "description": "The data structure components whose observations this attribute qualifies. Any component except another AttributeComponent, inline or by @id reference. Within a structure this governs; an InstanceVariable's own cdif:qualifies is for Data Description records with no structure, and should agree with it (review G5).",
+              "description": "The data structure components whose observations this attribute qualifies. Any component except another AttributeComponent, inline or by @id reference. Within a structure this governs; an InstanceVariable's own cdif:qualifies is for Data Description records with no structure, and should agree with it.",
               "items": {
                 "anyOf": [
                   {
@@ -8409,7 +8423,7 @@
       ]
     },
     "DimensionComponent": {
-      "description": "Role given to a represented variable in the context of a dimensional data structure to identify the universes associated with data points. The variable acts as a field in the compound identifier (the key structure) to disambiguate the cells in the multi-dimensional \"cube\".  AG: references to the variables which are the components of a compound identifier, in which each variable is a single field - an axis - in a coordinate system addressing a location in a matrix. These variables are often categorical, but also commonly include time. Unlike other Components, they may be ordered using instances of cdi:ComponentPosition.",
+      "description": "Role given to a represented variable in the context of a dimensional data structure to identify the universes associated with data points. The variable acts as a field in the compound identifier (the key structure) to disambiguate the cells in the multi-dimensional \"cube\".  References to the variables which are the components of a compound identifier, in which each variable is a single field - an axis - in a coordinate system addressing a location in a matrix. These variables are often categorical, but also commonly include time. Unlike other Components, they may be ordered using instances of cdi:ComponentPosition.",
       "allOf": [
         {
           "$ref": "#/$defs/DataStructureComponent"
@@ -8589,7 +8603,7 @@
                                   },
                                   "cdif:simpleUnitOfMeasure": {
                                     "type": "string",
-                                    "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). This is a RepresentedVariable's unit property: schema:unitText / schema:unitCode belong to variables also typed schema:PropertyValue (review F3)."
+                                    "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). This is a RepresentedVariable's unit property: schema:unitText / schema:unitCode belong to variables also typed schema:PropertyValue."
                                   },
                                   "cdif:descriptiveText": {
                                     "type": "string",
@@ -8636,7 +8650,7 @@
                                               ]
                                             },
                                             "minItems": 1,
-                                            "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
+                                            "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}). Repeat for labels with different content, for example, labels with differing length limitations."
                                           },
                                           "cdif:externalDefinition": {
                                             "$ref": "#/$defs/Reference",
@@ -8655,10 +8669,10 @@
                                           },
                                           "schema:name": {
                                             "type": "string",
-                                            "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
+                                            "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Use cdif:displayLabel for further or language-tagged labels."
                                           },
                                           "cdif:usesConcept": {
-                                            "description": "Specifies the concept(s) that this unit type expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
+                                            "description": "Specifies the concept(s) that this unit type expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.",
                                             "type": "array",
                                             "items": {
                                               "$ref": "#/$defs/cdifConceptOrTermOrString"
@@ -8681,7 +8695,7 @@
                                   },
                                   "cdif:definition": {
                                     "type": "string",
-                                    "description": "Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. May be given together with cdif:externalDefinition (review IG-1.5-rvDefExclusive)."
+                                    "description": "Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. May be given together with cdif:externalDefinition."
                                   },
                                   "cdif:displayLabel": {
                                     "type": "array",
@@ -8696,7 +8710,7 @@
                                       ]
                                     },
                                     "minItems": 1,
-                                    "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
+                                    "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}). Repeat for labels with different content, for example, labels with differing length limitations."
                                   },
                                   "cdif:externalDefinition": {
                                     "$ref": "#/$defs/Reference",
@@ -8715,10 +8729,10 @@
                                   },
                                   "schema:name": {
                                     "type": "string",
-                                    "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
+                                    "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Use cdif:displayLabel for further or language-tagged labels."
                                   },
                                   "cdif:usesConcept": {
-                                    "description": "Specifies the concept(s) that this variable expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on an InstanceVariable. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
+                                    "description": "Specifies the concept(s) that this variable expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on an InstanceVariable.",
                                     "type": "array",
                                     "items": {
                                       "$ref": "#/$defs/cdifConceptOrTermOrString"
@@ -8752,7 +8766,7 @@
                 },
                 "schema:name": {
                   "type": "string",
-                  "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14."
+                  "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
                 }
               },
               "required": [
@@ -8778,7 +8792,7 @@
     "AdditionalPropertySpecification": {
       "type": "object",
       "title": "additionalProperty PropertyValueSpecification",
-      "description": "A parameter specification (an overridable default) declared on a procedure / plan instrument, typed schema:PropertyValueSpecification; the default sits in schema:defaultValue. Contrast with AdditionalProperty (schema:PropertyValue), the concrete-value form carried by an analysis-event instrument.\nUntil 2026-10-09 this declared only '@type' and schema:name, so the description named schema:defaultValue as the point of the shape while the schema did not declare it. The object is open, so nothing failed -- 203 entries in geochemBuildingBlocks carried a default that no schema described, and a placement path ending in schema:defaultValue could not be told from a misspelling.\nA domain profile adds its own keys here (geochemBuildingBlocks carries ada:dataType and ada:fieldScope on every one of these entries). Those stay out of this block: it is a generic schema.org shape with several consumers, and only the schema.org properties are its to declare.",
+      "description": "A parameter specification (an overridable default) declared on a procedure / plan instrument, typed schema:PropertyValueSpecification; the default sits in schema:defaultValue. Contrast with AdditionalProperty (schema:PropertyValue), the concrete-value form carried by an analysis-event instrument.\nA domain profile adds its own keys here (geochemBuildingBlocks carries ada:dataType and ada:fieldScope on every one of these entries). Those stay out of this block: it is a generic schema.org shape with several consumers, and only the schema.org properties are its to declare.",
       "properties": {
         "@type": {
           "type": "array",
@@ -8802,7 +8816,7 @@
           "description": "The overridable default this specification carries -- the value that applies unless the analysis overrides it. Left untyped: a default may be a string, a number or a boolean, and which one is a property of the parameter rather than of this shape."
         },
         "schema:value": {
-          "description": "A value fixed by the procedure, where the parameter is NOT overridable. Both keys are declared because both occur: measured across the geochemBuildingBlocks corpus on 2026-10-09, of 369 PropertyValueSpecification entries under schema:instrument, 203 carry schema:defaultValue and 166 carry schema:value. A specification that pins a value rather than defaulting one is still a specification."
+          "description": "A value fixed by the procedure, where the parameter is NOT overridable. Both keys are declared because both occur. A specification that pins a value rather than defaulting one is still a specification."
         },
         "schema:description": {
           "description": "Guidance text for the parameter, e.g. shown beside a form control.",
@@ -8847,7 +8861,7 @@
         },
         "schema:name": {
           "type": "string",
-          "minLength": 3
+          "minLength": 1
         },
         "schema:description": {
           "type": "string"
@@ -9099,7 +9113,7 @@
                   "type": "string"
                 },
                 "minItems": 1,
-                "description": "Must include schema:Product. schema:Thing is allowed but no longer required -- Product is a subclass of Thing, so it adds nothing. May include additional types.",
+                "description": "Must include schema:Product. schema:Thing is allowed but not required -- Product is a subclass of Thing, so it adds nothing. May include additional types.",
                 "contains": {
                   "const": "schema:Product"
                 }
@@ -9114,7 +9128,7 @@
               },
               "schema:name": {
                 "type": "string",
-                "minLength": 3,
+                "minLength": 1,
                 "description": "Human-readable name for this instrument."
               },
               "schema:description": {
@@ -9145,6 +9159,7 @@
               "schema:url": {
                 "type": "string",
                 "format": "uri",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                 "description": "Landing page URL for this instrument."
               },
               "schema:manufacturer": {
@@ -9187,7 +9202,7 @@
                 ]
               },
               "schema:category": {
-                "description": "Instrument type classification(s) from a controlled vocabulary, each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (DefinedTerm only until 2026-12-14).",
+                "description": "Instrument type classification(s) from a controlled vocabulary, each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.",
                 "type": "array",
                 "items": {
                   "$ref": "#/$defs/cdifConceptOrTermOrString"
@@ -9243,9 +9258,9 @@
               },
               "schema:relatedLink": {
                 "type": "array",
-                "description": "Links to related resources (manuals, datasheets, calibration records, related instruments), each naming how the target relates to the instrument. Uses the same linkRole block as cdifCore; before 2026-09-23 this property was a labeled link here and a LinkRole there.",
+                "description": "Links to related resources (manuals, datasheets, calibration records, related instruments), each naming how the target relates to the instrument. Uses the same linkRole block as cdifCore.",
                 "items": {
-                  "description": "A typed link, implemented as a schema.org LinkRole: schema:linkRelationship names how the target relates to the subject, and schema:target carries the EntryPoint actually being linked to.\nThis is the right shape when the relationship itself is the point -- \"this is the canonical version of\", \"this is the download endpoint for\". Where the value is simply a work at a URL, such as a license or a terms-of-service document, use schemaorgProperties/labeledLink instead: a licence is a work, not a role, and wrapping it in a Role forces every consumer through an indirection to reach the thing itself.\nDefined here as a block rather than inline in a profile (where it lived until 2026-09-23) so that more than one consumer can reuse it. While it was inline in cdifCore, schemaorgProperties/instrument could not reach it and defined schema:relatedLink as a labeled link instead -- the same property carrying two different shapes depending on which node held it.",
+                  "description": "A typed link, implemented as a schema.org LinkRole: schema:linkRelationship names how the target relates to the subject, and schema:target carries the EntryPoint actually being linked to.\nThis is the right shape when the relationship itself is the point -- \"this is the canonical version of\", \"this is the download endpoint for\". Where the value is simply a work at a URL, such as a license or a terms-of-service document, use schemaorgProperties/labeledLink instead: a licence is a work, not a role, and wrapping it in a Role forces every consumer through an indirection to reach the thing itself.\nDefined here as a block rather than inline in a profile so that more than one consumer can reuse it.",
                   "type": "object",
                   "properties": {
                     "@type": {
@@ -9288,14 +9303,15 @@
                         },
                         "schema:url": {
                           "type": "string",
-                          "format": "uri"
+                          "format": "uri",
+                          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                         },
                         "schema:encodingFormat": {
                           "type": "array",
                           "items": {
                             "type": "string"
                           },
-                          "description": "registered MIME types are expected; an array of strings since 2026-12-14"
+                          "description": "registered MIME types are expected; an array of strings"
                         }
                       },
                       "required": [
@@ -9419,7 +9435,8 @@
               },
               "schema:url": {
                 "type": "string",
-                "format": "uri"
+                "format": "uri",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
               }
             },
             "required": [
@@ -9555,6 +9572,7 @@
         "schema:url": {
           "type": "string",
           "format": "uri",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
           "description": "URL to a published methodology or protocol document"
         },
         "schema:isBasedOn": {
@@ -9587,7 +9605,7 @@
     },
     "ForeignKey": {
       "type": "object",
-      "description": "A set of variables whose values reference a primary key elsewhere. cdif:, not cdi:, throughout: this is a CDIF simplification, not the DDI-CDI shape. DDI-CDI composes a foreign key from cdi:ForeignKeyComponent nodes, each with cdi:correspondsTo and cdi:references; this form composes the variables directly, each carrying cdif:position. The prefix is what makes that divergence visible, and it matches the sibling cdif:PrimaryKey. Until 2026-09-05 the definition required 'cdif:isComposedOf' while declaring 'cdi:isComposedOf', so it could only be satisfied by an undeclared and therefore unconstrained property.",
+      "description": "A set of variables whose values reference a primary key elsewhere. cdif:, not cdi:, throughout: this is a CDIF simplification, not the DDI-CDI shape. DDI-CDI composes a foreign key from cdi:ForeignKeyComponent nodes, each with cdi:correspondsTo and cdi:references; this form composes cdi:ComponentPosition wrappers, each naming a variable (cdif:indexes) and its position (cdif:value). The prefix is what makes that divergence visible, and it matches the sibling cdif:PrimaryKey.",
       "properties": {
         "@type": {
           "type": "array",
@@ -9606,7 +9624,7 @@
         "cdif:isComposedOf": {
           "type": "array",
           "minItems": 1,
-          "description": "Ordered list of cdi:ComponentPosition wrappers, one per key component, matching the sibling cdif:PrimaryKey. The position sits on the wrapper rather than on the variable, and that is load-bearing: an earlier form required cdif:position on the item itself, which made the objectReference branch unsatisfiable, because objectReference is sealed with additionalProperties false. A key could then only be written by inlining whole variables, duplicating what schema:variableMeasured already holds.",
+          "description": "Ordered list of cdi:ComponentPosition wrappers, one per key component, matching the sibling cdif:PrimaryKey. The position sits on the wrapper rather than on the variable: the variable is named by an objectReference, which is sealed with additionalProperties false and so cannot carry a position itself.",
           "items": {
             "type": "object",
             "description": "cdi:ComponentPosition wrapper indexing one variable's position in the key.",
@@ -9627,7 +9645,7 @@
               },
               "cdif:indexes": {
                 "$ref": "#/$defs/ObjectReference",
-                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document, matching cdif:indexes on PrimaryKey. A key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists; framing inlines the target and the embedded copy then had to be told apart from authored content."
+                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document, matching cdif:indexes on PrimaryKey. A key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists."
               },
               "cdif:value": {
                 "type": "integer",
@@ -9758,7 +9776,7 @@
             "const": "skos:Concept"
           },
           "minItems": 1,
-          "description": "Must include skos:Concept. Required (review G2, 2026-12-01), as the scheme's skos:ConceptScheme is; until then an untyped concept validated."
+          "description": "Must include skos:Concept. Required, as the scheme's skos:ConceptScheme is."
         },
         "skos:inScheme": {
           "description": "The concept scheme this concept belongs to. Required for CDIF codelist concepts.",
@@ -9936,7 +9954,7 @@
                 },
                 "cdif:simpleUnitOfMeasure": {
                   "type": "string",
-                  "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). This is a RepresentedVariable's unit property: schema:unitText / schema:unitCode belong to variables also typed schema:PropertyValue (review F3)."
+                  "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). This is a RepresentedVariable's unit property: schema:unitText / schema:unitCode belong to variables also typed schema:PropertyValue."
                 },
                 "cdif:descriptiveText": {
                   "type": "string",
@@ -9983,7 +10001,7 @@
                             ]
                           },
                           "minItems": 1,
-                          "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
+                          "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}). Repeat for labels with different content, for example, labels with differing length limitations."
                         },
                         "cdif:externalDefinition": {
                           "$ref": "#/$defs/Reference",
@@ -10002,10 +10020,10 @@
                         },
                         "schema:name": {
                           "type": "string",
-                          "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
+                          "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Use cdif:displayLabel for further or language-tagged labels."
                         },
                         "cdif:usesConcept": {
-                          "description": "Specifies the concept(s) that this unit type expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
+                          "description": "Specifies the concept(s) that this unit type expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.",
                           "type": "array",
                           "items": {
                             "$ref": "#/$defs/cdifConceptOrTermOrString"
@@ -10028,7 +10046,7 @@
                 },
                 "cdif:definition": {
                   "type": "string",
-                  "description": "Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. May be given together with cdif:externalDefinition (review IG-1.5-rvDefExclusive)."
+                  "description": "Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. May be given together with cdif:externalDefinition."
                 },
                 "cdif:displayLabel": {
                   "type": "array",
@@ -10043,7 +10061,7 @@
                     ]
                   },
                   "minItems": 1,
-                  "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
+                  "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}). Repeat for labels with different content, for example, labels with differing length limitations."
                 },
                 "cdif:externalDefinition": {
                   "$ref": "#/$defs/Reference",
@@ -10062,10 +10080,10 @@
                 },
                 "schema:name": {
                   "type": "string",
-                  "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
+                  "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Use cdif:displayLabel for further or language-tagged labels."
                 },
                 "cdif:usesConcept": {
-                  "description": "Specifies the concept(s) that this variable expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on an InstanceVariable. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
+                  "description": "Specifies the concept(s) that this variable expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on an InstanceVariable.",
                   "type": "array",
                   "items": {
                     "$ref": "#/$defs/cdifConceptOrTermOrString"
@@ -10125,6 +10143,7 @@
         "schema:url": {
           "type": "string",
           "format": "uri",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
           "description": "URL to documentation for this step"
         },
         "schema:position": {
