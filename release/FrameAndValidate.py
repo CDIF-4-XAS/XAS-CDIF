@@ -3,7 +3,7 @@
 # GENERATED FILE -- DO NOT EDIT.
 # Synced from CDIF/validation/tools/FrameAndValidate.py (the normative source).
 # Edit there, then run:  python tools/sync_frameandvalidate.py --apply
-# src-sha256: 3bfae0a14835b35648975c4d0e3a47ca1e533c497122d4076c33326330b7527f
+# src-sha256: bbae3b2b3e5a59955b2f28a8ada9664e6265cd2931fe6558830af0395b5e06b5
 # <<< CDIF-SYNC GENERATED <<<
 
 """
@@ -238,11 +238,12 @@ ARRAY_PROPERTIES = [
     'schema:category',
     # Array-only at every CDIF 2.0 site since 2026-12-14 (mBB #202): each takes
     # several vocabulary values, and a single bare value no longer validates.
-    # serviceType, isMeasurementOf, motivatedBy and statType were ONE value in
-    # CDIF 1.1; restore_cdif_1_scalars puts that back for a record that declares
-    # only 1.x profiles. The rest are in no 1.1 schema.
+    # serviceType, motivatedBy and statType were ONE value in CDIF 1.1;
+    # restore_cdif_1_scalars puts that back for a record that declares only
+    # 1.x profiles. The rest are in no 1.1 schema.
+    # dqv:isMeasurementOf is not here: a quality measurement names ONE measure
+    # in every CDIF version, so its value is left as compaction gives it.
     'schema:serviceType',
-    'dqv:isMeasurementOf',
     'oa:motivatedBy',
     'schema:statType',
     'schema:measurementMethod',
@@ -1093,8 +1094,7 @@ def declares_only_cdif_1(*docs):
 
 
 # One value in CDIF 1.1 at every site, an array in CDIF 2.0 (mBB #202).
-CDIF_1_SCALARS = ('schema:serviceType', 'dqv:isMeasurementOf', 'oa:motivatedBy',
-                  'schema:statType')
+CDIF_1_SCALARS = ('schema:serviceType', 'oa:motivatedBy', 'schema:statType')
 
 
 def restore_cdif_1_scalars(obj, parent_key=None):
