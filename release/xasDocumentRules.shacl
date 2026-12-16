@@ -195,46 +195,6 @@ cdifd:CDIFCodelistShape a sh:NodeShape ;
             sh:path skos:hasTopConcept ] ;
     sh:targetClass skos:ConceptScheme .
 
-cdifd:CDIFCollectionDownloadHasPartShape a sh:NodeShape ;
-    sh:property [ sh:message "a DataDownload typed schema:Collection (an archive or bundle) must list its component files in schema:hasPart" ;
-            sh:minCount 1 ;
-            sh:path schema:hasPart ] ;
-    sh:target [ a sh:SPARQLTarget ;
-            sh:select """
-            PREFIX schema: <http://schema.org/>
-            SELECT ?this WHERE {
-                ?this a schema:DataDownload , schema:Collection .
-                FILTER NOT EXISTS { ?action schema:result ?this }
-            }
-        """ ] .
-
-cdifd:CDIFCollectionMemberShape a sh:NodeShape ;
-    sh:message "A Dataset that is part of a collection must have an @id that is a URI (IRI)" ;
-    sh:nodeKind sh:IRI ;
-    sh:property cdifd:accessProperty,
-        cdifd:creatorListMemberProperty,
-        cdifd:creatorProperty,
-        cdifd:creatorValueProperty,
-        cdifd:descriptionProperty,
-        cdifd:keywordsProperty,
-        cdifd:nameProperty,
-        cdifd:resourceIdentifierProperty,
-        cdifd:rightsProperty ;
-    sh:target [ a sh:SPARQLTarget ;
-            sh:select """
-        PREFIX schema: <http://schema.org/>
-        PREFIX dcat: <http://www.w3.org/ns/dcat#>
-        SELECT DISTINCT ?this
-        WHERE {
-          ?this a schema:Dataset .
-          MINUS { ?this schema:additionalType dcat:CatalogRecord . }
-          ?coll schema:hasPart ?this .
-          { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
-          FILTER NOT EXISTS { ?coll a schema:DataDownload }
-          FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
-        }
-      """ ] .
-
 cdifd:CDIFContactPointShape a sh:NodeShape ;
     sh:message "a contact point should give an e-mail address or a contact web page (schema:url); an e-mail address is strongly recommended" ;
     sh:or ( [ sh:property [ sh:minCount 1 ;
@@ -288,7 +248,7 @@ cdifd:CDIFDataDownloadContentUrlValueShape a sh:NodeShape ;
         """ ] .
 
 cdifd:CDIFDataDownloadShape a sh:NodeShape ;
-    sh:property [ sh:message "a DataDownload must have a schema:contentUrl that will get the described resource (unless it is also typed schema:Collection and lists its members in schema:hasPart, or is the schema:result of an Action)" ;
+    sh:property [ sh:message "a DataDownload must have a schema:contentUrl that will get the described resource (unless it is also typed schema:Collection, a bundle reached through the dataset's landing page, or is the schema:result of an Action)" ;
             sh:minCount 1 ;
             sh:path schema:contentUrl ] ;
     sh:target [ a sh:SPARQLTarget ;
@@ -376,13 +336,20 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
               # individually accessible". The only way to satisfy it was to
               # invent metadata for a file nobody can fetch.
               #
+              # At any depth (2026-12-16): an archive inside the archive is still
+              # inside the download, and so is a file below a collection part that is
+              # itself a schema:DataDownload. The one-step test read a Dataset-typed
+              # file two levels down as a collection member or a documented dataset;
+              # the JSON Schema does neither.
+              #
               # Member datasets of a collection are a separate case, below.
               FILTER NOT EXISTS {
-                ?dsd schema:distribution ?dist .
-                ?dist schema:hasPart ?this .
+                ?bundle schema:hasPart+ ?this .
+                { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
               }
-              # Not a member dataset of a collection: cdifCore's CDIFCollectionMemberShape
-              # states what a member needs.
+              # Not a member dataset of a collection. cdifCore does not read schema:hasPart
+              # (maintainer decision 2026-12-16), so what hangs below it is left alone
+              # here; cdifManifest's CDIFCollectionMemberShape states what a member needs.
               FILTER NOT EXISTS {
                 ?coll schema:hasPart ?this .
                 { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
@@ -1970,6 +1937,11 @@ cdifd:xasSampleNode a sh:NodeShape ;
           ?this schema:additionalType <https://w3id.org/isample/vocabulary/materialsampleobjecttype/materialsample> .
           }""" ] .
 
+cdifd:accessProperty a sh:PropertyShape ;
+    sh:message "At least one of schema:url (landing page) or schema:distribution (download/API) must be provided for resource access" ;
+    sh:minCount 1 ;
+    sh:path [ sh:alternativePath ( schema:url schema:distribution ) ] .
+
 cdifd:additionalPropertyNameProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:message "a name for the additional property must be provided, and must not be empty." ;
@@ -2019,6 +1991,23 @@ cdifd:contactPointProperty a sh:PropertyShape ;
     sh:path schema:contactPoint ;
     sh:severity sh:Info .
 
+cdifd:creatorListMemberProperty a sh:PropertyShape ;
+    sh:message "Each member of a schema:creator @list must be a schema:Person, a schema:Organization or an @id reference." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] ) ;
+    sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) .
+
+cdifd:creatorProperty a sh:PropertyShape ;
+    sh:message "At least one creator (author/originator) is recommended" ;
+    sh:minCount 1 ;
+    sh:path schema:creator ;
+    sh:severity sh:Warning .
+
+cdifd:creatorValueProperty a sh:PropertyShape ;
+    sh:message "Each schema:creator must be a schema:Person, a schema:Organization, an @id reference, or an @list of those." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] [ sh:property [ sh:minCount 1 ;
+                        sh:path rdf:first ] ] ) ;
+    sh:path schema:creator .
+
 cdifd:datasetSubjectOfProperty a sh:PropertyShape ;
     sh:message "A documented Dataset should carry schema:subjectOf, the catalog record (schema:additionalType dcat:CatalogRecord) describing its metadata; the CDIF core schema requires it of the record's root." ;
     sh:minCount 1 ;
@@ -2031,6 +2020,13 @@ cdifd:dateModifiedProperty a sh:PropertyShape ;
     sh:minCount 1 ;
     sh:path schema:dateModified ;
     sh:pattern "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$" .
+
+cdifd:descriptionProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:message "A description of the resource is recommended for discovery" ;
+    sh:minCount 1 ;
+    sh:path schema:description ;
+    sh:severity sh:Warning .
 
 cdifd:geoCoordinatesNode a sh:NodeShape ;
     sh:message "GeoCoodinates must include latitude between -90 and 90, and longitude between -180 and 180." ;
@@ -2060,6 +2056,12 @@ cdifd:grantNameProperty a sh:PropertyShape ;
     sh:minLength 1 ;
     sh:path schema:name .
 
+cdifd:keywordsProperty a sh:PropertyShape ;
+    sh:message "Keywords are recommended for discovery" ;
+    sh:minCount 1 ;
+    sh:path schema:keywords ;
+    sh:severity sh:Warning .
+
 cdifd:metadataConformsToPresent a sh:PropertyShape ;
     sh:message "a catalog record must declare at least one dcterms:conformsTo IRI identifying the conventions its serialization follows" ;
     sh:minCount 1 ;
@@ -2087,6 +2089,13 @@ cdifd:name3Property a sh:PropertyShape ;
     sh:path schema:name ;
     sh:severity sh:Warning .
 
+cdifd:nameProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:message "a name for the dataset must be provided, and must not be empty." ;
+    sh:minCount 1 ;
+    sh:minLength 1 ;
+    sh:path schema:name .
+
 cdifd:nameRequiredProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:message "variableMeasured must have a non-empty schema:name." ;
@@ -2107,6 +2116,32 @@ cdifd:personNameProperty a sh:PropertyShape ;
     sh:minCount 1 ;
     sh:minLength 1 ;
     sh:path schema:name .
+
+cdifd:resourceIdentifierProperty a sh:PropertyShape ;
+    sh:message "An identifier for the documented resource must be provided" ;
+    sh:minCount 1 ;
+    sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:PropertyValue ;
+                sh:or ( [ sh:property [ sh:datatype xsd:string ;
+                                    sh:message "if possible, provide a resolvable URI that will provide a representation of the identified resource." ;
+                                    sh:path schema:url ] ] [ sh:property [ sh:datatype xsd:string ;
+                                    sh:message "The identifer string; include applicable prefix (e.g. doi:, ark:, http:, isbn:)" ;
+                                    sh:path schema:value ] ] ) ;
+                sh:property [ sh:message "If specifying an identifier via the PropertyValue, the scheme (authority, domain) within which the identifier is assigned and unique must be identifed, either by name or preferably using a URI. See https://registry.identifiers.org/registry" ;
+                        sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] ) ;
+                        sh:path schema:propertyID ;
+                        sh:severity sh:Warning ] ] ) ;
+    sh:path schema:identifier .
+
+cdifd:rightsProperty a sh:PropertyShape ;
+    sh:message "To meet the requirements for FAIR data, information about licenses or other security, usage, or access limitations must be described" ;
+    sh:minCount 1 ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] [ sh:class schema:CreativeWork ;
+                sh:property [ sh:datatype xsd:string ;
+                        sh:message "value must be a resolvable URL, but we aren't testing to see if the URL resolves..... Can't get xsd:anyURI to work with JSON Schema validation..." ;
+                        sh:minCount 1 ;
+                        sh:path schema:url ;
+                        sh:pattern "^https?:\\/\\/[^\\s]+$" ] ] ) ;
+    sh:path [ sh:alternativePath ( schema:license schema:conditionsOfAccess ) ] .
 
 cdifd:roleNameProperty a sh:PropertyShape ;
     sh:message "a Role must provide a roleName, ideally the value is a term from a controlled vocabulary or an IRI for a role concept. For terms from a vocabulary, recommend using schema:DefinedTerm" ;
@@ -2141,85 +2176,17 @@ cdifd:temporalExtentProperty a sh:PropertyShape ;
     sh:path schema:temporalCoverage ;
     sh:severity sh:Warning .
 
-cdifd:accessProperty a sh:PropertyShape ;
-    sh:message "At least one of schema:url (landing page) or schema:distribution (download/API) must be provided for resource access" ;
-    sh:minCount 1 ;
-    sh:path [ sh:alternativePath ( schema:url schema:distribution ) ] .
-
 cdifd:calendarInstantShape a sh:NodeShape ;
     sh:class time:Instant ;
     sh:property [ sh:minCount 1 ;
             sh:path time:inXSDDate ;
             sh:pattern "^-?[0-9]{4,}-[0-9]{2}-[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?$" ] .
 
-cdifd:creatorListMemberProperty a sh:PropertyShape ;
-    sh:message "Each member of a schema:creator @list must be a schema:Person, a schema:Organization or an @id reference." ;
-    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] ) ;
-    sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) .
-
-cdifd:creatorProperty a sh:PropertyShape ;
-    sh:message "At least one creator (author/originator) is recommended" ;
-    sh:minCount 1 ;
-    sh:path schema:creator ;
-    sh:severity sh:Warning .
-
-cdifd:creatorValueProperty a sh:PropertyShape ;
-    sh:message "Each schema:creator must be a schema:Person, a schema:Organization, an @id reference, or an @list of those." ;
-    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:Person ] [ sh:class schema:Organization ] [ sh:property [ sh:minCount 1 ;
-                        sh:path rdf:first ] ] ) ;
-    sh:path schema:creator .
-
-cdifd:descriptionProperty a sh:PropertyShape ;
-    sh:datatype xsd:string ;
-    sh:message "A description of the resource is recommended for discovery" ;
-    sh:minCount 1 ;
-    sh:path schema:description ;
-    sh:severity sh:Warning .
-
-cdifd:keywordsProperty a sh:PropertyShape ;
-    sh:message "Keywords are recommended for discovery" ;
-    sh:minCount 1 ;
-    sh:path schema:keywords ;
-    sh:severity sh:Warning .
-
-cdifd:nameProperty a sh:PropertyShape ;
-    sh:datatype xsd:string ;
-    sh:message "a name for the dataset must be provided, and must not be empty." ;
-    sh:minCount 1 ;
-    sh:minLength 1 ;
-    sh:path schema:name .
-
 cdifd:numericInstantShape a sh:NodeShape ;
     sh:class time:Instant ;
     sh:property [ sh:class time:TimePosition ;
             sh:minCount 1 ;
             sh:path time:inTimePosition ] .
-
-cdifd:resourceIdentifierProperty a sh:PropertyShape ;
-    sh:message "An identifier for the documented resource must be provided" ;
-    sh:minCount 1 ;
-    sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:PropertyValue ;
-                sh:or ( [ sh:property [ sh:datatype xsd:string ;
-                                    sh:message "if possible, provide a resolvable URI that will provide a representation of the identified resource." ;
-                                    sh:path schema:url ] ] [ sh:property [ sh:datatype xsd:string ;
-                                    sh:message "The identifer string; include applicable prefix (e.g. doi:, ark:, http:, isbn:)" ;
-                                    sh:path schema:value ] ] ) ;
-                sh:property [ sh:message "If specifying an identifier via the PropertyValue, the scheme (authority, domain) within which the identifier is assigned and unique must be identifed, either by name or preferably using a URI. See https://registry.identifiers.org/registry" ;
-                        sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] ) ;
-                        sh:path schema:propertyID ;
-                        sh:severity sh:Warning ] ] ) ;
-    sh:path schema:identifier .
-
-cdifd:rightsProperty a sh:PropertyShape ;
-    sh:message "To meet the requirements for FAIR data, information about licenses or other security, usage, or access limitations must be described" ;
-    sh:minCount 1 ;
-    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] [ sh:class schema:CreativeWork ;
-                sh:property [ sh:datatype xsd:string ;
-                        sh:message "value must be a resolvable URL, but we aren't testing to see if the URL resolves..... Can't get xsd:anyURI to work with JSON Schema validation..." ;
-                        sh:minCount 1 ;
-                        sh:path schema:url ;
-                        sh:pattern "^https?:\\/\\/[^\\s]+$" ] ] ) ;
-    sh:path [ sh:alternativePath ( schema:license schema:conditionsOfAccess ) ] .
 
 cdifd:termLabelProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;

@@ -396,11 +396,6 @@
                       "required": [
                         "schema:contentUrl"
                       ]
-                    },
-                    "else": {
-                      "required": [
-                        "schema:hasPart"
-                      ]
                     }
                   }
                 ]
@@ -1332,11 +1327,6 @@
                 "then": {
                   "required": [
                     "schema:contentUrl"
-                  ]
-                },
-                "else": {
-                  "required": [
-                    "schema:hasPart"
                   ]
                 }
               }
