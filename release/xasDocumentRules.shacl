@@ -4,6 +4,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dqv: <http://www.w3.org/ns/dqv#> .
 @prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix schema: <http://schema.org/> .
@@ -37,6 +38,23 @@ cdifd:AdditionalTypeUriShouldBeIRIShape a sh:NodeShape ;
                 sh:not [ sh:pattern "^[A-Za-z][A-Za-z0-9+.\\-]*:[^\\s\"]+$" ] ] ) ;
     sh:severity sh:Violation ;
     sh:targetObjectsOf schema:additionalType .
+
+cdifd:CDIFAccessOfferShape a sh:NodeShape ;
+    sh:property [ sh:hasValue <https://w3id.org/cdif/access/profile1/cdifa1.ttl> ;
+            sh:message "A CDIF Access Offer must declare odrl:profile <https://w3id.org/cdif/access/profile1/cdifa1.ttl>." ;
+            sh:minCount 1 ;
+            sh:path odrl:profile ],
+        [ sh:message "A CDIF Access Offer must name its assigner (the repository or data custodian) once, at policy level." ;
+            sh:minCount 1 ;
+            sh:path odrl:assigner ],
+        [ sh:message "A CDIF Access Offer must have at least one odrl:permission." ;
+            sh:minCount 1 ;
+            sh:path odrl:permission ],
+        [ sh:node cdifd:CDIFAccessRuleTargetShape ;
+            sh:path [ sh:alternativePath ( odrl:permission odrl:prohibition ) ] ],
+        [ sh:node cdifd:CDIFAccessConditionShape ;
+            sh:path ( odrl:permission odrl:duty ) ] ;
+    sh:targetClass odrl:Offer .
 
 cdifd:CDIFActionQueryInputShape a sh:NodeShape ;
     sh:property [ a sh:PropertyShape ;
@@ -861,6 +879,235 @@ cdifd:InstanceVariableRepresentedVariableExclusivityShape a sh:NodeShape ;
                 ?this cdif:isDefinedByRepresentedVariable ?rv .
                 FILTER ( isIRI(?rv) || isBlank(?rv) )
             }""" ] .
+
+cdifd:ODRLActionShape a sh:NodeShape ;
+    sh:message "The value of odrl:action must be an action IRI (e.g. odrl:use), or a refined action with one rdf:value action IRI and at least one odrl:refinement." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:property [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:nodeKind sh:IRI ;
+                        sh:path rdf:value ],
+                    [ sh:minCount 1 ;
+                        sh:path odrl:refinement ] ] ) ;
+    sh:targetObjectsOf odrl:action .
+
+cdifd:ODRLAgreementShape a sh:NodeShape ;
+    sh:sparql cdifd:policyHasAssignee,
+        cdifd:policyHasAssigner ;
+    sh:targetClass odrl:Agreement .
+
+cdifd:ODRLAssertionShape a sh:NodeShape ;
+    sh:sparql cdifd:policyHasAssignerOrAssignee,
+        cdifd:policyHasTarget ;
+    sh:targetClass odrl:Assertion .
+
+cdifd:ODRLAssetCollectionShape a sh:NodeShape ;
+    sh:message "An odrl:AssetCollection must have an @id IRI or an odrl:source; a refined collection (odrl:refinement) must name its odrl:source." ;
+    sh:or ( [ sh:maxCount 0 ;
+                sh:path odrl:refinement ] [ sh:minCount 1 ;
+                sh:path odrl:source ] ),
+        ( [ sh:nodeKind sh:IRI ] [ sh:minCount 1 ;
+                sh:path odrl:source ] ) ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "odrl:source of an AssetCollection must be a single IRI: the collection this one is drawn from." ;
+            sh:nodeKind sh:IRI ;
+            sh:path odrl:source ] ;
+    sh:targetClass odrl:AssetCollection .
+
+cdifd:ODRLAssetRoleShape a sh:NodeShape ;
+    sh:message "The value of odrl:target or odrl:output must be an asset IRI (e.g. a distribution's @id), or an odrl:AssetCollection." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class odrl:AssetCollection ] ) ;
+    sh:targetObjectsOf odrl:output,
+        odrl:target .
+
+cdifd:ODRLAssetShape a sh:NodeShape ;
+    sh:message "An odrl:Asset must be identified by an IRI (@id)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:message "odrl:partOf must be the IRI of an AssetCollection." ;
+            sh:nodeKind sh:IRI ;
+            sh:path odrl:partOf ] ;
+    sh:targetClass odrl:Asset .
+
+cdifd:ODRLConstraintShape a sh:NodeShape ;
+    sh:message "An ODRL constraint must have an odrl:rightOperand or an odrl:rightOperandReference." ;
+    sh:or ( [ sh:minCount 1 ;
+                sh:path odrl:rightOperand ] [ sh:minCount 1 ;
+                sh:path odrl:rightOperandReference ] ) ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "An ODRL constraint must have exactly one odrl:leftOperand, given as an IRI (e.g. odrl:spatial)." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path odrl:leftOperand ],
+        [ sh:maxCount 1 ;
+            sh:message "An ODRL constraint must have exactly one odrl:operator, given as an IRI (e.g. odrl:eq)." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path odrl:operator ],
+        [ sh:message "odrl:rightOperandReference must be an IRI." ;
+            sh:nodeKind sh:IRI ;
+            sh:path odrl:rightOperandReference ],
+        [ sh:maxCount 1 ;
+            sh:message "odrl:dataType must be a single IRI (e.g. xsd:decimal)." ;
+            sh:nodeKind sh:IRI ;
+            sh:path odrl:dataType ],
+        [ sh:maxCount 1 ;
+            sh:message "odrl:unit must be a single IRI." ;
+            sh:nodeKind sh:IRI ;
+            sh:path odrl:unit ] ;
+    sh:targetClass odrl:Constraint ;
+    sh:targetSubjectsOf odrl:leftOperand,
+        odrl:operator,
+        odrl:rightOperand,
+        odrl:rightOperandReference .
+
+cdifd:ODRLConstraintSlotShape a sh:NodeShape ;
+    sh:message "The value of odrl:constraint or odrl:refinement must be a constraint (odrl:leftOperand, odrl:operator, odrl:rightOperand) or a logical constraint (odrl:and, odrl:or, odrl:xone or odrl:andSequence)." ;
+    sh:or ( [ sh:minCount 1 ;
+                sh:path odrl:leftOperand ] [ sh:minCount 1 ;
+                sh:path odrl:and ] [ sh:minCount 1 ;
+                sh:path odrl:or ] [ sh:minCount 1 ;
+                sh:path odrl:xone ] [ sh:minCount 1 ;
+                sh:path odrl:andSequence ] ) ;
+    sh:targetObjectsOf odrl:constraint,
+        odrl:refinement .
+
+cdifd:ODRLLogicalConstraintShape a sh:NodeShape ;
+    sh:message "An ODRL logical constraint must use exactly one of odrl:and, odrl:or, odrl:xone or odrl:andSequence." ;
+    sh:targetClass odrl:LogicalConstraint ;
+    sh:targetSubjectsOf odrl:and,
+        odrl:andSequence,
+        odrl:or,
+        odrl:xone ;
+    sh:xone ( [ sh:minCount 1 ;
+                sh:path odrl:and ] [ sh:minCount 1 ;
+                sh:path odrl:or ] [ sh:minCount 1 ;
+                sh:path odrl:xone ] [ sh:minCount 1 ;
+                sh:path odrl:andSequence ] ) .
+
+cdifd:ODRLOfferShape a sh:NodeShape ;
+    sh:sparql cdifd:policyHasAssigner ;
+    sh:targetClass odrl:Offer .
+
+cdifd:ODRLPartyCollectionShape a sh:NodeShape ;
+    sh:message "An odrl:PartyCollection must have an @id IRI or an odrl:source; a refined collection (odrl:refinement) must name its odrl:source." ;
+    sh:or ( [ sh:maxCount 0 ;
+                sh:path odrl:refinement ] [ sh:minCount 1 ;
+                sh:path odrl:source ] ),
+        ( [ sh:nodeKind sh:IRI ] [ sh:minCount 1 ;
+                sh:path odrl:source ] ) ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "odrl:source of a PartyCollection must be a single IRI: the collection this one is drawn from." ;
+            sh:nodeKind sh:IRI ;
+            sh:path odrl:source ] ;
+    sh:targetClass odrl:PartyCollection .
+
+cdifd:ODRLPartyRoleShape a sh:NodeShape ;
+    sh:message "The value of odrl:assigner or odrl:assignee must be a party IRI, or an odrl:PartyCollection." ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class odrl:PartyCollection ] ) ;
+    sh:targetObjectsOf odrl:assignee,
+        odrl:assigner .
+
+cdifd:ODRLPartyShape a sh:NodeShape ;
+    sh:message "An odrl:Party must be identified by an IRI (@id)." ;
+    sh:nodeKind sh:IRI ;
+    sh:targetClass odrl:Party .
+
+cdifd:ODRLPolicyPermissionOrProhibitionShape a sh:NodeShape ;
+    sh:message "An ODRL Offer, Agreement, Request, Ticket, Assertion or Privacy policy must have at least one odrl:permission or odrl:prohibition." ;
+    sh:or ( [ sh:minCount 1 ;
+                sh:path odrl:permission ] [ sh:minCount 1 ;
+                sh:path odrl:prohibition ] ) ;
+    sh:targetClass odrl:Agreement,
+        odrl:Assertion,
+        odrl:Offer,
+        odrl:Privacy,
+        odrl:Request,
+        odrl:Ticket .
+
+cdifd:ODRLPolicyShape a sh:NodeShape ;
+    sh:message "An ODRL policy must be identified by an IRI (@id) and have at least one odrl:permission, odrl:prohibition or odrl:obligation." ;
+    sh:nodeKind sh:IRI ;
+    sh:or ( [ sh:minCount 1 ;
+                sh:path odrl:permission ] [ sh:minCount 1 ;
+                sh:path odrl:prohibition ] [ sh:minCount 1 ;
+                sh:path odrl:obligation ] ) ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "A policy has at most one policy-level odrl:target; group several assets in an odrl:AssetCollection." ;
+            sh:path odrl:target ],
+        [ sh:maxCount 1 ;
+            sh:message "A policy has at most one policy-level odrl:assigner." ;
+            sh:path odrl:assigner ],
+        [ sh:maxCount 1 ;
+            sh:message "A policy has at most one policy-level odrl:assignee; group several parties in an odrl:PartyCollection." ;
+            sh:path odrl:assignee ],
+        [ sh:message "odrl:profile must be the IRI of an ODRL profile." ;
+            sh:nodeKind sh:IRI ;
+            sh:path odrl:profile ],
+        [ sh:message "odrl:inheritFrom must be the IRI of a parent policy." ;
+            sh:nodeKind sh:IRI ;
+            sh:path odrl:inheritFrom ],
+        [ sh:in ( odrl:perm odrl:prohibit odrl:invalid ) ;
+            sh:maxCount 1 ;
+            sh:message "odrl:conflict must be one of odrl:perm, odrl:prohibit or odrl:invalid." ;
+            sh:path odrl:conflict ] ;
+    sh:targetClass odrl:Agreement,
+        odrl:Assertion,
+        odrl:Offer,
+        odrl:Policy,
+        odrl:Privacy,
+        odrl:Request,
+        odrl:Set,
+        odrl:Ticket .
+
+cdifd:ODRLPrivacyShape a sh:NodeShape ;
+    sh:message "An ODRL Privacy policy must include a duty (an odrl:obligation, or an odrl:duty on a permission) describing obligations on the use of personal information." ;
+    sh:or ( [ sh:minCount 1 ;
+                sh:path odrl:obligation ] [ sh:minCount 1 ;
+                sh:path ( odrl:permission odrl:duty ) ] ) ;
+    sh:sparql cdifd:policyHasAssignee,
+        cdifd:policyHasAssigner,
+        cdifd:policyHasTarget ;
+    sh:targetClass odrl:Privacy .
+
+cdifd:ODRLRequestShape a sh:NodeShape ;
+    sh:sparql cdifd:policyHasAssignee,
+        cdifd:policyHasTarget ;
+    sh:targetClass odrl:Request .
+
+cdifd:ODRLRuleShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "An ODRL rule (permission, prohibition or duty) must have exactly one odrl:action." ;
+            sh:minCount 1 ;
+            sh:path odrl:action ],
+        [ sh:maxCount 1 ;
+            sh:message "An ODRL rule has at most one odrl:target; group several assets in an odrl:AssetCollection." ;
+            sh:path odrl:target ],
+        [ sh:maxCount 1 ;
+            sh:message "An ODRL rule has at most one odrl:output." ;
+            sh:path odrl:output ],
+        [ sh:maxCount 1 ;
+            sh:message "An ODRL rule has at most one odrl:assigner." ;
+            sh:path odrl:assigner ],
+        [ sh:maxCount 1 ;
+            sh:message "An ODRL rule has at most one odrl:assignee; group several parties in an odrl:PartyCollection." ;
+            sh:path odrl:assignee ] ;
+    sh:targetClass odrl:Duty,
+        odrl:Permission,
+        odrl:Prohibition ;
+    sh:targetObjectsOf odrl:consequence,
+        odrl:duty,
+        odrl:obligation,
+        odrl:permission,
+        odrl:prohibition,
+        odrl:remedy .
+
+cdifd:ODRLSetShape a sh:NodeShape ;
+    sh:sparql cdifd:policyHasTarget ;
+    sh:targetClass odrl:Set .
+
+cdifd:ODRLTicketShape a sh:NodeShape ;
+    sh:sparql cdifd:policyHasNoAssignee,
+        cdifd:policyHasTarget ;
+    sh:targetClass odrl:Ticket .
 
 cdifd:PropertyIDUriShouldBeIRIShape a sh:NodeShape ;
     sh:message "schema:propertyID must be a JSON-LD IRI reference, a schema:DefinedTerm, or a label string that does not look like a URI or CURIE. Write a URI or CURIE as {\"@id\":\"...\"}." ;
@@ -1949,6 +2196,22 @@ cdifd:xasSampleNode a sh:NodeShape ;
           ?this schema:additionalType <https://w3id.org/isample/vocabulary/materialsampleobjecttype/materialsample> .
           }""" ] .
 
+cdifd:CDIFAccessConditionShape a sh:NodeShape ;
+    sh:property [ sh:message "A duty on a CDIF Access permission is an access condition and must carry the constraint odrl:event odrl:lt odrl:policyUsage." ;
+            sh:path odrl:constraint ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:property [ sh:hasValue odrl:event ;
+                            sh:path odrl:leftOperand ],
+                        [ sh:hasValue odrl:lt ;
+                            sh:path odrl:operator ],
+                        [ sh:hasValue odrl:policyUsage ;
+                            sh:path odrl:rightOperand ] ] ] .
+
+cdifd:CDIFAccessRuleTargetShape a sh:NodeShape ;
+    sh:property [ sh:message "Every permission and prohibition of a CDIF Access Offer must name its odrl:target (normally the distribution's @id)." ;
+            sh:minCount 1 ;
+            sh:path odrl:target ] .
+
 cdifd:accessProperty a sh:PropertyShape ;
     sh:message "At least one of schema:url (landing page) or schema:distribution (download/API) must be provided for resource access" ;
     sh:minCount 1 ;
@@ -2129,6 +2392,35 @@ cdifd:personNameProperty a sh:PropertyShape ;
     sh:minLength 1 ;
     sh:path schema:name .
 
+cdifd:policyHasAssignerOrAssignee a sh:SPARQLConstraint ;
+    sh:message "An ODRL Assertion needs an assigner or an assignee, at policy level or on every permission and prohibition." ;
+    sh:select """
+        PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+        SELECT $this WHERE {
+            FILTER NOT EXISTS { $this odrl:assigner ?a }
+            FILTER EXISTS {
+                $this odrl:permission|odrl:prohibition ?r1 .
+                FILTER NOT EXISTS { ?r1 odrl:assigner ?x1 }
+            }
+            FILTER NOT EXISTS { $this odrl:assignee ?b }
+            FILTER EXISTS {
+                $this odrl:permission|odrl:prohibition ?r2 .
+                FILTER NOT EXISTS { ?r2 odrl:assignee ?x2 }
+            }
+        }
+    """ .
+
+cdifd:policyHasNoAssignee a sh:SPARQLConstraint ;
+    sh:message "An ODRL Ticket names no assignee; it is granted to whoever holds it ({?where} has odrl:assignee)." ;
+    sh:select """
+        PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+        SELECT $this ?where WHERE {
+            { BIND ($this AS ?where) $this odrl:assignee ?a }
+            UNION
+            { $this odrl:permission|odrl:prohibition ?where . ?where odrl:assignee ?ra }
+        }
+    """ .
+
 cdifd:resourceIdentifierProperty a sh:PropertyShape ;
     sh:message "An identifier for the documented resource must be provided" ;
     sh:minCount 1 ;
@@ -2200,10 +2492,43 @@ cdifd:numericInstantShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path time:inTimePosition ] .
 
+cdifd:policyHasAssignee a sh:SPARQLConstraint ;
+    sh:message "This kind of ODRL policy needs an assignee: give odrl:assignee at policy level, or on every permission and prohibition ({?rule} has none)." ;
+    sh:select """
+        PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+        SELECT $this ?rule WHERE {
+            FILTER NOT EXISTS { $this odrl:assignee ?a }
+            $this odrl:permission|odrl:prohibition ?rule .
+            FILTER NOT EXISTS { ?rule odrl:assignee ?ra }
+        }
+    """ .
+
+cdifd:policyHasAssigner a sh:SPARQLConstraint ;
+    sh:message "This kind of ODRL policy needs an assigner: give odrl:assigner at policy level, or on every permission and prohibition ({?rule} has none)." ;
+    sh:select """
+        PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+        SELECT $this ?rule WHERE {
+            FILTER NOT EXISTS { $this odrl:assigner ?a }
+            $this odrl:permission|odrl:prohibition ?rule .
+            FILTER NOT EXISTS { ?rule odrl:assigner ?ra }
+        }
+    """ .
+
 cdifd:termLabelProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:message "a label (schema:name) for the term must be provided, and must not be empty" ;
     sh:minCount 1 ;
     sh:minLength 1 ;
     sh:path schema:name .
+
+cdifd:policyHasTarget a sh:SPARQLConstraint ;
+    sh:message "This kind of ODRL policy needs a target: give odrl:target at policy level, or on every rule ({?rule} has none)." ;
+    sh:select """
+        PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+        SELECT $this ?rule WHERE {
+            FILTER NOT EXISTS { $this odrl:target ?t }
+            $this odrl:permission|odrl:prohibition|odrl:obligation ?rule .
+            FILTER NOT EXISTS { ?rule odrl:target ?rt }
+        }
+    """ .
 
