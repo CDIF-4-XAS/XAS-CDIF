@@ -3,7 +3,7 @@
 # GENERATED FILE -- DO NOT EDIT.
 # Synced from CDIF/validation/tools/FrameAndValidate.py (the normative source).
 # Edit there, then run:  python tools/sync_frameandvalidate.py --apply
-# src-sha256: bbae3b2b3e5a59955b2f28a8ada9664e6265cd2931fe6558830af0395b5e06b5
+# src-sha256: dae634c5feafe53433f35ec9ff0b244758b6ccc86e143215cb4bf2459f8b8824
 # <<< CDIF-SYNC GENERATED <<<
 
 """
@@ -76,6 +76,20 @@ ARRAY_PROPERTIES = [
     'prov:wasGeneratedBy',
     'prov:wasDerivedFrom',
     'prov:used',
+    # ODRL properties (CDIF Access). type: array at every site in the odrlProperties
+    # blocks and on cdifAccess's schema:distribution item, so an Offer with one
+    # permission, or a rule with one constraint, framed to a bare object and failed
+    # the schema it satisfies.
+    'odrl:hasPolicy',
+    'odrl:permission',
+    'odrl:prohibition',
+    'odrl:obligation',
+    'odrl:duty',
+    'odrl:constraint',
+    'odrl:consequence',
+    'odrl:remedy',
+    'odrl:refinement',
+    'odrl:partOf',
     # DQV properties
     'dqv:hasQualityMeasurement',
     # Dublin Core properties
@@ -407,6 +421,16 @@ REFERENCE_ONLY_KEYS = (
     'cdif:references_PrimaryKey',
     # 2.0 spellings (D29, D41) of the names above.
     'cdif:refersTo', 'cdif:formatsInstanceVariable', 'cdif:indexes',
+    # CDIF Access: an ODRL Offer is described once, usually under a distribution's
+    # odrl:hasPolicy, and named by @id from schema:conditionsOfAccess. Framing embeds
+    # a second whole copy there, so its unnamed rules keep their _:bN labels (each
+    # now occurs twice) and fail the Offer's IRI-only @id. Collapsing is non-lossy
+    # here as everywhere: an Offer, or a CreativeWork, described only in
+    # schema:conditionsOfAccess has no fuller copy elsewhere and stays inline.
+    'schema:conditionsOfAccess',
+    # A rule's target is an asset described elsewhere -- for CDIF Access, the
+    # distribution that carries the policy -- and framing embeds it whole.
+    'odrl:target',
 )
 
 # 2.0 gave cdif:references a second use (D04), so it is reference-only on one class
