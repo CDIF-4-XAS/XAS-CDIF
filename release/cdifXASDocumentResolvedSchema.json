@@ -57,6 +57,9 @@
         "wd": {
           "const": "https://www.wikidata.org/entity/"
         },
+        "cdifa1": {
+          "const": "https://w3id.org/cdif/access/profile1/"
+        },
         "xas": {
           "const": "https://w3id.org/cdif/xas/"
         },
